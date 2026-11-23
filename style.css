@@ -450,7 +450,7 @@ ol, ul { list-style: none; }
 
 .chip-foto { width: 100%; height: auto; border-radius: 12px; margin: 4px 0; }
 .chip-ci.destaque {
-    grid-row: span 3;
+    grid-row: span 2;
     background: var(--tinta); color: var(--papel); border-color: var(--tinta);
 }
 .chip-ci.destaque::before { background: repeating-linear-gradient(90deg, var(--cobre) 0 10px, transparent 10px 26px); }

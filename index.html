@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.16b">
+    <link rel="stylesheet" href="style.css?v=2026.11.22">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -199,6 +199,14 @@
                         data-tipo: info (azul) · prazo (âmbar) · ok (verde)
                     -->
                     <li class="registro" data-tipo="ok">
+                        <time class="registro-data" datetime="2026-11-22"><b>22</b> nov 2026</time>
+                        <div class="registro-corpo">
+                            <span class="registro-tipo"><i class="led-ponto"></i>Novo laboratório</span>
+                            <h3>Laboratório LB-03: Luz noturna com LDR e BC548</h3>
+                            <p>Novo roteiro de exploração livre (sem caráter avaliativo) em <a href="projetos/02-luz-noturna-ldr-bc548/index.html">Atividades</a>: entenda na prática como um divisor de tensão com sensor LDR governa um transistor NPN BC548, teste na bancada virtual e monte a placa 3D no EasyEDA Std.</p>
+                        </div>
+                    </li>
+                    <li class="registro" data-tipo="ok">
                         <time class="registro-data" datetime="2026-11-16"><b>16</b> nov 2026</time>
                         <div class="registro-corpo">
                             <span class="registro-tipo"><i class="led-ponto"></i>Nova atividade</span>
@@ -257,10 +265,25 @@
                         </div>
                         <h3>Pisca-LED com NE555: do esquema à placa 3D</h3>
                         <p>Monte no EasyEDA Std um oscilador astável com NE555: esquema, encapsulamentos, layout da PCB, trilhas, DRC e vista 3D. O roteiro traz um oscilador interativo, o esquema e a placa de referência, o checklist e a rubrica.</p>
-                        <img class="chip-foto" src="projetos/01-pisca-led-ne555/img/pcb-3d.svg?v=2026.11.16b" width="820" height="560" alt="" loading="lazy">
+                        <img class="chip-foto" src="projetos/01-pisca-led-ne555/img/pcb-3d.svg?v=2026.11.22" width="820" height="560" alt="" loading="lazy">
                         <ul class="chip-tags"><li>NE555 astável</li><li>EasyEDA Std</li><li>PCB</li><li>3D</li></ul>
                         <a href="projetos/01-pisca-led-ne555/index.html" class="botao botao-cobre">
                             Abrir roteiro
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+                        </a>
+                    </article>
+
+                    <article class="chip-ci" data-categoria="pratica">
+                        <div class="chip-topo">
+                            <span class="chip-codigo">LB-03</span>
+                            <span class="chip-cat">laboratório guiado · exploração livre · 2–3 aulas</span>
+                        </div>
+                        <h3>Luz noturna com LDR e BC548: divisor e chave NPN</h3>
+                        <p>Descubra intuitivamente como um fotorresistor (LDR) em divisor de tensão comanda a base de um transistor BC548 para acender um LED ao escurecer. Inclui bancada interativa, diagnóstico, experimentos e placa 3D sem cruzamentos.</p>
+                        <img class="chip-foto" src="projetos/02-luz-noturna-ldr-bc548/img/pcb-3d.svg?v=2026.11.22" width="820" height="560" alt="" loading="lazy">
+                        <ul class="chip-tags"><li>Divisor de tensão</li><li>LDR</li><li>BC548 NPN</li><li>EasyEDA Std</li></ul>
+                        <a href="projetos/02-luz-noturna-ldr-bc548/index.html" class="botao botao-cobre">
+                            Abrir laboratório
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
                         </a>
                     </article>
@@ -333,6 +356,12 @@
                             <tr><th scope="col">Ref.</th><th scope="col">Item</th><th scope="col">Formato</th><th scope="col"><span class="sr-only">Ação</span></th></tr>
                         </thead>
                         <tbody>
+                            <tr>
+                                <td class="bom-ref">LAB-03</td>
+                                <td><strong>Laboratório: Luz noturna com LDR e BC548</strong><span>Divisor de tensão com LDR, transistor NPN como chave eletrônica, bancada virtual e placa no EasyEDA Std (estudo livre, com versão para impressão/PDF).</span></td>
+                                <td class="bom-fmt">página · PDF</td>
+                                <td class="bom-acao"><a class="link-baixar" href="projetos/02-luz-noturna-ldr-bc548/index.html">abrir</a></td>
+                            </tr>
                             <tr>
                                 <td class="bom-ref">ROT-02</td>
                                 <td><strong>Roteiro: Pisca-LED com NE555</strong><span>Esquema, placa de referência e passo a passo no EasyEDA Std. A página tem versão para imprimir ou salvar em PDF.</span></td>
@@ -509,7 +538,7 @@
         <p class="rodape-serigrafia" aria-hidden="true">EB-PORTAL · REV 2026 · MATERIAL DIDÁTICO</p>
     </footer>
 
-    <script src="logica.js?v=2026.11.16b"></script>
-    <script src="script.js?v=2026.11.16b"></script>
+    <script src="logica.js?v=2026.11.22"></script>
+    <script src="script.js?v=2026.11.22"></script>
 </body>
 </html>

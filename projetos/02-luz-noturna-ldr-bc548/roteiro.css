@@ -1,0 +1,60 @@
+/* ==========================================================
+   LABORATÓRIO · LUZ NOTURNA COM LDR E BC548
+   Reaproveita o estilo de roteiro e acrescenta controles da bancada LDR.
+   ========================================================== */
+@import url('../01-pisca-led-ne555/roteiro.css');
+
+.ldr-faixa {
+    display: block;
+    padding: 4px 0 2px;
+}
+
+.ldr-controles {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.ldr-leituras {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #0f1112;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--fonte-mono);
+}
+
+.ldr-leituras span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ldr-leituras small {
+    font-size: 0.7rem;
+    color: #a7ab9f;
+}
+
+.ldr-leituras b {
+    font-size: 0.95rem;
+    color: #f2f2ec;
+    font-weight: 600;
+}
+
+.caderno-dica {
+    margin-top: 16px;
+    color: var(--tinta-2);
+}
+
+.experimentos-grade {
+    margin-top: 44px;
+}
+
+@media (max-width: 640px) {
+    .ldr-controles {
+        grid-template-columns: 1fr;
+    }
+    .ldr-leituras {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

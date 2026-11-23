@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luz Noturna com LDR e BC548 · Eletrônica Básica</title>
+    <meta name="description" content="Laboratório guiado de Eletrônica Básica (IFPA Campus Breves): divisor de tensão com LDR e transistor BC548 como chave eletrônica, do conceito à placa 3D no EasyEDA Std.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a2c'/%3E%3Cpath d='M3 16h6l2-5 3 10 3-10 3 10 2-5h7' fill='none' stroke='%23e9894a' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var salvo = localStorage.getItem('eb:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=2026.11.22">
+    <link rel="stylesheet" href="roteiro.css?v=2026.11.22">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../../index.html" class="marca" aria-label="Eletrônica Básica, voltar ao portal">
+                <svg class="marca-simbolo" viewBox="0 0 44 20" aria-hidden="true">
+                    <path d="M1 10h9l2.5-6 4 12 4-12 4 12 4-12 2.5 6h12" />
+                    <circle cx="1.5" cy="10" r="1.5" /><circle cx="42.5" cy="10" r="1.5" />
+                </svg>
+                <span class="marca-texto">Eletrônica <em>Básica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções do laboratório">
+                <a href="#ideia">Ideia</a>
+                <a href="#funcionamento">Bancada</a>
+                <a href="#esquema">Esquema</a>
+                <a href="#placa">Placa</a>
+                <a href="#passos">Passo a passo</a>
+                <a href="#exploracao">Experimentos</a>
+                <a href="../../index.html#atividades" class="menu-voltar">← Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="led-tri" d="M6 7h10l-5 8z" /><path d="M6 15.5h10M11 15.5V21M11 2v5" /><path class="led-raios" d="M17 4l3-3M19 8l3-3" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ============ ABERTURA ============ -->
+        <section class="abertura" id="inicio">
+            <div class="abertura-grade">
+                <div class="abertura-texto">
+                    <p class="abertura-kicker">
+                        <span>LB-03</span><span>Laboratório guiado</span><span>Estudo prático sem avaliação</span><span>2 a 3 aulas</span>
+                    </p>
+                    <h1 class="abertura-titulo roteiro-titulo" data-palavras>Luz noturna com <em>LDR e BC548</em></h1>
+                    <p class="abertura-lede entra" style="--atraso: .45s">
+                        Como um poste de rua sabe que anoiteceu? Neste laboratório livre você vai combinar um
+                        <strong>divisor de tensão</strong> com um <strong>transistor NPN</strong> funcionando como interruptor eletrônico
+                        — e levar o circuito até a placa 3D no <strong>EasyEDA Std</strong>.
+                    </p>
+                    <div class="abertura-acoes entra" style="--atraso: .6s">
+                        <a href="#funcionamento" class="botao botao-cobre">Testar na bancada virtual <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                        <button type="button" class="botao botao-linha" data-imprimir>Imprimir / salvar PDF</button>
+                    </div>
+                    <dl class="ficha entra" style="--atraso: .7s">
+                        <div><dt>Conceito</dt><dd>Divisor + chave NPN</dd></div>
+                        <div><dt>Alimentação</dt><dd>5 V CC</dd></div>
+                        <div><dt>Placa</dt><dd>58 × 42 mm</dd></div>
+                        <div><dt>Formato</dt><dd>Exploração livre</dd></div>
+                    </dl>
+                </div>
+                <figure class="placa vitrine entra" style="--atraso: .3s">
+                    <div class="placa-serigrafia" aria-hidden="true"><span>REF-3D · LUZ NOTURNA LDR</span><span>58 × 42 MM</span></div>
+                    <img src="img/pcb-3d.svg?v=2026.11.22" width="820" height="560" alt="Vista 3D de referência da placa: borne azul à esquerda, três resistores, sensor LDR, transistor BC548 no centro e LED vermelho à direita.">
+                    <figcaption>Vista 3D de referência da placa de 58 × 42 mm, gerada a partir do layout da seção “A placa”.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ 01 · A IDEIA DO CIRCUITO ============ -->
+        <section id="ideia" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h16M32 10h16M16 3h16l-8 12zM16 16h16" /><path class="raio" d="M34 4l5-4M38 9l5-4" /></svg>
+                            <span>01 · a lógica física</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>Transformar sombra em luz</h2>
+                    </div>
+                    <p class="cabecalho-desc">Em vez de um chip temporizador fechado, aqui você enxerga o papel de cada peça: um sensor que muda de resistência e um transistor que age como interruptor.</p>
+                </header>
+
+                <ol class="fluxo" data-cascata>
+                    <li>
+                        <span class="fluxo-no" aria-hidden="true"></span>
+                        <span class="fluxo-num">Etapa 01 · sentir</span>
+                        <h3>O LDR reage à luz</h3>
+                        <p>O <b>LDR</b> (fotorresistor) deixa a corrente passar fácil no claro (≈ 1 kΩ), mas oferece uma oposição enorme no escuro (até 200 kΩ).</p>
+                    </li>
+                    <li>
+                        <span class="fluxo-no" aria-hidden="true"></span>
+                        <span class="fluxo-num">Etapa 02 · dividir</span>
+                        <h3>O divisor cria o sinal</h3>
+                        <p>Ligado em série com <b>R1</b> entre +5 V e GND, o LDR disputa a tensão da fonte: quando escurece, a resistência dele cresce e a tensão no meio (<b>DIV</b>) sobe.</p>
+                    </li>
+                    <li>
+                        <span class="fluxo-no" aria-hidden="true"></span>
+                        <span class="fluxo-num">Etapa 03 · chavear</span>
+                        <h3>O BC548 liga o LED</h3>
+                        <p>Quando a tensão na base passa de <b>0,65 V</b>, uma corrente minúscula na base do transistor <b>BC548</b> libera a passagem da corrente principal pelo coletor e acende o LED.</p>
+                    </li>
+                </ol>
+
+                <aside class="nota nota-ok">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
+                    <div>
+                        <p><strong>Por que não ligar o LED direto no LDR?</strong> No escuro o LDR tem resistência alta demais para deixar passar corrente; e, mesmo invertendo, ele não consegue cortar o LED de forma nítida nem suportar correntes maiores. O transistor resolve isso amplificando o comando.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============ 02 · BANCADA INTERATIVA (palco) ============ -->
+        <section id="funcionamento" class="secao secao-palco" data-cena="palco">
+            <div class="palco">
+                <div class="moldura">
+                    <header class="cabecalho">
+                        <div>
+                            <p class="etiqueta">
+                                <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h14M34 10h14" /><circle cx="24" cy="10" r="9" /><path class="raio" d="M20 6l4 8 4-8" /></svg>
+                                <span>02 · bancada interativa</span>
+                            </p>
+                            <h2 class="titulo" data-palavras>Experimente a luz e o divisor</h2>
+                        </div>
+                        <p class="cabecalho-desc">Deslize o controle de iluminação para simular o cair da noite ou o feixe de uma lanterna sobre o LDR. Observe o ponto exato em que a base atinge <strong>0,65 V</strong>.</p>
+                    </header>
+
+                    <div class="funcionamento">
+                        <div class="explicacao">
+                            <ol class="pinos-lista">
+                                <li><b>No claro:</b> a resistência do LDR cai para perto de 1 kΩ. Quase toda a tensão de 5 V fica retida em R1, deixando o nó <b>DIV</b> abaixo de 0,65 V. O BC548 fica em <b>corte</b> (chave aberta).</li>
+                                <li><b>Na penumbra:</b> a resistência do LDR sobe e a tensão em <b>DIV</b> ultrapassa 0,65 V. Começa a entrar uma pequena corrente <b>I<sub>B</sub></b> na base e o LED começa a brilhar (<b>região ativa</b>).</li>
+                                <li><b>No escuro:</b> o LDR passa de 100 kΩ, a tensão do divisor sobe bastante e o transistor entra em <b>saturação</b> (chave totalmente fechada, brilho máximo).</li>
+                                <li><b>R2 (4,7 kΩ)</b> limita a corrente que entra na base do transistor, protegendo a junção Base-Emissor.</li>
+                                <li><b>R3 (330 Ω)</b> limita a corrente do LED em cerca de 8,8 mA quando alimentado em 5 V.</li>
+                            </ol>
+                            <div class="formulas">
+                                <p><span>divisor</span> V<sub>DIV</sub> = 5 V × R<sub>LDR</sub> ÷ (R1 + R<sub>LDR</sub>)</p>
+                                <p><span>disparo</span> V<sub>BE</sub> ≥ 0,65 V → transistor conduz</p>
+                                <p><span>coletor</span> I<sub>C(máx)</sub> ≈ (5 V − 2 V − 0,1 V) ÷ R3 ≈ 8,8 mA</p>
+                            </div>
+                            <p class="dica">Dica intuitiva: diminuir <b>R1</b> exige uma sombra menos intensa para superar 0,65 V; aumentar <b>R1</b> faz o LED esperar ficar mais escuro para acender.</p>
+                        </div>
+
+                        <!-- SIMULADOR DO SENSOR DE LUZ -->
+                        <article class="instrumento oscilador" id="bancada-ldr">
+                            <h3>Simulador crepuscular <small>ajuste a luz e a posição do sensor</small></h3>
+
+                            <label class="sim-faixa ldr-faixa">
+                                <span class="sim-legenda-campo">
+                                    <span>Iluminação no LDR</span>
+                                    <output id="ldr-luz-saida">15% · noite / sombra</output>
+                                </span>
+                                <input type="range" id="ldr-luz" min="0" max="100" step="1" value="15" aria-describedby="ldr-lcd">
+                            </label>
+
+                            <div class="osc-controles ldr-controles">
+                                <label class="borne">
+                                    <span>Resistor R1 (topo/ajuste)</span>
+                                    <select id="ldr-r1"></select>
+                                </label>
+                                <label class="borne">
+                                    <span>Montagem do divisor</span>
+                                    <select id="ldr-modo">
+                                        <option value="noturno">Noturno (R1 no +5V, LDR no GND)</option>
+                                        <option value="diurno">Diurno (LDR no +5V, R1 no GND)</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <div class="osc-visor">
+                                <div class="osc-led" aria-hidden="true"><span id="ldr-led" class="aceso"></span></div>
+                                <div class="lcd" id="ldr-lcd" aria-live="polite">
+                                    <span class="lcd-rotulo" id="ldr-estado">saturado · LED aceso</span>
+                                    <span class="lcd-valor" id="ldr-ic">8,79 mA</span>
+                                    <span class="lcd-extra" id="ldr-extra">R_LDR = 90,3 kΩ · V_DIV = 3,16 V</span>
+                                </div>
+                            </div>
+
+                            <div class="ldr-leituras" aria-label="Leituras nos nós do circuito">
+                                <span><small>R<sub>LDR</sub></small><b id="ldr-r-val">90,3 kΩ</b></span>
+                                <span><small>V<sub>DIV</sub></small><b id="ldr-vdiv-val">3,16 V</b></span>
+                                <span><small>I<sub>B</sub> (base)</small><b id="ldr-ib-val">70,6 µA</b></span>
+                                <span><small>V<sub>CE</sub></small><b id="ldr-vce-val">0,1 V</b></span>
+                            </div>
+
+                            <svg class="osc-grafico" id="ldr-grafico" viewBox="0 0 420 170" role="img" aria-label="Gráfico da tensão no divisor e do brilho do LED em função da iluminação">
+                                <text x="0" y="12" class="osc-rot">tensão do divisor V_DIV (0 a 5 V)</text>
+                                <path class="osc-ref" d="M0 71H364" />
+                                <text x="420" y="74" class="osc-rot fim">0,65 V (Vbe)</text>
+                                <path class="osc-c1" id="ldr-curva-v" d="" />
+                                <text x="0" y="104" class="osc-rot">corrente no LED I_C (0 a 8,8 mA)</text>
+                                <path class="osc-saida" id="ldr-curva-ic" d="" />
+                                <line class="osc-cursor" id="ldr-cursor" x1="54.6" y1="18" x2="54.6" y2="164" />
+                                <text x="0" y="168" class="osc-rot">0% (escuro)</text>
+                                <text x="364" y="168" class="osc-rot fim">100% (sol)</text>
+                            </svg>
+                            <p class="dica" id="ldr-dica">Limiar atual: o transistor começa a conduzir quando a luz cai abaixo de ~64%.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 03 · ESQUEMA E PINAGEM ============ -->
+        <section id="esquema" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="12" y="2" width="24" height="16" rx="2" /><path d="M16 2v-2M22 2v-2M28 2v-2M34 2v-2M16 18v2M22 18v2M28 18v2M34 18v2" /><path class="raio" d="M21 2a3 3 0 0 0 6 0" /></svg>
+                            <span>03 · esquema elétrico</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>O esquema e os 3 pinos do BC548</h2>
+                    </div>
+                    <p class="cabecalho-desc">Diferente de um resistor comum, o transistor tem direção certa para cada terminal: <strong>Coletor (1)</strong>, <strong>Base (2)</strong> e <strong>Emissor (3)</strong>.</p>
+                </header>
+
+                <figure class="folha">
+                    <a href="img/esquema.svg?v=2026.11.22" target="_blank" rel="noopener" class="folha-ampliar" aria-label="Abrir o esquema em tamanho grande (nova aba)">
+                        <img src="img/esquema.svg?v=2026.11.22" width="720" height="460" alt="Esquema elétrico da luz noturna com LDR e BC548. Descrição completa na tabela ao lado." loading="lazy">
+                    </a>
+                    <figcaption>Esquema no padrão visual do EasyEDA Std. Toque na imagem para abrir em tamanho grande.</figcaption>
+                </figure>
+
+                <div class="esquema-grade">
+                    <div class="bom-moldura">
+                        <table class="bom tabela-pinos">
+                            <caption class="sr-only">Terminais do BC548 e nós do circuito</caption>
+                            <thead><tr><th scope="col">Pino / Nó</th><th scope="col">Nome</th><th scope="col">Função no circuito</th></tr></thead>
+                            <tbody>
+                                <tr><td class="bom-ref">Q1 · 1</td><td>COLETOR (C)</td><td>Recebe o cátodo (K) do LED1; puxa a corrente para o emissor quando saturado</td></tr>
+                                <tr><td class="bom-ref">Q1 · 2</td><td>BASE (B)</td><td>Terminal de comando: recebe o sinal do divisor através de R2 (4,7 kΩ)</td></tr>
+                                <tr><td class="bom-ref">Q1 · 3</td><td>EMISSOR (E)</td><td>Ligado diretamente ao GND (referência de 0 V para a base e saída da corrente)</td></tr>
+                                <tr><td class="bom-ref">Nó DIV</td><td>DIVISOR</td><td>Junção entre R1 (47 kΩ), LDR1 e R2; sua tensão sobe quando o LDR fica no escuro</td></tr>
+                                <tr><td class="bom-ref">LED1</td><td>SAÍDA</td><td>Ânodo (A) ligado a R3 (330 Ω → +5 V) e cátodo (K) no coletor do BC548</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <aside class="nota nota-alerta">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.5" /></svg>
+                        <div>
+                            <p><strong>Como identificar os pinos do BC548 na mão:</strong> segure o transistor com a <strong>face chata (reta) virada para você</strong> e as perninhas apontando para baixo. Da esquerda para a direita: <strong>1 = Coletor</strong>, <strong>2 = Base</strong> (meio) e <strong>3 = Emissor</strong>.</p>
+                            <p>Atenção: outros transistores (como o 2N2222) têm a ordem invertida. Confira sempre se o footprint no EasyEDA segue a ordem 1-C, 2-B, 3-E do BC548.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 04 · COMPONENTES (BOM) ============ -->
+        <section id="componentes" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h20M28 10h20M20 2v16M28 2v16" /><path class="raio" d="M14 4h-4M12 2v4" /></svg>
+                            <span>04 · lista de materiais (BOM)</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>Sete peças, todas THT</h2>
+                    </div>
+                    <p class="cabecalho-desc">Um circuito enxuto para você focar no que importa: entender o caminho da corrente e fazer um layout limpo.</p>
+                </header>
+
+                <div class="bom-moldura">
+                    <table class="bom tabela-componentes">
+                        <caption class="sr-only">Lista de componentes do laboratório</caption>
+                        <thead><tr><th scope="col">Ref.</th><th scope="col">Componente</th><th scope="col">Valor, encapsulamento e papel</th><th scope="col">Qtd.</th></tr></thead>
+                        <tbody>
+                            <tr><td class="bom-ref">Q1</td><td><strong>Transistor NPN BC548</strong></td><td>TO-92 · chave eletrônica que aciona o LED</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">LDR1</td><td><strong>Fotorresistor (LDR)</strong></td><td>GL5528 (5 mm · THT) · sensor cuja resistência diminui com a luz</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">R1</td><td><strong>Resistor do divisor</strong></td><td>47 kΩ (amarelo-violeta-laranja) · ¼ W · AXIAL-0.4</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">R2</td><td><strong>Resistor de base</strong></td><td>4,7 kΩ (amarelo-violeta-vermelho) · ¼ W · AXIAL-0.4</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">R3</td><td><strong>Resistor do LED</strong></td><td>330 Ω (laranja-laranja-marrom) · ¼ W · AXIAL-0.4</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">LED1</td><td><strong>LED vermelho</strong></td><td>5 mm · THT · indicador luminoso acionado pelo coletor</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">J1</td><td><strong>Borne de alimentação</strong></td><td>2 vias · passo 5,08 mm (KF301-2P) · entrada de 5 V CC</td><td class="bom-fmt">1</td></tr>
+                            <tr><td class="bom-ref">PCB</td><td><strong>Placa de circuito impresso</strong></td><td>58 × 42 mm · sem cruzamento de trilhas</td><td class="bom-fmt">1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 05 · PLACA ============ -->
+        <section id="placa" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="4" y="2" width="40" height="16" rx="3" /><path class="raio" d="M10 10h10l4-4h10" /></svg>
+                            <span>05 · PCB e vista 3D</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>Layout sem nenhum cruzamento</h2>
+                    </div>
+                    <p class="cabecalho-desc">Observe como a disposição das peças acompanha o esquema da esquerda para a direita: alimentação → divisor com LDR → resistor de base → transistor BC548 → LED.</p>
+                </header>
+
+                <div class="placa-grade">
+                    <figure class="folha folha-escura">
+                        <a href="img/pcb-topo.svg?v=2026.11.22" target="_blank" rel="noopener" class="folha-ampliar" aria-label="Abrir o layout da PCB em tamanho grande (nova aba)">
+                            <img src="img/pcb-topo.svg?v=2026.11.22" width="698" height="568" alt="Layout da PCB de 58 por 42 mm: J1 à esquerda, R1 e LDR1 no divisor, R2 no centro até a base do Q1 (BC548) e R3 com LED1 à direita." loading="lazy">
+                        </a>
+                        <figcaption><b>Vista superior.</b> Vermelho: sinais e +5 V na camada superior. Azul: retorno de GND na camada inferior. Como nenhuma trilha se cruza, você também pode rotear tudo em face única se quiser!</figcaption>
+                    </figure>
+                    <figure class="folha">
+                        <a href="img/pcb-3d.svg?v=2026.11.22" target="_blank" rel="noopener" class="folha-ampliar" aria-label="Abrir a vista 3D em tamanho grande (nova aba)">
+                            <img src="img/pcb-3d.svg?v=2026.11.22" width="820" height="560" alt="Vista 3D isométrica da placa com borne azul, resistores com faixas de cor, LDR com superfície em zigue-zague, BC548 TO-92 preto e LED vermelho." loading="lazy">
+                        </a>
+                        <figcaption><b>Vista 3D.</b> O LDR fica afastado do LED e do borne para que a própria luz do LED não realimente o sensor nem fique na sombra dos fios.</figcaption>
+                    </figure>
+                </div>
+
+                <ul class="conferido" data-cascata>
+                    <li><b>6 redes elétricas</b> conferidas automaticamente: +5V, GND, DIV, BASE, COL e LED_A.</li>
+                    <li><b>Zero cruzamentos:</b> todas as trilhas têm caminho livre, facilitando o roteamento manual.</li>
+                    <li><b>Pinos do TO-92</b> com passo de 2,54 mm: muito mais confortável para rotear e soldar.</li>
+                    <li><b>LDR separado do LED:</b> evita que o LED aceso ilumine o próprio sensor e faça o circuito piscar.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ 06 · PASSO A PASSO ============ -->
+        <section id="passos" class="secao" data-cena>
+            <div class="moldura trilha-grade">
+                <header class="cabecalho cabecalho-fixo">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h18M30 10h18M18 2v16M24 6v8" /><path class="raio" d="M34 4h4M36 2v4" /></svg>
+                            <span>06 · roteiro guiado</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>Do esquema ao 3D no seu ritmo</h2>
+                    </div>
+                    <p class="cabecalho-desc">Abra o <a href="https://easyeda.com/editor" target="_blank" rel="noopener noreferrer">EasyEDA Std Edition ↗</a> e siga os passos abaixo como um caderno de laboratório — sem pressa e testando cada etapa.</p>
+                </header>
+
+                <ol class="trilha passos" id="trilha-lista">
+                    <li class="trilha-fio" aria-hidden="true"><span id="trilha-corrente"></span></li>
+
+                    <li class="etapa">
+                        <span class="no" aria-hidden="true"></span>
+                        <span class="etapa-num">Passo 1 · intuição na bancada · 10 min</span>
+                        <h3>Simule antes de desenhar</h3>
+                        <ul>
+                            <li>No simulador desta página, mova a luz de <b>100%</b> até <b>0%</b> e anote em que tensão o transistor sai do corte.</li>
+                            <li>Troque <b>R1</b> de 47 kΩ para 10 kΩ e depois para 220 kΩ: veja como o ponto de disparo muda.</li>
+                            <li>Alterne para o <b>Modo diurno</b> para entender o que acontece quando o LDR e R1 trocam de lugar.</li>
+                        </ul>
+                    </li>
+
+                    <li class="etapa">
+                        <span class="no" aria-hidden="true"></span>
+                        <span class="etapa-num">Passo 2 · esquema elétrico · 20 min</span>
+                        <h3>Monte o divisor e a chave NPN</h3>
+                        <ul>
+                            <li>Crie um novo projeto (<span class="menu-caminho">File → New → Project</span>) chamado <code>Luz_Noturna_LDR_BC548</code>.</li>
+                            <li>Na <b>Commonly Library</b> ou em <b>Library</b> (<kbd>Shift</kbd>+<kbd>F</kbd>), insira o transistor <code>BC548</code>, o fotorresistor <code>GL5528</code> (ou símbolo de LDR), 3 resistores, 1 LED e 1 borne de 2 vias.</li>
+                            <li>Renomeie e ajuste os valores: <code>R1 = 47k</code>, <code>R2 = 4.7k</code> e <code>R3 = 330</code>.</li>
+                            <li>Ligue o circuito com <b>Wire</b> (<kbd>W</kbd>) seguindo o esquema de referência.</li>
+                        </ul>
+                    </li>
+
+                    <li class="etapa">
+                        <span class="no" aria-hidden="true"></span>
+                        <span class="etapa-num">Passo 3 · encapsulamentos · 15 min</span>
+                        <h3>Confira a pinagem do TO-92 e do LED</h3>
+                        <ul>
+                            <li>Abra <span class="menu-caminho">Tools → Footprint Manager</span> para revisar os pacotes THT.</li>
+                            <li>Para o <b>BC548</b>, escolha um footprint <code>TO-92</code> (de preferência com pads espaçados em 2,54 mm em linha) e confirme que <b>1 = C</b>, <b>2 = B</b> e <b>3 = E</b>.</li>
+                            <li>Para os resistores use <code>AXIAL-0.4</code>, para o LED <code>LED-5MM</code>, para o LDR <code>LDR-5MM</code> e para o borne passo de <code>5.08 mm</code>.</li>
+                        </ul>
+                    </li>
+
+                    <li class="etapa">
+                        <span class="no" aria-hidden="true"></span>
+                        <span class="etapa-num">Passo 4 · organização na placa · 15 min</span>
+                        <h3>Posicione seguindo o fluxo do sinal</h3>
+                        <ul>
+                            <li>Converta o esquema em placa (<span class="menu-caminho">Design → Convert to PCB</span>) com contorno de <b>58 × 42 mm</b>.</li>
+                            <li>Coloque <b>J1</b> à esquerda, o par <b>R1 + LDR1</b> logo após, <b>R2</b> no centro apontando para a base de <b>Q1</b>, e o conjunto <b>R3 + LED1</b> na direita.</li>
+                            <li>Deixe o LDR e o LED em lados opostos da placa para que a luz do LED não atinja o sensor.</li>
+                        </ul>
+                    </li>
+
+                    <li class="etapa">
+                        <span class="no" aria-hidden="true"></span>
+                        <span class="etapa-num">Passo 5 · trilhas e DRC · 20 min</span>
+                        <h3>Roteie sem cruzamentos</h3>
+                        <ul>
+                            <li>Use <b>0,8 mm</b> para +5 V e GND e <b>0,5 mm</b> para as redes <code>DIV</code>, <code>BASE</code>, <code>COL</code> e <code>LED_A</code>.</li>
+                            <li>Una todas as linhas-guia (<i>ratlines</i>) com a ferramenta <b>Track</b> (<kbd>W</kbd>).</li>
+                            <li>Execute <span class="menu-caminho">Design → Check DRC</span> para confirmar que não há trilhas encostando nem conexões esquecidas.</li>
+                        </ul>
+                    </li>
+
+                    <li class="etapa">
+                        <span class="no" aria-hidden="true"></span>
+                        <span class="etapa-num">Passo 6 · inspeção 3D · 10 min</span>
+                        <h3>Explore sua placa em 3D</h3>
+                        <ul>
+                            <li>Abra <span class="menu-caminho">View → 3D View</span> e gire a placa para observar o corpo em “D” do BC548 e a face do LDR.</li>
+                            <li>Verifique se os textos da serigrafia (R1, R2, Q1, +5V, GND) estão legíveis e fora dos pads.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ 07 · DIAGNÓSTICO DE BANCADA ============ -->
+        <section id="diagnostico" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h14M34 10h14" /><circle cx="24" cy="10" r="9" /><path class="raio" d="M20 6l8 8M28 6l-8 8" /></svg>
+                            <span>07 · diagnóstico de bancada</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>Por que funcionou diferente?</h2>
+                    </div>
+                    <p class="cabecalho-desc">Na eletrônica, entender um comportamento inesperado ensina tanto quanto acertar de primeira. Veja os casos clássicos deste circuito:</p>
+                </header>
+
+                <div class="erros">
+                    <div>
+                        <h3>Comportamento do circuito</h3>
+                        <ul class="erros-lista" data-cascata>
+                            <li><b>Acende no claro e apaga no escuro</b><span>O LDR foi ligado no +5 V e R1 no GND (modo diurno). Inverta os dois no divisor.</span></li>
+                            <li><b>O LED nunca acende</b><span>Confira se o LED não está invertido (cátodo vai no coletor) ou se o pino 2 (Base) do BC548 está realmente recebendo R2.</span></li>
+                            <li><b>O LED fica sempre aceso</b><span>O BC548 pode estar girado 180° (Coletor e Emissor trocados) ou R1 é pequeno demais para o ambiente.</span></li>
+                            <li><b>O LED pisca sozinho no escuro</b><span>A luz do próprio LED está batendo no LDR! Afaste ou aponte o LED para fora do sensor.</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>No EasyEDA (Esquema e PCB)</h3>
+                        <ul class="erros-lista" data-cascata>
+                            <li><b>Pinos 1 e 3 do TO-92 trocados</b><span>Nem todo símbolo NPN usa 1=C, 2=B, 3=E. Confira sempre no <i>Footprint Manager</i>.</span></li>
+                            <li><b>Sem resistor R2 na base</b><span>Sem R2, no modo diurno sob luz forte o LDR baixa para ~500 Ω e joga corrente excessiva na base.</span></li>
+                            <li><b>Pads do TO-92 muito juntos</b><span>Se os 3 furos ficarem colados (passo 1,27 mm), troque para um footprint TO-92 com passo 2,54 mm.</span></li>
+                            <li><b>LDR sem modelo 3D</b><span>Alguns símbolos de LDR na biblioteca mostram apenas os furos no 3D. Use a busca por <code>GL5528</code> com preview 3D.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 08 · CADERNO DE EXPLORAÇÃO & EXPERIMENTOS (SEM AVALIAÇÃO) ============ -->
+        <section id="exploracao" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta">
+                            <svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h18M30 10h18M18 2v16M24 6v8" /><path class="raio" d="M34 4h4M36 2v4" /></svg>
+                            <span>08 · caderno de bancada</span>
+                        </p>
+                        <h2 class="titulo" data-palavras>Autoacompanhamento e experimentos</h2>
+                    </div>
+                    <p class="cabecalho-desc">Este laboratório <strong>não vale nota nem exige entrega formal</strong>. Use o checklist abaixo para guiar o seu próprio estudo e tente os três experimentos práticos.</p>
+                </header>
+
+                <div class="entrega-grade">
+                    <div class="checklist-caixa">
+                        <div class="checklist-topo">
+                            <span id="check-status" aria-live="polite">0 de 6 etapas exploradas</span>
+                            <button type="button" class="link-baixar link-limpar" id="check-limpar">reiniciar</button>
+                        </div>
+                        <div class="medidor" aria-hidden="true"><span id="check-barra"></span></div>
+                        <ul class="checklist" id="checklist"></ul>
+                    </div>
+
+                    <div class="caderno-notas">
+                        <div class="bom-moldura">
+                            <table class="bom rubrica">
+                                <caption class="sr-only">Perguntas de reflexão para o seu caderno</caption>
+                                <thead><tr><th scope="col">Pergunta para você testar</th><th scope="col">Onde observar</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Qual é a tensão aproximada na base quando o LED começa a acender?</td><td class="bom-fmt">≈ 0,65 V</td></tr>
+                                    <tr><td>Quantas vezes a corrente do LED (I<sub>C</sub>) é maior que a corrente da base (I<sub>B</sub>) no escuro?</td><td class="bom-fmt">> 100×</td></tr>
+                                    <tr><td>O que acontece com o limiar de sombra quando trocamos R1 de 47 kΩ para 100 kΩ?</td><td class="bom-fmt">Acende mais tarde</td></tr>
+                                    <tr><td>Por que o LED é ligado no coletor (acima do BC548) e o emissor vai direto ao GND?</td><td class="bom-fmt">V<sub>BE</sub> fixo em 0,65 V</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="dica caderno-dica">Anote suas observações no caderno: entender por que o emissor vai no GND (configuração <em>emissor comum</em>) é a chave para dominar transistores NPN.</p>
+                    </div>
+                </div>
+
+                <div class="desafios experimentos-grade" data-cascata>
+                    <article class="chip-ci">
+                        <div class="chip-topo"><span class="chip-codigo">EXP-01</span><span class="chip-cat">inversão de lógica</span></div>
+                        <h3>Alarme de gaveta aberta (modo diurno)</h3>
+                        <p>Troque a posição de <b>R1</b> com o <b>LDR1</b> (coloque o LDR no +5 V e R1 no GND). Teste no simulador acima: agora o LED fica apagado no escuro e acende assim que entra luz!</p>
+                    </article>
+                    <article class="chip-ci">
+                        <div class="chip-topo"><span class="chip-codigo">EXP-02</span><span class="chip-cat">calibração fina</span></div>
+                        <h3>Ajuste de sensibilidade com trimpot</h3>
+                        <p>No esquema do EasyEDA, experimente substituir <b>R1 (47 kΩ)</b> por um <b>trimpot de 100 kΩ</b> em série com um resistor de 10 kΩ. Assim você consegue regular na chave de fenda o nível exato de penumbra.</p>
+                    </article>
+                    <article class="chip-ci">
+                        <div class="chip-topo"><span class="chip-codigo">EXP-03</span><span class="chip-cat">potência no coletor</span></div>
+                        <h3>Dois LEDs comandados pela mesma base</h3>
+                        <p>Acrescente um segundo ramo <b>R4 (330 Ω) + LED2</b> em paralelo com R3 e LED1, ligados ao mesmo coletor do BC548. Veja como a mesma corrente minúscula de base consegue comandar os dois LEDs juntos.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="marca-simbolo" viewBox="0 0 44 20" aria-hidden="true"><path d="M1 10h9l2.5-6 4 12 4-12 4 12 4-12 2.5 6h12" /><circle cx="1.5" cy="10" r="1.5" /><circle cx="42.5" cy="10" r="1.5" /></svg>
+                <p>Luz Noturna LDR + BC548</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Disciplina</dt><dd><a href="../../index.html">Eletrônica Básica</a></dd></div>
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Instituição</dt><dd>IFPA Campus Breves</dd></div>
+                <div><dt>Referência</dt><dd>Divisor LDR + BC548 · 5 V</dd></div>
+            </dl>
+        </div>
+        <p class="so-impressao">Caderno de Laboratório · Aluno(a): ____________________________________ Data: ____/____/______</p>
+        <p class="rodape-serigrafia" aria-hidden="true">LB-03 · LUZ NOTURNA LDR + BC548 · REV 2026 · LABORATÓRIO GUIADO DE BANCADA</p>
+    </footer>
+
+    <script src="../../logica.js?v=2026.11.22"></script>
+    <script src="../../script.js?v=2026.11.22"></script>
+    <script src="roteiro.js?v=2026.11.22"></script>
+</body>
+</html>

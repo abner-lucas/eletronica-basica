@@ -144,5 +144,78 @@
         return { tAlto, tBaixo, periodo, frequencia: 1 / periodo, cicloAtivo: tAlto / periodo };
     }
 
-    return { lerValor, formatar, leiDeOhm, CORES, corPorNome, valorPorCores, coresPorValor, LED, circuitoLed, ne555Astavel };
+    /* ---------------- Luz noturna: divisor com LDR + transistor BC548 ---------------- */
+    const BC548 = { vbe: 0.65, vceSat: 0.1, beta: 200 };
+    const LDR_ESC = 500e3; // ~500 kΩ no escuro (GL5528)
+    const LDR_LUZ = 500;   // ~500 Ω sob luz forte
+
+    /** Resistência do LDR (Ω) para um nível de iluminação de 0 a 100%. */
+    function resistenciaLdr(luz) {
+        const p = Math.min(100, Math.max(0, Number(luz)));
+        return LDR_ESC * Math.pow(LDR_LUZ / LDR_ESC, p / 100);
+    }
+
+    /**
+     * Circuito sensor de luz (5 V): divisor (R1 e LDR1) -> R2 (base) -> Q1 (BC548) -> LED1 + R3.
+     * modo: 'noturno' (R1 no +5V, LDR no GND: acende no escuro) | 'diurno' (LDR no +5V, R1 no GND: acende na luz).
+     * estado: 'corte' | 'ativa' | 'saturado'
+     */
+    function sensorLuz({ luz = 20, r1 = 47e3, r2 = 4.7e3, r3 = 330, vcc = 5, modo = 'noturno' } = {}) {
+        if (!(r1 > 0) || !(r2 > 0) || !(r3 > 0) || !(vcc > 0)) {
+            throw new Error('R1, R2, R3 e VCC precisam ser positivos.');
+        }
+        const rLdr = resistenciaLdr(luz);
+        const rAlto = modo === 'diurno' ? rLdr : r1;
+        const rBaixo = modo === 'diurno' ? r1 : rLdr;
+
+        // Equivalente de Thévenin do divisor de tensão visto pela base
+        const vDivAberto = vcc * (rBaixo / (rAlto + rBaixo));
+        const rTh = (rAlto * rBaixo) / (rAlto + rBaixo);
+
+        const iBase = vDivAberto > BC548.vbe ? (vDivAberto - BC548.vbe) / (rTh + r2) : 0;
+        const vDiv = vDivAberto - iBase * rTh;
+        const vBase = iBase > 0 ? BC548.vbe : vDivAberto;
+
+        const icMax = Math.max(0, (vcc - LED.quedaTensao - BC548.vceSat) / r3);
+        const icAtivo = BC548.beta * iBase;
+        const iColetor = Math.min(icMax, icAtivo);
+
+        let estado;
+        if (iBase <= 0) estado = 'corte';
+        else if (icAtivo >= icMax * 0.98) estado = 'saturado';
+        else estado = 'ativa';
+
+        const vColetor = estado === 'corte'
+            ? vcc
+            : Math.max(BC548.vceSat, vcc - LED.quedaTensao - iColetor * r3);
+        const brilho = icMax > 0 ? Math.min(1, iColetor / icMax) : 0;
+
+        // Limiar de luz (%) onde vDivAberto cruza Vbe (0,65 V)
+        const razaoLimiar = BC548.vbe / (vcc - BC548.vbe);
+        const rLdrLimiar = modo === 'diurno' ? r1 / razaoLimiar : r1 * razaoLimiar;
+        const limiarBruto = 100 * (Math.log(rLdrLimiar / LDR_ESC) / Math.log(LDR_LUZ / LDR_ESC));
+        const limiarLuz = Math.min(100, Math.max(0, limiarBruto));
+
+        return {
+            luz: Math.min(100, Math.max(0, Number(luz))),
+            rLdr,
+            vDivAberto,
+            vDiv,
+            vBase,
+            iBase,
+            iColetor,
+            icMax,
+            vColetor,
+            brilho,
+            estado,
+            limiarLuz,
+            rLdrLimiar,
+            modo
+        };
+    }
+
+    return {
+        lerValor, formatar, leiDeOhm, CORES, corPorNome, valorPorCores, coresPorValor,
+        LED, circuitoLed, ne555Astavel, BC548, resistenciaLdr, sensorLuz
+    };
 });

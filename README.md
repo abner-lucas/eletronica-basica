@@ -18,16 +18,17 @@ Este repositório serve como **material didático de consulta** e como **portal 
 eletronica-basica/
 ├── index.html        # 🌟 Portal Principal da Disciplina (Raiz GitHub Pages)
 ├── style.css         # Visual: papel de esquema elétrico + placa de circuito, claro/escuro
-├── logica.js         # Cálculos puros (Lei de Ohm, código de cores, circuito com LED)
+├── logica.js         # Cálculos puros (Lei de Ohm, código de cores, circuito com LED, NE555, LDR+BC548)
 ├── script.js         # Interface: tema, menu, animações, filtro, simulador e calculadoras
-├── testes/           # Testes: node --test testes/logica.test.js testes/ne555-layout.test.js
-├── ferramentas/      # Layout da placa NE555 e gerador das imagens (esquema, PCB, 3D)
+├── testes/           # Testes: node --test testes/*.test.js
+├── ferramentas/      # Layouts das placas (NE555 e LDR+BC548) e geradores das imagens (esquema, PCB, 3D)
 ├── README.md         # Documentação geral do repositório
 │
 ├── docs/             # Roteiros, slides, listas e apostilas em PDF
 │
-└── projetos/         # Páginas próprias de atividades (uma pasta por atividade)
-    └── 01-pisca-led-ne555/   # AT-02 · roteiro no EasyEDA Std (index.html, roteiro.css, roteiro.js, img/)
+└── projetos/         # Páginas próprias de atividades e laboratórios (uma pasta por projeto)
+    ├── 01-pisca-led-ne555/        # AT-02 · roteiro avaliativo no EasyEDA Std (NE555 astável)
+    └── 02-luz-noturna-ldr-bc548/  # LB-03 · laboratório guiado de exploração (divisor LDR + chave BC548)
 ```
 
 ---

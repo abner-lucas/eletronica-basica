@@ -64,3 +64,26 @@ test('LED: sem resistor adequado queima; abaixo de 2 V não acende', () => {
     assert.equal(E.circuitoLed(1.5, 330).corrente, 0);
     assert.equal(E.circuitoLed(9, 350).resistorIdeal, 350);
 });
+
+test('Sensor de luz (LDR + BC548): satura no escuro, corta no claro e inverte no modo diurno', () => {
+    const escuro = E.sensorLuz({ luz: 0, r1: 47e3 });
+    assert.equal(escuro.estado, 'saturado');
+    assert.ok(escuro.brilho > 0.99);
+    assert.ok(escuro.iBase > 50e-6);
+    assert.ok(Math.abs(escuro.iColetor - 0.00879) < 0.0005);
+
+    const claro = E.sensorLuz({ luz: 95, r1: 47e3 });
+    assert.equal(claro.estado, 'corte');
+    assert.equal(claro.iBase, 0);
+    assert.equal(claro.iColetor, 0);
+    assert.equal(claro.brilho, 0);
+
+    const penumbra = E.sensorLuz({ luz: 58, r1: 47e3 });
+    assert.equal(penumbra.estado, 'ativa');
+    assert.ok(penumbra.brilho > 0.1 && penumbra.brilho < 0.95);
+
+    const diurnoClaro = E.sensorLuz({ luz: 95, r1: 47e3, modo: 'diurno' });
+    assert.equal(diurnoClaro.estado, 'saturado');
+    const diurnoEscuro = E.sensorLuz({ luz: 0, r1: 47e3, modo: 'diurno' });
+    assert.equal(diurnoEscuro.estado, 'corte');
+});

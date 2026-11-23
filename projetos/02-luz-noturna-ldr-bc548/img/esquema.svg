@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Esquema elétrico da luz noturna automática com LDR e transistor BC548</title>
+<desc id="d">J1 alimenta +5 V e GND. R1 (47 kΩ) e LDR1 formam um divisor de tensão entre +5 V e GND. Do ponto central (DIV), R2 (4,7 kΩ) liga à base (pino 2) do transistor NPN Q1 (BC548). No coletor (pino 1), ficam LED1 e R3 (330 Ω) ligados ao +5 V. O emissor (pino 3) vai ao GND.</desc>
+<defs>
+<pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#d6dbe4"/></pattern>
+<marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8b0000"/></marker>
+</defs>
+<rect width="720" height="460" fill="#fff"/><rect width="720" height="460" fill="url(#g)"/>
+<!-- barramentos +5V e GND -->
+<path d="M120 210V60H500" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M350 60V40" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M336 40H364" stroke="#1f3fa6" stroke-width="3"/><text x="350" y="28" fill="#0b5394" font-size="15" font-weight="600" text-anchor="middle">+5V</text>
+<path d="M120 250V400H500" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 400V416M334 416H366M340 423H360M346 430H354" stroke="#1f3fa6" stroke-width="2.6" fill="none"/><text x="350" y="448" fill="#0b5394" font-size="15" font-weight="600" text-anchor="middle">GND</text>
+<circle cx="230" cy="60" r="4.5" fill="#1f3fa6"/><circle cx="350" cy="60" r="4.5" fill="#1f3fa6"/><circle cx="230" cy="400" r="4.5" fill="#1f3fa6"/><circle cx="350" cy="400" r="4.5" fill="#1f3fa6"/>
+<!-- J1 borne -->
+<rect x="50" y="190" width="40" height="80" fill="#fff" stroke="#8b0000" stroke-width="2.2"/>
+<path d="M90 210H120" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 250H120" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="182" fill="#8b0000" font-size="15" font-weight="600" text-anchor="middle">J1</text><text x="70" y="215" fill="#8b0000" font-size="12" font-weight="600" text-anchor="middle">1</text><text x="70" y="255" fill="#8b0000" font-size="12" font-weight="600" text-anchor="middle">2</text>
+<text x="70" y="290" fill="#1c2333" font-size="12" font-weight="500" text-anchor="middle">borne</text><text x="70" y="304" fill="#1c2333" font-size="12" font-weight="500" text-anchor="middle">5 V CC</text>
+<!-- Divisor de tensão: R1 (topo) e LDR1 (base) -->
+<path d="M230 60V105" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="221" y="105" width="18" height="60" fill="#fff" stroke="#8b0000" stroke-width="2.2"/>
+<text x="248" y="132" fill="#8b0000" font-size="15" font-weight="600" text-anchor="start">R1</text><text x="248" y="150" fill="#1c2333" font-size="15" font-weight="500" text-anchor="start">47kΩ</text><path d="M230 165V280" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="230" r="4.5" fill="#1f3fa6"/><text x="218" y="224" fill="#0b5394" font-size="13" font-weight="600" text-anchor="end">DIV</text>
+<!-- LDR1 -->
+<circle cx="230" cy="312" r="24" fill="#fff8f2" stroke="#8b0000" stroke-width="2"/>
+<rect x="221" y="284" width="18" height="56" fill="#fff" stroke="#8b0000" stroke-width="2.2"/>
+<path d="M188 292l14 10M184 306l14 10" stroke="#8b0000" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M230 340V400" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="308" fill="#8b0000" font-size="15" font-weight="600" text-anchor="start">LDR1</text><text x="262" y="326" fill="#1c2333" font-size="13" font-weight="500" text-anchor="start">GL5528</text>
+<!-- R2 (proteção de base) -->
+<path d="M230 230H310" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="310" y="221" width="64" height="18" fill="#fff" stroke="#8b0000" stroke-width="2.2"/>
+<text x="342" y="212" fill="#8b0000" font-size="15" font-weight="600" text-anchor="middle">R2</text><text x="342" y="256" fill="#1c2333" font-size="15" font-weight="500" text-anchor="middle">4,7kΩ</text>
+<path d="M374 230H458" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="416" y="222" fill="#0b5394" font-size="12" font-weight="600" text-anchor="middle">BASE</text>
+<!-- R3 e LED1 no coletor -->
+<path d="M500 60V88" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="491" y="88" width="18" height="56" fill="#fff" stroke="#8b0000" stroke-width="2.2"/>
+<text x="518" y="113" fill="#8b0000" font-size="15" font-weight="600" text-anchor="start">R3</text><text x="518" y="131" fill="#1c2333" font-size="15" font-weight="500" text-anchor="start">330Ω</text><path d="M500 144V162" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482 162H518L500 188Z" fill="#fff" stroke="#8b0000" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M482 188H518" stroke="#8b0000" stroke-width="3"/>
+<path d="M522 166l16 -12M526 178l16 -12" stroke="#8b0000" stroke-width="2" marker-end="url(#seta)"/>
+<text x="546" y="175" fill="#8b0000" font-size="15" font-weight="600" text-anchor="start">LED1</text><text x="546" y="192" fill="#1c2333" font-size="12" font-weight="500" text-anchor="start">vermelho</text>
+<text x="475" y="168" fill="#8b0000" font-size="12" font-weight="600" text-anchor="end">A</text><text x="475" y="192" fill="#8b0000" font-size="12" font-weight="600" text-anchor="end">K</text>
+<path d="M500 188V205" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Q1 Transistor NPN BC548 -->
+<circle cx="484" cy="230" r="32" fill="#fff8f2" stroke="#8b0000" stroke-width="2.2"/>
+<path d="M458 230H474M474 210V250" stroke="#8b0000" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M474 220L500 205M474 240L500 255" stroke="#8b0000" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M490 253L501 256L495 245Z" fill="#8b0000"/>
+<path d="M500 255V400" fill="none" stroke="#1f3fa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="524" y="226" fill="#8b0000" font-size="17" font-weight="600" text-anchor="start">Q1</text><text x="524" y="245" fill="#1c2333" font-size="15" font-weight="600" text-anchor="start">BC548 (NPN)</text>
+<text x="510" y="202" fill="#8b0000" font-size="12" font-weight="600" text-anchor="start">1 · C</text><text x="448" y="246" fill="#8b0000" font-size="12" font-weight="600" text-anchor="end">2 · B</text><text x="510" y="270" fill="#8b0000" font-size="12" font-weight="600" text-anchor="start">3 · E</text>
+</svg>
