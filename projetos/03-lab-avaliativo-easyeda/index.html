@@ -614,15 +614,68 @@
 
                     <li>
                         <h3>Escreva seu nome na serigrafia</h3>
-                        <p>Em <b>Camadas e Objetos</b>, clique no quadrado amarelo da <b>TopSilkLayer</b> <span class="n">2</span> (aparece um lápis). Clique em <b>Text</b> <span class="n">3</span> e clique numa área livre da placa. Clique no texto <code>TEXT</code> e, no painel da direita, troque o campo <b>Texto</b> <span class="n">4</span> pelo texto da sua ficha. Aperte <kbd>Enter</kbd>.</p>
+                        <p>Em <b>Camadas e Objetos</b>, clique no quadrado amarelo da <b>TopSilkLayer</b> <span class="n">2</span> (aparece um lápis). Clique em <b>Text</b> <span class="n">3</span> e clique numa área livre da placa. Clique no texto <code>TEXT</code> e, no painel da direita, troque o campo <b>Texto</b> <span class="n">4</span> por <code data-ficha="serigrafia">o texto da sua ficha</code>. Aperte <kbd>Enter</kbd>.</p>
                         <figure class="tela tela-estreita">
-                            <svg viewBox="0 0 300 150" role="img" aria-label="Painel Propriedades de texto com Camada TopSilkLayer e o campo Texto, com o nome da ficha, marcado">
-                                <rect class="r-win" x="1" y="1" width="298" height="148" />
-                                <rect class="r-bar" x="1" y="1" width="298" height="26" /><text class="r-tx" x="10" y="19">◢ Propriedades de texto</text>
-                                <text class="r-tx" x="12" y="56">Camada</text><rect class="r-campo" x="110" y="40" width="176" height="24" /><text class="r-tx" x="118" y="57">TopSilkLayer ▾</text>
-                                <text class="r-tx" x="12" y="90">Texto</text><rect class="r-campo r-ativo" x="110" y="74" width="176" height="24" /><text class="r-tx" x="118" y="91" data-ficha="serigrafia">NOME SOBRENOME</text>
-                                <text class="r-tx" x="12" y="124">Altura</text><rect class="r-campo" x="110" y="108" width="176" height="24" /><text class="r-tx" x="118" y="125">2.032mm</text>
-                                <rect class="r-hl" x="104" y="69" width="188" height="34" rx="6" /><g class="r-n"><circle cx="104" cy="69" r="10" /><text x="104" y="73">4</text></g>
+                            <svg viewBox="0 0 300 392" role="img" aria-label="Painel Propriedades de texto fiel ao EasyEDA Std com Objetos Selecionados 1, Camada TopSilkLayer, campo Texto com o nome gerado pela ficha marcado com 4, Família de Fonte Padrão, botão Gerenciamento de fontes, Largura da linha, Altura, Rotação, Bloqueado e ID">
+                                <rect class="r-win" x="1" y="1" width="298" height="390" fill="#ffffff" stroke="#d0d0d0" />
+                                <!-- Topo: Objetos Selecionados 1 -->
+                                <rect x="2" y="2" width="296" height="30" fill="#e1e1e1" />
+                                <text class="r-tx" x="14" y="21" fill="#3b3b3b" font-size="12.5">Objetos Selecionados</text>
+                                <text class="r-tx" x="182" y="21" fill="#3b3b3b" font-size="12.5">1</text>
+
+                                <!-- Cabeçalho da seção: Propriedades de texto -->
+                                <rect x="2" y="32" width="296" height="34" fill="#f2f2f2" />
+                                <polygon points="13,53 22,44 22,53" fill="#c8c8c8" />
+                                <text x="27" y="54" fill="#333333" font-size="15.5">Propriedades de texto</text>
+
+                                <!-- 1. Camada -->
+                                <text class="r-tx" x="14" y="92" fill="#333">Camada</text>
+                                <rect x="132" y="74" width="152" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="142" y="92" fill="#111">TopSilkLayer</text>
+                                <path d="M270 85l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <!-- 2. Texto (atualizado automaticamente pela ficha, destacado com 4) -->
+                                <text class="r-tx" x="14" y="126" fill="#333">Texto</text>
+                                <rect class="r-campo r-ativo" x="132" y="108" width="152" height="27" rx="1" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="139" y="126" fill="#111" data-ficha="serigrafia">—</text>
+                                <rect class="r-hl" x="127" y="104" width="162" height="35" rx="6" />
+                                <g class="r-n"><circle cx="127" cy="104" r="10" /><text x="127" y="108">4</text></g>
+
+                                <!-- 3. Família de Fo... -->
+                                <text class="r-tx" x="14" y="160" fill="#333">Família de Fo...</text>
+                                <rect x="132" y="142" width="152" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="142" y="160" fill="#111">Padrão</text>
+                                <path d="M270 153l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <!-- 4. Botão Gerenciamento de fontes -->
+                                <rect x="46" y="180" width="208" height="27" rx="3" fill="#fff" stroke="#26b99a" stroke-width="1.1" />
+                                <text x="150" y="198" fill="#26b99a" font-size="13" text-anchor="middle">Gerenciamento de fontes</text>
+
+                                <!-- 5. Largura da linha -->
+                                <text class="r-tx" x="14" y="235" fill="#333">Largura da linha</text>
+                                <rect x="132" y="217" width="152" height="27" rx="1" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="139" y="235" fill="#111">0.203mm</text>
+
+                                <!-- 6. Altura -->
+                                <text class="r-tx" x="14" y="269" fill="#333">Altura</text>
+                                <rect x="132" y="251" width="152" height="27" rx="1" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="139" y="269" fill="#111">2.032mm</text>
+
+                                <!-- 7. Rotação -->
+                                <text class="r-tx" x="14" y="303" fill="#333">Rotação</text>
+                                <rect x="132" y="285" width="152" height="27" rx="1" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="139" y="303" fill="#111">0</text>
+
+                                <!-- 8. Bloqueado -->
+                                <text class="r-tx" x="14" y="337" fill="#333">Bloqueado</text>
+                                <rect x="132" y="319" width="152" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="142" y="337" fill="#111">Não</text>
+                                <path d="M270 330l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <!-- 9. ID -->
+                                <text class="r-tx" x="14" y="371" fill="#333">ID</text>
+                                <rect x="132" y="353" width="152" height="27" rx="1" fill="#e2e2e2" stroke="#ccc" />
+                                <text class="r-tx" x="139" y="371" fill="#666">gge284</text>
                             </svg>
                         </figure>
                         <p class="ve">Você vê: seu nome em amarelo dentro da placa. Arraste-o se ficar em cima de uma peça. Sem acento: a fonte da placa não tem acentos.</p>

@@ -195,14 +195,14 @@
 
     // Guarda o texto padrão original de cada elemento [data-ficha] para restaurar ao zerar
     document.querySelectorAll('[data-ficha]').forEach((el) => {
-        el.dataset.padrao = el.textContent;
+        el.setAttribute('data-padrao', el.textContent);
     });
 
     function renderizarFicha(novaFicha) {
         ficha = novaFicha;
         document.querySelectorAll('[data-ficha]').forEach((el) => {
-            const k = el.dataset.ficha;
-            const padrao = el.dataset.padrao || '—';
+            const k = el.getAttribute('data-ficha');
+            const padrao = el.getAttribute('data-padrao') || '—';
             el.textContent = ficha ? (k === 'cor' ? ficha.cor.nome : ficha[k]) : padrao;
         });
         document.querySelectorAll('[data-ficha-cor]').forEach((el) => {
