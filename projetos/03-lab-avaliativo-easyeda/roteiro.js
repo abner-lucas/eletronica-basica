@@ -181,29 +181,56 @@
     });
 
     /* ------------------------------------------------------
-       2. Ficha individual (salva só neste navegador)
+       2. Ficha individual (gerada sob comando e zerada ao editar ou recarregar)
        ------------------------------------------------------ */
-    const CHAVE = 'eb:lb04:nome';
+    const formFicha = $('#ficha-form');
     const campo = $('#ficha-nome');
+    const aviso = $('#ficha-aviso');
     let ficha = null;
     const ouvintesFicha = [];
 
-    function aplicarFicha() {
-        ficha = E.fichaAluno(campo.value);
-        $('#ficha-aviso').hidden = !campo.value.trim() || Boolean(ficha);
+    // Remove qualquer valor antigo salvo no navegador em versões anteriores e limpa o campo ao carregar
+    try { localStorage.removeItem('eb:lb04:nome'); } catch (e) { /* sem armazenamento */ }
+    campo.value = '';
+
+    // Guarda o texto padrão original de cada elemento [data-ficha] para restaurar ao zerar
+    document.querySelectorAll('[data-ficha]').forEach((el) => {
+        el.dataset.padrao = el.textContent;
+    });
+
+    function renderizarFicha(novaFicha) {
+        ficha = novaFicha;
         document.querySelectorAll('[data-ficha]').forEach((el) => {
             const k = el.dataset.ficha;
-            const padrao = el.closest('svg') ? { projeto: 'LB04_NOME_SOBRENOME', serigrafia: 'NOME SOBRENOME' }[k] || '—' : '—';
+            const padrao = el.dataset.padrao || '—';
             el.textContent = ficha ? (k === 'cor' ? ficha.cor.nome : ficha[k]) : padrao;
         });
-        document.querySelectorAll('[data-ficha-cor]').forEach((el) => { el.style.background = ficha ? ficha.cor.hex : 'transparent'; });
+        document.querySelectorAll('[data-ficha-cor]').forEach((el) => {
+            el.style.background = ficha ? ficha.cor.hex : 'transparent';
+        });
         $('#v3d-medida').textContent = ficha ? `${ficha.largura} × ${ficha.altura} MM` : '— × — MM';
-        try { localStorage.setItem(CHAVE, campo.value); } catch (e) { /* sem armazenamento */ }
         ouvintesFicha.forEach((f) => f(ficha));
     }
-    try { campo.value = localStorage.getItem(CHAVE) || ''; } catch (e) { /* sem armazenamento */ }
-    campo.addEventListener('input', aplicarFicha);
-    aplicarFicha();
+
+    // Ao editar o nome na caixa, zera imediatamente as informações até clicar em "Gerar ficha"
+    campo.addEventListener('input', () => {
+        aviso.hidden = true;
+        if (ficha !== null) renderizarFicha(null);
+    });
+
+    formFicha.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const gerada = E.fichaAluno(campo.value);
+        aviso.hidden = Boolean(gerada);
+        renderizarFicha(gerada);
+    });
+
+    formFicha.addEventListener('reset', () => {
+        aviso.hidden = true;
+        renderizarFicha(null);
+    });
+
+    renderizarFicha(null);
 
     // Divisores: o resistor se desenha quando aparece
     if ('IntersectionObserver' in window) {

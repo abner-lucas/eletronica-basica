@@ -40,7 +40,8 @@
 .divisor.visivel path, html:not(.js) .divisor path { stroke-dashoffset: 0; }
 
 /* ---------- Ficha ---------- */
-.ficha-grade { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.ficha-grade { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
+.ficha-form { display: grid; gap: 14px; }
 .ficha-campo { display: grid; gap: 8px; }
 .ficha-campo span { font: 0.8rem var(--fonte-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
 .ficha-campo input {
@@ -48,6 +49,8 @@
     background: var(--papel-3); color: var(--tinta); font: 500 1.15rem var(--fonte-corpo);
 }
 .ficha-campo input:focus { outline: 3px solid var(--cobre); outline-offset: 2px; }
+.ficha-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.ficha-acoes .botao { min-height: 46px; padding: 0 20px; }
 .ficha-saida { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1.5px solid var(--tinta); border-radius: var(--raio-m); background: var(--papel-3); overflow: hidden; }
 .ficha-saida > div { padding: 14px 18px; border-bottom: 1px dashed var(--linha-forte); }
 .ficha-saida > div:nth-child(odd) { border-right: 1px dashed var(--linha-forte); }
