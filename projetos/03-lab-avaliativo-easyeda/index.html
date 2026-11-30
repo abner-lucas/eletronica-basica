@@ -395,20 +395,127 @@
                         <h3>Trace as trilhas</h3>
                         <p>No painel <b>Ferramentas PCB</b>, clique em <b>Track</b> <span class="n">1</span>. Clique no centro de um furo, clique para fazer as curvas, clique no furo de destino e aperte o <b>botão direito</b> para terminar. Siga as linhas finas azuis até não sobrar nenhuma.</p>
                         <figure class="tela">
-                            <svg viewBox="0 0 520 120" role="img" aria-label="Painéis Ferramentas PCB, com Track e Text marcados, e Camadas e Objetos, com o lápis da TopSilkLayer marcado">
-                                <rect class="r-win" x="1" y="1" width="270" height="96" />
-                                <rect class="r-bar" x="1" y="1" width="270" height="22" /><text class="r-tx" x="8" y="16">Ferramentas PCB</text>
-                                <path class="r-ico" d="M16 34v14h12" /><circle class="r-ico" cx="52" cy="42" r="6" /><path class="r-ico" d="M78 38a5 5 0 1 1 0 .1M83 38v12" /><path class="r-ico" d="M102 34h14M109 34v16" /><path class="r-ico" d="M130 48a8 8 0 0 1 14-8" /><path class="r-ico" d="M156 48a8 8 0 0 1 14-8" /><circle class="r-ico" cx="190" cy="42" r="7" /><path class="r-ico" d="M210 36l4 12 4-8 4 8" /><path class="r-ico" d="M236 36l10 12M246 36l-10 12" />
-                                <path class="r-ico" d="M14 76l4-12h10M40 78l10-12M60 66l12 12M90 66h14v12H90z" /><rect class="r-ico" x="118" y="66" width="12" height="12" />
-                                <rect class="r-hl" x="8" y="28" width="28" height="26" rx="5" /><g class="r-n"><circle cx="8" cy="28" r="9" /><text x="8" y="32">1</text></g>
-                                <rect class="r-hl" x="96" y="28" width="28" height="26" rx="5" /><g class="r-n"><circle cx="96" cy="28" r="9" /><text x="96" y="32">3</text></g>
-                                <text class="r-mini r-esq" x="8" y="112">Track (W) · Text (S)</text>
-                                <rect class="r-win" x="290" y="1" width="228" height="96" />
-                                <rect class="r-bar" x="290" y="1" width="228" height="22" /><text class="r-tx" x="298" y="16">Camadas e Objetos</text>
-                                <rect x="292" y="28" width="30" height="20" fill="#ff0000" /><text class="r-tx" x="350" y="43">👁 TopLayer</text>
-                                <rect x="292" y="50" width="30" height="20" fill="#0000ff" /><text class="r-tx" x="350" y="65">👁 BottomLayer</text>
-                                <rect x="292" y="72" width="30" height="20" fill="#ffcc00" /><text class="r-tx" x="300" y="87">✎</text><text class="r-tx" x="350" y="87">👁 TopSilkLayer</text>
-                                <rect class="r-hl" x="288" y="68" width="38" height="28" rx="5" /><g class="r-n"><circle cx="288" cy="68" r="9" /><text x="288" y="72">2</text></g>
+                            <svg viewBox="0 0 582 152" role="img" aria-label="Painéis Ferramentas PCB, com Track (1) e Text (3) marcados, e Camadas e Objetos, com as abas Todas, Cobreadas e Não-Cobreadas e o lápis na camada TopSilkLayer (2) marcado">
+                                <!-- ============ JANELA 1: Ferramentas PCB ============ -->
+                                <rect class="r-win" x="1" y="1" width="312" height="126" rx="5" />
+                                <path d="M2 27V6a4 4 0 0 1 4-4h302a4 4 0 0 1 4 4v21z" fill="#efefef" />
+                                <line x1="1" y1="27" x2="313" y2="27" stroke="#d9d9d9" />
+                                <text class="r-tx" x="10" y="19" fill="#3b3b3b">Ferramentas PCB</text>
+                                <line x1="292" y1="15" x2="305" y2="15" stroke="#666" stroke-width="1.8" stroke-linecap="round" />
+
+                                <!-- Linha 1 de ícones (10 ícones: Track, Pad, Via, Text, Arc, Center Arc, Circle, Hand, Hole, Image) -->
+                                <!-- 1. Track -->
+                                <circle cx="16" cy="45" r="2.1" fill="#fff" stroke="#333" stroke-width="1.4" />
+                                <path d="M18.1 45H23V58H27.9" fill="none" stroke="#333" stroke-width="1.4" stroke-linejoin="round" />
+                                <circle cx="30" cy="58" r="2.1" fill="#fff" stroke="#333" stroke-width="1.4" />
+                                <!-- 2. Pad -->
+                                <circle cx="53" cy="52" r="5.8" fill="none" stroke="#333" stroke-width="3.5" />
+                                <!-- 3. Via -->
+                                <circle cx="79" cy="49" r="4" fill="none" stroke="#333" stroke-width="2" />
+                                <path d="M83 49H90M79 53V60" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" />
+                                <!-- 4. Text (T vazado com serifa) -->
+                                <path d="M103 44h16v4.2h-1.8v-2.2h-4.4v11.6h2.1v1.8h-7.8v-1.8h2.1V46h-4.4v2.2H103z" fill="none" stroke="#333" stroke-width="1.25" stroke-linejoin="round" />
+                                <!-- 5. Arc -->
+                                <path d="M140 60a8 8 0 1 1 8-8" fill="none" stroke="#333" stroke-width="1.35" stroke-linecap="round" />
+                                <path d="M140 60v-8h8" fill="none" stroke="#333" stroke-width="1.1" stroke-dasharray="1.6 1.4" />
+                                <!-- 6. Center Arc -->
+                                <path d="M169 60a8 8 0 1 1 8-8" fill="none" stroke="#333" stroke-width="1.35" stroke-linecap="round" />
+                                <path d="M169 52v8" fill="none" stroke="#333" stroke-width="1.1" stroke-dasharray="1.6 1.4" />
+                                <circle cx="169" cy="60" r="1.3" fill="#333" />
+                                <!-- 7. Circle -->
+                                <circle cx="198" cy="52" r="7.6" fill="none" stroke="#333" stroke-width="1.3" />
+                                <!-- 8. Hand -->
+                                <path d="M223 53v-6.5a1.1 1.1 0 0 1 2.2 0v5M225.2 49.5v-5a1.1 1.1 0 0 1 2.2 0v5M227.4 49.5v-4.2a1.1 1.1 0 0 1 2.2 0v5.2M229.6 50.5v-3.2a1.1 1.1 0 0 1 2.2 0v6.2c0 3.8-2.3 6.2-5.5 6.2-2.5 0-4.1-1.3-5.4-3.6l-1.7-2.8a1.1 1.1 0 0 1 1.7-1.3l2.1 1.8z" fill="none" stroke="#333" stroke-width="1.2" stroke-linejoin="round" />
+                                <!-- 9. Hole -->
+                                <circle cx="256" cy="52" r="5.5" fill="none" stroke="#333" stroke-width="1.3" />
+                                <path d="M248 44l4 4M264 44l-4 4M248 60l4-4M264 60l-4-4" stroke="#333" stroke-width="1.3" stroke-linecap="round" />
+                                <!-- 10. Image -->
+                                <rect x="277" y="45" width="16" height="13.5" rx="1" fill="none" stroke="#333" stroke-width="1.3" />
+                                <circle cx="289" cy="49" r="1.4" fill="#333" />
+                                <path d="M277 55.5l4.2-4 3.8 3.2 3.5-2.3 4.5 3.1" fill="none" stroke="#333" stroke-width="1.2" stroke-linejoin="round" />
+
+                                <!-- Linha 2 de ícones (9 ícones: Origin, Angle, Measure, Copper Area, Solid Region, Dimension, Rect, Group, Frame) -->
+                                <!-- 1. Origin -->
+                                <circle cx="16" cy="83" r="1.9" fill="#333" />
+                                <path d="M16 83h13m-3-2.2l3 2.2-3 2.2M16 83v14m-2.2-3l2.2 3 2.2-3" fill="none" stroke="#333" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                                <!-- 2. Angle -->
+                                <path d="M58 83L45 96h15" fill="none" stroke="#333" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M50 91a6.5 6.5 0 0 1 2.2 5" fill="none" stroke="#333" stroke-width="1.15" />
+                                <!-- 3. Measure -->
+                                <circle cx="75" cy="84" r="2" fill="#fff" stroke="#333" stroke-width="1.3" />
+                                <path d="M76.6 85.6l8.8 8.8" stroke="#333" stroke-width="1.3" stroke-dasharray="2.2 1.8" />
+                                <circle cx="87" cy="96" r="2" fill="#fff" stroke="#333" stroke-width="1.3" />
+                                <!-- 4. Copper Area (tracejado em degrau) -->
+                                <path d="M102 90h5v-6h11v6h-4v7h-12z" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="2.2 1.5" />
+                                <!-- 5. Solid Region (sólido em degrau) -->
+                                <path d="M131 90h5v-6h12v13h-17z" fill="none" stroke="#333" stroke-width="1.3" stroke-linejoin="round" />
+                                <!-- 6. Dimension -->
+                                <path d="M162 96l13-13m-13 9.5v3.5h3.5m9.5-13h-3.5m3.5 0v3.5M165.5 87.5l5 5M167.5 85.5l5 5" fill="none" stroke="#333" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                                <!-- 7. Rect -->
+                                <rect x="191" y="84" width="14" height="13" fill="none" stroke="#333" stroke-width="1.3" />
+                                <!-- 8. Group -->
+                                <rect x="221" y="85" width="6.5" height="6.5" fill="none" stroke="#333" stroke-width="1.2" />
+                                <rect x="225.5" y="89.5" width="6.5" height="6.5" fill="none" stroke="#333" stroke-width="1.2" />
+                                <rect x="218" y="82" width="2.2" height="2.2" fill="none" stroke="#333" stroke-width="1.1" />
+                                <rect x="233" y="82" width="2.2" height="2.2" fill="none" stroke="#333" stroke-width="1.1" />
+                                <rect x="218" y="97" width="2.2" height="2.2" fill="none" stroke="#333" stroke-width="1.1" />
+                                <rect x="233" y="97" width="2.2" height="2.2" fill="none" stroke="#333" stroke-width="1.1" />
+                                <!-- 9. Frame -->
+                                <rect x="247" y="84" width="17" height="13" fill="none" stroke="#333" stroke-width="1.3" />
+                                <path d="M255 92h9M255 94.5h9M255 92v5M259.5 92v5" stroke="#333" stroke-width="1.1" />
+
+                                <!-- Destaques 1 (Track) e 3 (Text) -->
+                                <rect class="r-hl" x="9" y="38" width="28" height="27" rx="5" /><g class="r-n"><circle cx="9" cy="38" r="9" /><text x="9" y="42">1</text></g>
+                                <rect class="r-hl" x="97" y="38" width="28" height="27" rx="5" /><g class="r-n"><circle cx="97" cy="38" r="9" /><text x="97" y="42">3</text></g>
+                                <text class="r-mini r-esq" x="8" y="143">1 = Track (W) · 2 = TopSilkLayer · 3 = Text (S)</text>
+
+                                <!-- ============ JANELA 2: Camadas e Objetos ============ -->
+                                <rect class="r-win" x="328" y="1" width="252" height="145" rx="3" />
+                                <rect x="329" y="2" width="250" height="26" fill="#efefef" />
+                                <line x1="328" y1="28" x2="580" y2="28" stroke="#d5d5d5" />
+                                <text class="r-tx" x="336" y="19" fill="#3b3b3b">Camadas e Objetos</text>
+                                <!-- Alfinete, engrenagem e minimizar -->
+                                <path d="M527 9l5 5-1.4 1.4-1-1-2.8 2.8.9 2-1.1 1.1-2.4-2.4-3 3-.8-.8 3-3-2.4-2.4 1.1-1.1 2 .9 2.8-2.8-1-1z" fill="#666" />
+                                <circle cx="546" cy="15" r="4.4" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="2 1.3" />
+                                <circle cx="546" cy="15" r="2.2" fill="none" stroke="#666" stroke-width="1.2" />
+                                <line x1="559" y1="15" x2="572" y2="15" stroke="#666" stroke-width="1.8" stroke-linecap="round" />
+
+                                <!-- Abas: Todas | Cobreadas | Não-Cobreadas -->
+                                <rect x="329" y="28" width="58" height="28" fill="#ffffff" />
+                                <text x="358" y="46" fill="#1d63b8" font-size="12.5" font-weight="700" text-anchor="middle">Todas</text>
+                                <rect x="387" y="28" width="84" height="28" fill="#e4e4e4" stroke="#d3d3d3" />
+                                <text x="429" y="46" fill="#333" font-size="12.5" text-anchor="middle">Cobreadas</text>
+                                <rect x="471" y="28" width="108" height="28" fill="#e4e4e4" stroke="#d3d3d3" />
+                                <text x="525" y="46" fill="#333" font-size="12.5" text-anchor="middle">Não-Cobreadas</text>
+
+                                <!-- Linha 1: TopLayer (vermelho + fundo cinza) -->
+                                <rect x="329" y="60" width="32" height="28" fill="#ff0000" />
+                                <rect x="361" y="60" width="218" height="28" fill="#dcdcdc" />
+                                <path d="M369 74q8-7 16 0q-8 7-16 0z" fill="#fff" stroke="#666" stroke-width="1.2" />
+                                <circle cx="377" cy="74" r="3.2" fill="#6e7a8a" /><circle cx="377" cy="74" r="1.5" fill="#1b222c" /><circle cx="375.9" cy="73" r=".7" fill="#fff" />
+                                <text x="394" y="79" fill="#0b2e59" font-size="13">TopLayer</text>
+
+                                <!-- Linha 2: BottomLayer (azul + fundo cinza) -->
+                                <rect x="329" y="88" width="32" height="28" fill="#0000ff" />
+                                <rect x="361" y="88" width="218" height="28" fill="#dcdcdc" />
+                                <path d="M369 102q8-7 16 0q-8 7-16 0z" fill="#fff" stroke="#666" stroke-width="1.2" />
+                                <circle cx="377" cy="102" r="3.2" fill="#6e7a8a" /><circle cx="377" cy="102" r="1.5" fill="#1b222c" /><circle cx="375.9" cy="101" r=".7" fill="#fff" />
+                                <text x="394" y="107" fill="#0b2e59" font-size="13">BottomLayer</text>
+
+                                <!-- Linha 3: TopSilkLayer (amarelo com lápis + fundo branco ativo) -->
+                                <rect x="329" y="116" width="32" height="28" fill="#f5c400" />
+                                <rect x="361" y="116" width="218" height="28" fill="#ffffff" />
+                                <!-- Ícone do lápis colorido dentro do quadrado amarelo -->
+                                <path d="M349.5 121.5l3 3-7.5 7.5-3-3z" fill="#e67e22" stroke="#8a4b08" stroke-width=".7" />
+                                <path d="M351 120l2.5 2.5-1.5 1.5-2.5-2.5z" fill="#e06666" stroke="#7a2e2e" stroke-width=".6" />
+                                <path d="M342 129l3 3-4.2 1.4z" fill="#f5deb3" stroke="#666" stroke-width=".6" />
+                                <path d="M340.6 132l1.2 1.2-1.8.5z" fill="#222" />
+                                <path d="M369 130q8-7 16 0q-8 7-16 0z" fill="#fff" stroke="#666" stroke-width="1.2" />
+                                <circle cx="377" cy="130" r="3.2" fill="#6e7a8a" /><circle cx="377" cy="130" r="1.5" fill="#1b222c" /><circle cx="375.9" cy="129" r=".7" fill="#fff" />
+                                <text x="394" y="135" fill="#0b2e59" font-size="13">TopSilkLayer</text>
+
+                                <!-- Destaque 2 (TopSilkLayer) -->
+                                <rect class="r-hl" x="326" y="114" width="38" height="32" rx="5" /><g class="r-n"><circle cx="326" cy="114" r="9" /><text x="326" y="118">2</text></g>
                             </svg>
                         </figure>
                         <p class="ve">Você vê: trilhas vermelhas (camada de cima) e nenhuma linha fina azul sobrando.</p>
