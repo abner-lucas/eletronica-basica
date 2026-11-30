@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.22">
+    <link rel="stylesheet" href="style.css?v=2026.11.30">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -198,6 +198,14 @@
                         Copie um <li class="registro"> e cole no TOPO da lista.
                         data-tipo: info (azul) · prazo (âmbar) · ok (verde)
                     -->
+                    <li class="registro" data-tipo="prazo">
+                        <time class="registro-data" datetime="2026-11-30"><b>30</b> nov 2026</time>
+                        <div class="registro-corpo">
+                            <span class="registro-tipo"><i class="led-ponto"></i>Laboratório avaliativo</span>
+                            <h3>LB-04: Do esquema ao 3D com o seu nome</h3>
+                            <p>O roteiro do laboratório avaliativo no EasyEDA Std está em <a href="projetos/03-lab-avaliativo-easyeda/index.html">Atividades</a>. Gere a sua ficha antes de começar: cada placa tem o nome, o tamanho e a cor do seu autor.</p>
+                        </div>
+                    </li>
                     <li class="registro" data-tipo="ok">
                         <time class="registro-data" datetime="2026-11-22"><b>22</b> nov 2026</time>
                         <div class="registro-corpo">
@@ -258,14 +266,29 @@
                            o carimbo e troque o <span class="acao-bloqueada"> por um <a class="botao botao-cobre">.
                     -->
 
-                    <article class="chip-ci destaque" data-categoria="pratica">
+                    <article class="chip-ci destaque" data-categoria="avaliacao">
+                        <div class="chip-topo">
+                            <span class="chip-codigo">LB-04</span>
+                            <span class="chip-cat">laboratório avaliativo · individual</span>
+                        </div>
+                        <h3>Do esquema ao 3D com o seu nome</h3>
+                        <p>Seletor de LEDs com diodo de proteção e chave de duas posições, só com peças de furo: esquema, placa, trilhas, DRC e vista 3D no EasyEDA Std. Cada aluno recebe uma ficha com o texto, o tamanho e a cor da própria placa.</p>
+                        <img class="chip-foto" src="projetos/03-lab-avaliativo-easyeda/img/capa-3d.png?v=2026.11.30" width="569" height="427" alt="" loading="lazy">
+                        <ul class="chip-tags"><li>Avaliativo</li><li>EasyEDA Std</li><li>Peças de furo</li><li>3D</li></ul>
+                        <a href="projetos/03-lab-avaliativo-easyeda/index.html" class="botao botao-cobre">
+                            Abrir laboratório
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+                        </a>
+                    </article>
+
+                    <article class="chip-ci" data-categoria="pratica">
                         <div class="chip-topo">
                             <span class="chip-codigo">AT-02</span>
                             <span class="chip-cat">prática de laboratório · individual ou dupla · 3–4 aulas</span>
                         </div>
                         <h3>Pisca-LED com NE555: do esquema à placa 3D</h3>
                         <p>Monte no EasyEDA Std um oscilador astável com NE555: esquema, encapsulamentos, layout da PCB, trilhas, DRC e vista 3D. O roteiro traz um oscilador interativo, o esquema e a placa de referência, o checklist e a rubrica.</p>
-                        <img class="chip-foto" src="projetos/01-pisca-led-ne555/img/pcb-3d.svg?v=2026.11.22" width="820" height="560" alt="" loading="lazy">
+                        <img class="chip-foto" src="projetos/01-pisca-led-ne555/img/pcb-3d.svg?v=2026.11.30" width="820" height="560" alt="" loading="lazy">
                         <ul class="chip-tags"><li>NE555 astável</li><li>EasyEDA Std</li><li>PCB</li><li>3D</li></ul>
                         <a href="projetos/01-pisca-led-ne555/index.html" class="botao botao-cobre">
                             Abrir roteiro
@@ -280,7 +303,7 @@
                         </div>
                         <h3>Luz noturna com LDR e BC548: divisor e chave NPN</h3>
                         <p>Descubra intuitivamente como um fotorresistor (LDR) em divisor de tensão comanda a base de um transistor BC548 para acender um LED ao escurecer. Inclui bancada interativa, diagnóstico, experimentos e placa 3D sem cruzamentos.</p>
-                        <img class="chip-foto" src="projetos/02-luz-noturna-ldr-bc548/img/pcb-3d.svg?v=2026.11.22" width="820" height="560" alt="" loading="lazy">
+                        <img class="chip-foto" src="projetos/02-luz-noturna-ldr-bc548/img/pcb-3d.svg?v=2026.11.30" width="820" height="560" alt="" loading="lazy">
                         <ul class="chip-tags"><li>Divisor de tensão</li><li>LDR</li><li>BC548 NPN</li><li>EasyEDA Std</li></ul>
                         <a href="projetos/02-luz-noturna-ldr-bc548/index.html" class="botao botao-cobre">
                             Abrir laboratório
@@ -361,6 +384,12 @@
                                 <td><strong>Laboratório: Luz noturna com LDR e BC548</strong><span>Divisor de tensão com LDR, transistor NPN como chave eletrônica, bancada virtual e placa no EasyEDA Std (estudo livre, com versão para impressão/PDF).</span></td>
                                 <td class="bom-fmt">página · PDF</td>
                                 <td class="bom-acao"><a class="link-baixar" href="projetos/02-luz-noturna-ldr-bc548/index.html">abrir</a></td>
+                            </tr>
+                            <tr>
+                                <td class="bom-ref">LAB-04</td>
+                                <td><strong>Laboratório avaliativo LB-04</strong><span>Ficha individual e passo a passo do esquema ao 3D no EasyEDA Std.</span></td>
+                                <td class="bom-fmt">página</td>
+                                <td class="bom-acao"><a class="link-baixar" href="projetos/03-lab-avaliativo-easyeda/index.html">abrir</a></td>
                             </tr>
                             <tr>
                                 <td class="bom-ref">ROT-02</td>
@@ -538,7 +567,7 @@
         <p class="rodape-serigrafia" aria-hidden="true">EB-PORTAL · REV 2026 · MATERIAL DIDÁTICO</p>
     </footer>
 
-    <script src="logica.js?v=2026.11.22"></script>
-    <script src="script.js?v=2026.11.22"></script>
+    <script src="logica.js?v=2026.11.30"></script>
+    <script src="script.js?v=2026.11.30"></script>
 </body>
 </html>

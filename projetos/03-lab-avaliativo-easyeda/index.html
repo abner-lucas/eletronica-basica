@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LB-04 · Do esquema ao 3D · Eletrônica Básica</title>
+    <meta name="description" content="Laboratório avaliativo de Eletrônica Básica (IFPA Campus Breves): esquema, placa e vista 3D no EasyEDA Std, com ficha individual para cada aluno.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a2c'/%3E%3Cpath d='M3 16h6l2-5 3 10 3-10 3 10 2-5h7' fill='none' stroke='%23e9894a' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var salvo = localStorage.getItem('eb:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=2026.11.30">
+    <link rel="stylesheet" href="roteiro.css?v=2026.11.30">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../../index.html" class="marca" aria-label="Eletrônica Básica, voltar ao portal">
+                <svg class="marca-simbolo" viewBox="0 0 44 20" aria-hidden="true">
+                    <path d="M1 10h9l2.5-6 4 12 4-12 4 12 4-12 2.5 6h12" />
+                    <circle cx="1.5" cy="10" r="1.5" /><circle cx="42.5" cy="10" r="1.5" />
+                </svg>
+                <span class="marca-texto">Eletrônica <em>Básica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Partes do laboratório">
+                <a href="#ficha">Ficha</a>
+                <a href="#esquema">1 · Esquema</a>
+                <a href="#pcb">2 · PCB</a>
+                <a href="#vista3d">3 · 3D</a>
+                <a href="#entrega">Entrega</a>
+                <a href="../../index.html#atividades" class="menu-voltar">← Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="led-tri" d="M6 7h10l-5 8z" /><path d="M6 15.5h10M11 15.5V21M11 2v5" /><path class="led-raios" d="M17 4l3-3M19 8l3-3" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ============ ABERTURA: o que se espera ============ -->
+        <section class="abertura" id="inicio">
+            <div class="abertura-grade">
+                <div class="abertura-texto">
+                    <p class="abertura-kicker"><span>LB-04</span><span>Laboratório avaliativo</span><span>EasyEDA Std</span></p>
+                    <h1 class="abertura-titulo roteiro-titulo" data-palavras>Do esquema ao <em>3D</em> com o seu nome</h1>
+                    <p class="abertura-lede entra" style="--atraso:.4s">Um seletor de LEDs: a chave escolhe qual dos dois LEDs acende, e o diodo protege o circuito se a fonte for ligada ao contrário. Você desenha o esquema, gera a placa e vê a placa em 3D, com o seu nome impresso nela.</p>
+
+                    <h2 class="espera-titulo entra" style="--atraso:.5s">O que se espera no final</h2>
+                    <ol class="espera entra" style="--atraso:.6s">
+                        <li><b>Esquema</b> com borne, diodo, chave, dois resistores e dois LEDs ligados.</li>
+                        <li><b>PCB</b> no tamanho da sua ficha, com trilhas, seu nome na serigrafia e DRC sem erros.</li>
+                        <li><b>3D</b> na cor da sua ficha.</li>
+                    </ol>
+                    <div class="abertura-acoes entra" style="--atraso:.7s">
+                        <a href="#ficha" class="botao botao-cobre">Gerar minha ficha <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                    </div>
+                </div>
+
+                <figure class="placa vitrine3d entra" style="--atraso:.3s">
+                    <div class="placa-serigrafia" aria-hidden="true"><span>LB-04 · RESULTADO</span><span id="v3d-medida">— × — MM</span></div>
+                    <div class="v3d" id="v3d" role="img" aria-label="Placa em 3D com borne azul, diodo, chave deslizante, dois resistores, dois LEDs e o seu nome na serigrafia. Arraste para girar.">
+                        <canvas id="v3d-canvas"></canvas>
+                        <p class="v3d-fallback" hidden>A vista 3D não abriu neste navegador. O resultado esperado está descrito ao lado.</p>
+                    </div>
+                    <div class="v3d-controles">
+                        <button type="button" class="chip-botao" id="v3d-montar">Montar de novo</button>
+                        <button type="button" class="chip-botao" id="v3d-energia" aria-pressed="false">Ligar a fonte</button>
+                        <button type="button" class="chip-botao" id="v3d-chave">Mover a chave</button>
+                        <span class="v3d-dica">Arraste para girar</span>
+                    </div>
+                </figure>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h160l6-9 10 18 10-18 10 18 10-18 6 9h138" /><circle cx="2" cy="12" r="3" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ FICHA ============ -->
+        <section id="ficha" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="4" y="2" width="40" height="16" rx="3" /><path class="raio" d="M10 10h28" /></svg><span>00 · sua ficha</span></p>
+                        <h2 class="titulo" data-palavras>Sua placa é só sua</h2>
+                    </div>
+                    <p class="cabecalho-desc">Digite seu nome completo. A ficha mostra o texto, o tamanho e a cor que <strong>a sua</strong> placa deve ter. Placa com a ficha de outra pessoa não vale.</p>
+                </header>
+
+                <div class="ficha-grade">
+                    <label class="ficha-campo">
+                        <span>Nome completo</span>
+                        <input type="text" id="ficha-nome" autocomplete="name" placeholder="ex.: Maria José de Souza" spellcheck="false">
+                    </label>
+                    <dl class="ficha-saida" aria-live="polite" id="ficha-saida">
+                        <div><dt>Nome do projeto</dt><dd><code data-ficha="projeto">—</code></dd></div>
+                        <div><dt>Texto na serigrafia</dt><dd><code data-ficha="serigrafia">—</code></dd></div>
+                        <div><dt>Largura × Altura</dt><dd><code><span data-ficha="largura">—</span> × <span data-ficha="altura">—</span> mm</code></dd></div>
+                        <div><dt>Cor da placa</dt><dd><i class="amostra" data-ficha-cor></i><code data-ficha="cor">—</code></dd></div>
+                    </dl>
+                </div>
+                <p class="ficha-aviso" id="ficha-aviso" hidden>Digite nome e sobrenome.</p>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h160l6-9 10 18 10-18 10 18 10-18 6 9h138" /><circle cx="2" cy="12" r="3" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ PARTE 1 · ESQUEMA ============ -->
+        <section id="esquema" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h16M32 10h16M16 3h16l-8 12zM16 16h16" /></svg><span>01 · esquema</span></p>
+                        <h2 class="titulo" data-palavras>Desenhe as ligações</h2>
+                    </div>
+                    <p class="cabecalho-desc">Antes de começar: tenha uma conta no EasyEDA e use o computador (no celular o editor não funciona bem).</p>
+                </header>
+
+                <ol class="passos-lab">
+                    <li>
+                        <h3>Abra o editor</h3>
+                        <p>Acesse <a href="https://easyeda.com/editor" target="_blank" rel="noopener noreferrer">easyeda.com/editor<span class="sr-only"> (abre em nova aba)</span></a> e entre com sua conta (<b>Conectar</b>, no canto de cima).</p>
+                    </li>
+
+                    <li>
+                        <h3>Crie o projeto</h3>
+                        <p>Clique em <b>Novo projeto</b>. No aviso que aparece, clique em <b class="ui-nome">New Std Project</b> <span class="n">1</span>, não no botão azul. Em <b>Título</b>, digite <code data-ficha="projeto">o nome do projeto da ficha</code> <span class="n">2</span> e clique em <b>Salvar</b> <span class="n">3</span>.</p>
+                        <div class="telas">
+                            <figure class="tela">
+                                <svg viewBox="0 0 520 132" role="img" aria-label="Aviso New project notice com os botões New Pro Project, New Std Project e Cancelar; o New Std Project está marcado">
+                                    <rect class="r-win" x="1" y="1" width="518" height="130" rx="2" />
+                                    <rect class="r-bar" x="1" y="1" width="518" height="24" />
+                                    <text class="r-tx" x="10" y="17">New project notice</text><text class="r-tx" x="500" y="17">✕</text>
+                                    <text class="r-tx r-cinza" x="14" y="50">EasyEDA Pro has been released for several years…</text>
+                                    <rect class="r-caixa" x="14" y="90" width="11" height="11" /><text class="r-tx" x="30" y="100">Don't show this notice again today.</text>
+                                    <rect class="r-btn" x="262" y="84" width="88" height="26" rx="2" /><text class="r-btn-tx" x="306" y="101">New Pro Project</text>
+                                    <rect class="r-btn-l" x="358" y="84" width="84" height="26" rx="2" /><text class="r-azul" x="400" y="101">New Std Project</text>
+                                    <rect class="r-btn-l" x="448" y="84" width="62" height="26" rx="2" /><text class="r-azul" x="479" y="101">Cancelar</text>
+                                    <rect class="r-hl" x="353" y="79" width="94" height="36" rx="6" />
+                                    <g class="r-n"><circle cx="353" cy="79" r="10" /><text x="353" y="83">1</text></g>
+                                </svg>
+                            </figure>
+                            <figure class="tela">
+                                <svg viewBox="0 0 520 132" role="img" aria-label="Janela Criar novo projeto com o campo Título e o botão Salvar marcados">
+                                    <rect class="r-win" x="1" y="1" width="518" height="130" rx="2" />
+                                    <rect class="r-bar" x="1" y="1" width="518" height="24" />
+                                    <text class="r-tx" x="10" y="17">Criar novo projeto</text><text class="r-tx" x="500" y="17">✕</text>
+                                    <text class="r-tx" x="18" y="50">Folder:</text><rect class="r-campo" x="90" y="36" width="410" height="22" /><text class="r-tx" x="98" y="51">▸ seu usuário</text>
+                                    <text class="r-tx" x="18" y="80">Título:</text><rect class="r-campo r-ativo" x="90" y="66" width="410" height="22" /><text class="r-tx" x="98" y="81" data-ficha="projeto">LB04_NOME_SOBRENOME</text>
+                                    <rect class="r-hl" x="86" y="62" width="418" height="30" rx="6" />
+                                    <g class="r-n"><circle cx="86" cy="62" r="10" /><text x="86" y="66">2</text></g>
+                                    <rect class="r-btn" x="372" y="100" width="62" height="24" rx="2" /><text class="r-btn-tx" x="403" y="116">✓ Salvar</text>
+                                    <rect class="r-btn" x="440" y="100" width="62" height="24" rx="2" /><text class="r-btn-tx" x="471" y="116">Cancelar</text>
+                                    <rect class="r-hl" x="367" y="96" width="72" height="32" rx="6" />
+                                    <g class="r-n"><circle cx="367" cy="96" r="10" /><text x="367" y="100">3</text></g>
+                                </svg>
+                            </figure>
+                        </div>
+                        <p class="ve">Você vê: a folha do esquema em branco, com a legenda no canto. Em <b>Drawn By</b> já aparece o seu usuário.</p>
+                    </li>
+
+                    <li>
+                        <h3>Coloque as sete peças</h3>
+                        <p>Na barra da esquerda, clique em <b>Common Library</b>. Clique no símbolo da peça, clique na folha para soltar e aperte <kbd>Esc</kbd>.</p>
+                        <ul class="pecas">
+                            <li><span class="n">1</span> <b>Resistor</b>: duas vezes</li>
+                            <li><span class="n">2</span> <b>LED</b> (em Diodos): duas vezes</li>
+                            <li><span class="n">3</span> <b>Diodo</b> <code>1N4007W</code> (em Diodos)</li>
+                            <li><span class="n">4</span> <b>Chave</b> <code>SK-12D02-VG5</code> (em Chave)</li>
+                            <li><span class="n">5</span> <b>Borne</b> <code>CONN-TH_2P-P5.00</code> (em Conector)</li>
+                        </ul>
+                        <figure class="tela tela-estreita">
+                            <svg viewBox="0 0 300 330" role="img" aria-label="Painel Common Library com o resistor, o LED, o diodo 1N4007W, a chave SK-12D02-VG5 e o borne CONN-TH_2P-P5.00 marcados">
+                                <rect class="r-win" x="1" y="1" width="298" height="328" />
+                                <rect class="r-lateral" x="1" y="1" width="58" height="328" />
+                                <rect class="r-lat-ativo" x="1" y="10" width="58" height="50" />
+                                <rect class="r-icone" x="20" y="16" width="18" height="16" rx="2" /><text class="r-mini r-azul" x="30" y="44">Common</text><text class="r-mini r-azul" x="30" y="54">Library</text>
+                                <text class="r-tx" x="70" y="22">Resistor</text>
+                                <path class="r-simb" d="M76 44h12l4-8 6 16 6-16 6 16 4-8h12" />
+                                <text class="r-mini r-esq" x="70" y="66">R_0603_US</text>
+                                <text class="r-tx" x="70" y="98">Chave</text>
+                                <path class="r-simb" d="M186 120h10M196 120l18-8M214 120h10M224 120h10M206 124v6" /><circle class="r-simb" cx="196" cy="120" r="2" /><circle class="r-simb" cx="224" cy="120" r="2" />
+                                <text class="r-mini r-esq" x="160" y="146">SK-12D02-VG5</text>
+                                <text class="r-tx" x="70" y="178">Diodos</text>
+                                <path class="r-simb" d="M76 204h14M90 196v16l14-8zM104 196v16M104 204h14M110 192l6-6M114 196l6-6" />
+                                <text class="r-mini r-esq" x="70" y="226">LED-0603_R</text>
+                                <path class="r-simb" d="M170 204h16M186 196v16l14-8zM200 196v16M200 204h16" />
+                                <text class="r-mini r-esq" x="164" y="226">1N4007W</text>
+                                <text class="r-tx" x="70" y="258">Conector</text>
+                                <rect class="r-simb-c" x="160" y="270" width="18" height="30" /><path class="r-simb" d="M148 278h12M148 292h12" /><text class="r-mini" x="169" y="281">1</text><text class="r-mini" x="169" y="295">2</text>
+                                <text class="r-mini r-esq" x="140" y="316">CONN-TH_2P-P5.00</text>
+                                <rect class="r-hl" x="66" y="28" width="72" height="44" rx="6" /><g class="r-n"><circle cx="66" cy="28" r="10" /><text x="66" y="32">1</text></g>
+                                <rect class="r-hl" x="156" y="106" width="96" height="46" rx="6" /><g class="r-n"><circle cx="156" cy="106" r="10" /><text x="156" y="110">4</text></g>
+                                <rect class="r-hl" x="66" y="186" width="74" height="46" rx="6" /><g class="r-n"><circle cx="66" cy="186" r="10" /><text x="66" y="190">2</text></g>
+                                <rect class="r-hl" x="158" y="186" width="74" height="46" rx="6" /><g class="r-n"><circle cx="158" cy="186" r="10" /><text x="158" y="190">3</text></g>
+                                <rect class="r-hl" x="136" y="264" width="124" height="58" rx="6" /><g class="r-n"><circle cx="136" cy="264" r="10" /><text x="136" y="268">5</text></g>
+                            </svg>
+                        </figure>
+                        <p class="ve">Você vê: <code>P1</code>, <code>D1</code>, <code>SW1</code>, <code>R1</code>, <code>R2</code>, <code>LED1</code> e <code>LED2</code> na folha. Os nomes e o valor <code>1k</code> já vêm prontos: não precisa renomear nada.</p>
+                    </li>
+
+                    <li>
+                        <h3>Troque as peças SMD por peças de furo</h3>
+                        <p>Resistores, LEDs e o diodo da Common Library são <abbr>SMD</abbr>. Nós usamos peças de furo. Clique no <b>R1</b> e, no painel da direita, clique no campo <b>Pegada</b> <span class="n">1</span>. Abre o <b>Gerenciador de pegada</b>, com todas as peças na <b>Lista de Componentes</b>, à esquerda.</p>
+                        <p>Para cada peça da tabela: clique nela na lista, digite a busca <span class="n">2</span>, clique no item <span class="n">3</span> e em <b>Atualizar Footprint</b> <span class="n">4</span>.</p>
+                        <table class="bom tabela-pegadas">
+                            <caption class="sr-only">Pegadas de furo para cada peça</caption>
+                            <thead><tr><th scope="col">Peça</th><th scope="col">Busque</th><th scope="col">Clique em</th></tr></thead>
+                            <tbody>
+                                <tr><td class="bom-ref">R1, R2</td><td><code>AXIAL-0.4</code></td><td><code>R_AXIAL-0.4</code></td></tr>
+                                <tr><td class="bom-ref">LED1, LED2</td><td><code>LED-TH_BD5.0</code></td><td><code>LED-TH_BD5.0-P2.54-RD</code></td></tr>
+                                <tr><td class="bom-ref">D1</td><td><code>DO-41</code></td><td><code>DO-41_BD2.4-L4.7-P8.70-D0.9-RD</code></td></tr>
+                            </tbody>
+                        </table>
+                        <p>Se o item não aparecer, troque <b>Classes</b> para <b>LCSC</b>. O borne e a chave já são de furo: não mexa.</p>
+                        <div class="telas">
+                            <figure class="tela tela-estreita">
+                                <svg viewBox="0 0 300 150" role="img" aria-label="Painel da direita, em Atributos personalizados, com o campo Pegada marcado">
+                                    <rect class="r-win" x="1" y="1" width="298" height="148" />
+                                    <rect class="r-bar" x="1" y="1" width="298" height="26" /><text class="r-tx" x="10" y="19">◢ Atributos personalizados</text>
+                                    <text class="r-tx" x="12" y="56">Pegada</text><rect class="r-campo" x="110" y="40" width="176" height="24" /><text class="r-tx" x="118" y="57">R0603</text>
+                                    <text class="r-tx" x="12" y="90">Mostrar Footp…</text><rect class="r-campo" x="110" y="74" width="176" height="24" /><text class="r-tx" x="118" y="91">Não ▾</text>
+                                    <text class="r-tx" x="12" y="124">Fornecedor</text><rect class="r-campo" x="110" y="108" width="176" height="24" /><text class="r-tx" x="118" y="125">Desconhecido ▾</text>
+                                    <rect class="r-hl" x="104" y="35" width="188" height="34" rx="6" /><g class="r-n"><circle cx="104" cy="35" r="10" /><text x="104" y="39">1</text></g>
+                                </svg>
+                            </figure>
+                            <figure class="tela">
+                                <svg viewBox="0 0 520 210" role="img" aria-label="Gerenciador de pegada: busca AXIAL-0.4, item R_AXIAL-0.4 selecionado e botão Atualizar Footprint, todos marcados">
+                                    <rect class="r-win" x="1" y="1" width="518" height="208" />
+                                    <rect class="r-bar" x="1" y="1" width="518" height="24" /><text class="r-tx" x="10" y="17">🔍 Gerenciador de pegada</text><text class="r-tx" x="500" y="17">✕</text>
+                                    <rect class="r-pcb" x="14" y="36" width="230" height="120" />
+                                    <circle class="r-pad" cx="70" cy="96" r="11" /><circle class="r-furo" cx="70" cy="96" r="4" />
+                                    <circle class="r-pad" cx="190" cy="96" r="11" /><circle class="r-furo" cx="190" cy="96" r="4" />
+                                    <rect class="r-silk" x="100" y="86" width="60" height="20" />
+                                    <text class="r-azul" x="260" y="48" text-anchor="start">Procurar Footprint</text>
+                                    <rect class="r-campo" x="260" y="56" width="246" height="24" /><text class="r-tx" x="268" y="73">AXIAL-0.4</text>
+                                    <text class="r-tx" x="260" y="102">Classes:</text><rect class="r-campo" x="318" y="88" width="188" height="22" /><text class="r-tx" x="326" y="103">LCSC(2) ▾</text>
+                                    <text class="r-tx" x="270" y="132">L_AXIAL-0.4</text>
+                                    <rect class="r-sel" x="262" y="139" width="244" height="18" /><text class="r-tx r-branco" x="270" y="152">R_AXIAL-0.4</text>
+                                    <rect class="r-btn" x="300" y="174" width="116" height="26" rx="2" /><text class="r-btn-tx" x="358" y="191">✓ Atualizar Footprint</text>
+                                    <rect class="r-btn" x="422" y="174" width="84" height="26" rx="2" /><text class="r-btn-tx" x="464" y="191">Cancelar</text>
+                                    <rect class="r-hl" x="255" y="51" width="256" height="34" rx="6" /><g class="r-n"><circle cx="255" cy="51" r="10" /><text x="255" y="55">2</text></g>
+                                    <rect class="r-hl" x="257" y="134" width="254" height="28" rx="6" /><g class="r-n"><circle cx="257" cy="134" r="10" /><text x="257" y="138">3</text></g>
+                                    <rect class="r-hl" x="295" y="169" width="126" height="36" rx="6" /><g class="r-n"><circle cx="295" cy="169" r="10" /><text x="295" y="173">4</text></g>
+                                    <text class="r-mini r-esq" x="20" y="174">os dois círculos = furos</text>
+                                </svg>
+                            </figure>
+                        </div>
+                        <p class="ve">Você vê: aparece <b>Atualizado com sucesso!</b> e, na prévia, círculos com furo. Se aparecerem quadrados vermelhos, ainda é SMD. Na lista, o nome da pegada nova aparece ao lado da peça.</p>
+                        <p class="atencao">Faça esta troca <b>antes</b> de gerar a PCB. Se trocar depois, as trilhas se soltam e o DRC acusa erro.</p>
+                    </li>
+
+                    <li>
+                        <h3>Ligue com fios</h3>
+                        <p>Aperte <kbd>W</kbd> (fio). Clique na ponta de um terminal, clique para fazer as curvas e clique na outra ponta. <kbd>Esc</kbd> termina. Siga o desenho abaixo:</p>
+                        <ul class="pecas">
+                            <li><b>P1 pino 1</b> (+) → <b>D1</b> lado sem barra (ânodo)</li>
+                            <li><b>D1</b> lado da barra (cátodo) → <b>SW1</b> pino do meio</li>
+                            <li><b>SW1</b> pino de uma ponta → <b>R1</b> → <b>LED1</b> (pela ponta do triângulo)</li>
+                            <li><b>SW1</b> pino da outra ponta → <b>R2</b> → <b>LED2</b></li>
+                            <li>Saída dos dois LEDs (lado da barra) → <b>P1 pino 2</b> (−)</li>
+                        </ul>
+                        <p>Depois aperte <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+                        <figure class="tela">
+                            <svg viewBox="0 0 560 220" role="img" aria-label="Esquema esperado: P1 pino 1 vai ao ânodo de D1; o cátodo de D1 vai ao pino do meio de SW1; uma ponta de SW1 vai por R1 ao LED1 e a outra por R2 ao LED2; os cátodos dos dois LEDs voltam ao pino 2 de P1">
+                                <rect class="r-folha" x="1" y="1" width="558" height="218" />
+                                <text class="r-ref" x="20" y="64">P1</text>
+                                <rect class="r-simb-c" x="40" y="70" width="26" height="44" /><text class="r-mini" x="53" y="86">1</text><text class="r-mini" x="53" y="104">2</text>
+                                <path class="r-fio" d="M66 82H100" />
+                                <text class="r-ref" x="104" y="68">D1</text>
+                                <path class="r-simb" d="M100 82h8M108 74v16l14-8zM122 74v16M122 82h8" />
+                                <path class="r-fio" d="M130 82H170" />
+                                <text class="r-ref" x="176" y="60">SW1</text>
+                                <circle class="r-simb" cx="174" cy="82" r="3" /><path class="r-simb" d="M170 82h1M176 81l26-16" />
+                                <circle class="r-simb" cx="206" cy="62" r="3" /><circle class="r-simb" cx="206" cy="102" r="3" />
+                                <text class="r-mini" x="174" y="96">meio</text>
+                                <path class="r-fio" d="M209 62H260M209 102H240V160H260" />
+                                <text class="r-ref" x="270" y="48">R1</text>
+                                <path class="r-simb" d="M260 62h6l5-10 8 20 8-20 8 20 8-20 5 10h6" />
+                                <text class="r-ref" x="270" y="146">R2</text>
+                                <path class="r-simb" d="M260 160h6l5-10 8 20 8-20 8 20 8-20 5 10h6" />
+                                <path class="r-fio" d="M314 62H380M314 160H380" />
+                                <text class="r-ref" x="380" y="40">LED1</text>
+                                <path class="r-simb r-led" d="M380 62h6M386 52v20l16-10zM402 52v20M402 62h8M408 48l7-7M413 53l7-7" />
+                                <text class="r-ref" x="380" y="138">LED2</text>
+                                <path class="r-simb r-led" d="M380 160h6M386 150v20l16-10zM402 150v20M402 160h8M408 146l7-7M413 151l7-7" />
+                                <path class="r-fio" d="M410 62H460V200H24V100H40M410 160H460" />
+                                <circle cx="460" cy="160" r="3.5" fill="#008800" />
+                                <text class="r-mini r-esq" x="470" y="110">volta ao</text><text class="r-mini r-esq" x="470" y="122">pino 2</text>
+                            </svg>
+                            <figcaption>Resultado esperado. A posição das peças pode ser outra; as ligações não.</figcaption>
+                        </figure>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h160l6-9 10 18 10-18 10 18 10-18 6 9h138" /><circle cx="2" cy="12" r="3" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ PARTE 2 · PCB ============ -->
+        <section id="pcb" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="4" y="2" width="40" height="16" rx="3" /><path class="raio" d="M10 10h10l4-4h10" /></svg><span>02 · placa (PCB)</span></p>
+                        <h2 class="titulo" data-palavras>Gere a placa e trace as trilhas</h2>
+                    </div>
+                </header>
+
+                <ol class="passos-lab" start="6">
+                    <li>
+                        <h3>Converta para PCB</h3>
+                        <p>Menu <span class="caminho">Design › Converter esquema para PCB</span> <span class="n">1</span> (ou <kbd>Alt</kbd> + <kbd>P</kbd>). Na janela <b>Novo PCB</b>, deixe <b>mm</b>, <b>2</b> camadas e <b>Retangular</b>. Em <b>Largura</b> e <b>Altura</b> <span class="n">2</span>, digite os valores da sua ficha e clique em <b>Aplicar</b>.</p>
+                        <div class="telas">
+                            <figure class="tela tela-estreita">
+                                <svg viewBox="0 0 300 130" role="img" aria-label="Menu Design aberto com a opção Converter esquema para PCB, atalho Alt+P, marcada">
+                                    <rect class="r-win" x="1" y="1" width="298" height="128" />
+                                    <rect class="r-bar" x="1" y="1" width="298" height="26" /><text class="r-tx" x="12" y="19">Colocar   Formato   Visualizar</text><rect class="r-menu-ativo" x="214" y="3" width="56" height="22" /><text class="r-azul" x="242" y="19">Design</text>
+                                    <text class="r-tx" x="18" y="52">Converter esquema para PCB</text><text class="r-tx r-cinza" x="246" y="52">Alt+P</text>
+                                    <text class="r-tx" x="18" y="78">Atualizar PCB</text><text class="r-tx r-cinza" x="246" y="78">Alt+U</text>
+                                    <text class="r-tx" x="18" y="104">JLCPCB Layout Service</text>
+                                    <rect class="r-hl" x="8" y="36" width="282" height="24" rx="6" /><g class="r-n"><circle cx="8" cy="36" r="10" /><text x="8" y="40">1</text></g>
+                                </svg>
+                            </figure>
+                            <figure class="tela">
+                                <svg viewBox="0 0 520 200" role="img" aria-label="Janela Novo PCB: Unidades mm, Camada de Cobre 2, Contorno Retangular, Largura e Altura com os valores da ficha marcados, botão Aplicar">
+                                    <rect class="r-win" x="1" y="1" width="518" height="198" />
+                                    <rect class="r-bar" x="1" y="1" width="518" height="24" /><text class="r-tx" x="10" y="17">Novo PCB</text><text class="r-tx" x="500" y="17">✕</text>
+                                    <text class="r-tx" x="22" y="52">Unidades</text><rect class="r-campo" x="180" y="38" width="90" height="22" /><text class="r-tx" x="188" y="53">mm ▾</text>
+                                    <text class="r-tx" x="22" y="82">Camada de Cobre</text><rect class="r-campo" x="180" y="68" width="90" height="22" /><text class="r-tx" x="188" y="83">2 ▾</text>
+                                    <text class="r-tx" x="22" y="112">Contorno da Placa</text><rect class="r-campo" x="180" y="98" width="140" height="22" /><text class="r-tx" x="188" y="113">Retangular ▾</text>
+                                    <text class="r-tx" x="22" y="152">Largura:</text><rect class="r-campo r-ativo" x="80" y="138" width="64" height="22" /><text class="r-tx" x="88" y="153" data-ficha="largura">—</text><text class="r-tx" x="150" y="153">mm</text>
+                                    <text class="r-tx" x="290" y="152">Altura:</text><rect class="r-campo r-ativo" x="340" y="138" width="64" height="22" /><text class="r-tx" x="348" y="153" data-ficha="altura">—</text><text class="r-tx" x="410" y="153">mm</text>
+                                    <rect class="r-hl" x="16" y="132" width="420" height="34" rx="6" /><g class="r-n"><circle cx="16" cy="132" r="10" /><text x="16" y="136">2</text></g>
+                                    <rect class="r-btn" x="350" y="170" width="70" height="24" rx="2" /><text class="r-btn-tx" x="385" y="186">Aplicar</text>
+                                    <rect class="r-btn" x="426" y="170" width="80" height="24" rx="2" /><text class="r-btn-tx" x="466" y="186">Cancelar</text>
+                                    
+                                </svg>
+                            </figure>
+                        </div>
+                        <p class="ve">Você vê: fundo preto, o retângulo roxo (contorno da placa) e as peças fora dele, ligadas por linhas finas azuis.</p>
+                        <p>Se aparecer o aviso <b>Há algumas redes não finalizadas</b>, clique em <b>Não, continue</b>: a chave tem dois pinos de fixação que ficam sem fio.</p>
+                    </li>
+
+                    <li>
+                        <h3>Arraste as peças para dentro</h3>
+                        <p>Arraste as sete peças para dentro do retângulo roxo, deixando um espaço livre para o seu nome. <kbd>Espaço</kbd> gira a peça enquanto você arrasta. Arrume as peças de modo que as linhas finas azuis se cruzem o mínimo possível: assim as trilhas não vão se encontrar.</p>
+                    </li>
+
+                    <li>
+                        <h3>Trace as trilhas</h3>
+                        <p>No painel <b>Ferramentas PCB</b>, clique em <b>Track</b> <span class="n">1</span>. Clique no centro de um furo, clique para fazer as curvas, clique no furo de destino e aperte o <b>botão direito</b> para terminar. Siga as linhas finas azuis até não sobrar nenhuma.</p>
+                        <figure class="tela">
+                            <svg viewBox="0 0 520 120" role="img" aria-label="Painéis Ferramentas PCB, com Track e Text marcados, e Camadas e Objetos, com o lápis da TopSilkLayer marcado">
+                                <rect class="r-win" x="1" y="1" width="270" height="96" />
+                                <rect class="r-bar" x="1" y="1" width="270" height="22" /><text class="r-tx" x="8" y="16">Ferramentas PCB</text>
+                                <path class="r-ico" d="M16 34v14h12" /><circle class="r-ico" cx="52" cy="42" r="6" /><path class="r-ico" d="M78 38a5 5 0 1 1 0 .1M83 38v12" /><path class="r-ico" d="M102 34h14M109 34v16" /><path class="r-ico" d="M130 48a8 8 0 0 1 14-8" /><path class="r-ico" d="M156 48a8 8 0 0 1 14-8" /><circle class="r-ico" cx="190" cy="42" r="7" /><path class="r-ico" d="M210 36l4 12 4-8 4 8" /><path class="r-ico" d="M236 36l10 12M246 36l-10 12" />
+                                <path class="r-ico" d="M14 76l4-12h10M40 78l10-12M60 66l12 12M90 66h14v12H90z" /><rect class="r-ico" x="118" y="66" width="12" height="12" />
+                                <rect class="r-hl" x="8" y="28" width="28" height="26" rx="5" /><g class="r-n"><circle cx="8" cy="28" r="9" /><text x="8" y="32">1</text></g>
+                                <rect class="r-hl" x="96" y="28" width="28" height="26" rx="5" /><g class="r-n"><circle cx="96" cy="28" r="9" /><text x="96" y="32">3</text></g>
+                                <text class="r-mini r-esq" x="8" y="112">Track (W) · Text (S)</text>
+                                <rect class="r-win" x="290" y="1" width="228" height="96" />
+                                <rect class="r-bar" x="290" y="1" width="228" height="22" /><text class="r-tx" x="298" y="16">Camadas e Objetos</text>
+                                <rect x="292" y="28" width="30" height="20" fill="#ff0000" /><text class="r-tx" x="350" y="43">👁 TopLayer</text>
+                                <rect x="292" y="50" width="30" height="20" fill="#0000ff" /><text class="r-tx" x="350" y="65">👁 BottomLayer</text>
+                                <rect x="292" y="72" width="30" height="20" fill="#ffcc00" /><text class="r-tx" x="300" y="87">✎</text><text class="r-tx" x="350" y="87">👁 TopSilkLayer</text>
+                                <rect class="r-hl" x="288" y="68" width="38" height="28" rx="5" /><g class="r-n"><circle cx="288" cy="68" r="9" /><text x="288" y="72">2</text></g>
+                            </svg>
+                        </figure>
+                        <p class="ve">Você vê: trilhas vermelhas (camada de cima) e nenhuma linha fina azul sobrando.</p>
+                    </li>
+
+                    <li>
+                        <h3>Escreva seu nome na serigrafia</h3>
+                        <p>Em <b>Camadas e Objetos</b>, clique no quadrado amarelo da <b>TopSilkLayer</b> <span class="n">2</span> (aparece um lápis). Clique em <b>Text</b> <span class="n">3</span> e clique numa área livre da placa. Clique no texto <code>TEXT</code> e, no painel da direita, troque o campo <b>Texto</b> <span class="n">4</span> pelo texto da sua ficha. Aperte <kbd>Enter</kbd>.</p>
+                        <figure class="tela tela-estreita">
+                            <svg viewBox="0 0 300 150" role="img" aria-label="Painel Propriedades de texto com Camada TopSilkLayer e o campo Texto, com o nome da ficha, marcado">
+                                <rect class="r-win" x="1" y="1" width="298" height="148" />
+                                <rect class="r-bar" x="1" y="1" width="298" height="26" /><text class="r-tx" x="10" y="19">◢ Propriedades de texto</text>
+                                <text class="r-tx" x="12" y="56">Camada</text><rect class="r-campo" x="110" y="40" width="176" height="24" /><text class="r-tx" x="118" y="57">TopSilkLayer ▾</text>
+                                <text class="r-tx" x="12" y="90">Texto</text><rect class="r-campo r-ativo" x="110" y="74" width="176" height="24" /><text class="r-tx" x="118" y="91" data-ficha="serigrafia">NOME SOBRENOME</text>
+                                <text class="r-tx" x="12" y="124">Altura</text><rect class="r-campo" x="110" y="108" width="176" height="24" /><text class="r-tx" x="118" y="125">2.032mm</text>
+                                <rect class="r-hl" x="104" y="69" width="188" height="34" rx="6" /><g class="r-n"><circle cx="104" cy="69" r="10" /><text x="104" y="73">4</text></g>
+                            </svg>
+                        </figure>
+                        <p class="ve">Você vê: seu nome em amarelo dentro da placa. Arraste-o se ficar em cima de uma peça. Sem acento: a fonte da placa não tem acentos.</p>
+                    </li>
+
+                    <li>
+                        <h3>Confira com o DRC</h3>
+                        <p>Clique no botão <b>DRC</b> <span class="n">1</span> da barra de cima. À esquerda abre o <b>Gerente de Design</b>: <b>Erros DRC</b> tem que mostrar <b>(0)</b> <span class="n">2</span>. Depois, <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+                        <div class="telas">
+                            <figure class="tela tela-estreita">
+                                <svg viewBox="0 0 300 70" role="img" aria-label="Barra de cima do editor de PCB com os botões 2D, 3D e DRC; DRC marcado com 1 e 3D marcado com 3">
+                                    <rect class="r-win" x="1" y="1" width="298" height="68" />
+                                    <text class="r-tx" x="14" y="40">⌕  ⊕  ⊖  ⛶</text>
+                                    <text class="r-tx r-forte" x="120" y="40">2D</text><text class="r-tx r-forte" x="152" y="40">3D</text>
+                                    <text class="r-tx" x="190" y="40">⤾</text><text class="r-tx r-forte r-mini2" x="222" y="40">DRC</text>
+                                    <rect class="r-hl" x="214" y="22" width="40" height="26" rx="5" /><g class="r-n"><circle cx="214" cy="22" r="9" /><text x="214" y="26">1</text></g>
+                                    <rect class="r-hl" x="144" y="22" width="32" height="26" rx="5" /><g class="r-n"><circle cx="144" cy="22" r="9" /><text x="144" y="26">3</text></g>
+                                </svg>
+                            </figure>
+                            <figure class="tela tela-estreita">
+                                <svg viewBox="0 0 300 100" role="img" aria-label="Gerente de Design com Componentes, Redes e Erros DRC (0) marcado">
+                                    <rect class="r-win" x="1" y="1" width="298" height="98" />
+                                    <text class="r-tx" x="14" y="30">▸ 📁 Componentes</text>
+                                    <text class="r-tx" x="14" y="56">▸ 📁 Redes</text>
+                                    <rect class="r-sel" x="10" y="66" width="200" height="22" /><text class="r-tx r-branco" x="14" y="82">◢ 📁 Erros DRC (0)</text>
+                                    <rect class="r-hl" x="6" y="62" width="208" height="30" rx="6" /><g class="r-n"><circle cx="6" cy="62" r="9" /><text x="6" y="66">2</text></g>
+                                </svg>
+                            </figure>
+                        </div>
+                        <p class="ve">Se aparecer <b>Incomplete Connection</b>: falta trilha. Clique no item para ver onde e trace o que falta.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h160l6-9 10 18 10-18 10 18 10-18 6 9h138" /><circle cx="2" cy="12" r="3" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ PARTE 3 · 3D ============ -->
+        <section id="vista3d" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M8 14l16-8 16 8-16 5z" /><path class="raio" d="M8 14v-4l16-8 16 8v4" /></svg><span>03 · vista 3D</span></p>
+                        <h2 class="titulo" data-palavras>Veja sua placa pronta</h2>
+                    </div>
+                </header>
+
+                <ol class="passos-lab" start="11">
+                    <li>
+                        <h3>Abra o 3D e pinte a placa</h3>
+                        <p>Clique no botão <b>3D</b> da barra de cima <span class="n">3</span>. Abre a aba <b>Visualização 3D</b>. No painel da direita, em <b>Cor da placa</b> <span class="n">5</span>, escolha a cor da sua ficha. Arraste com o mouse para girar.</p>
+                        <figure class="tela tela-estreita">
+                            <svg viewBox="0 0 300 120" role="img" aria-label="Painel da Visualização 3D com o campo Cor da placa, na cor da ficha, marcado">
+                                <rect class="r-win" x="1" y="1" width="298" height="118" />
+                                <rect class="r-bar" x="1" y="1" width="298" height="24" /><text class="r-tx" x="10" y="18">◢ Cores</text>
+                                <text class="r-tx" x="12" y="56">Cor da placa</text><rect class="r-campo r-ativo" x="130" y="40" width="156" height="24" /><text class="r-tx" x="138" y="57" data-ficha="cor">—</text><text class="r-tx" x="270" y="57">▾</text>
+                                <text class="r-tx" x="12" y="92">Cor de Acabamento</text><rect class="r-campo" x="130" y="76" width="156" height="24" /><text class="r-tx" x="138" y="93">Ouro ▾</text>
+                                <rect class="r-hl" x="124" y="35" width="168" height="34" rx="6" /><g class="r-n"><circle cx="124" cy="35" r="10" /><text x="124" y="39">5</text></g>
+                            </svg>
+                        </figure>
+                        <p class="ve">Você vê: a placa na cor da ficha, com o borne azul, o diodo preto, a chave, os resistores, os LEDs e o seu nome em branco, como na animação do topo da página.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h160l6-9 10 18 10-18 10 18 10-18 6 9h138" /><circle cx="2" cy="12" r="3" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ ENTREGA ============ -->
+        <section id="entrega" class="secao" data-cena>
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h16M32 10h16M16 3h16l-8 12zM16 16h16" /></svg><span>04 · entrega</span></p>
+                        <h2 class="titulo" data-palavras>Três imagens</h2>
+                    </div>
+                </header>
+
+                <ol class="passos-lab" start="12">
+                    <li>
+                        <h3>Exporte o esquema e a PCB</h3>
+                        <p>Na aba do esquema, menu <span class="caminho">Arquivo › Exportar › PNG</span> e salve. Repita na aba da PCB.</p>
+                        <figure class="tela tela-estreita">
+                            <svg viewBox="0 0 300 120" role="img" aria-label="Menu Arquivo aberto em Exportar, com a opção PNG marcada">
+                                <rect class="r-win" x="1" y="1" width="160" height="118" />
+                                <text class="r-tx" x="12" y="24">Novo</text><text class="r-tx" x="12" y="46">Salvar…</text>
+                                <rect class="r-sel" x="2" y="56" width="158" height="22" /><text class="r-tx r-branco" x="12" y="72">Exportar</text><text class="r-tx r-branco" x="146" y="72">▸</text>
+                                <text class="r-tx" x="12" y="100">Exportar BOM…</text>
+                                <rect class="r-win" x="162" y="50" width="134" height="68" />
+                                <text class="r-tx" x="176" y="70">PDF…</text><text class="r-tx" x="176" y="92">PNG…</text><text class="r-tx" x="176" y="112">SVG…</text>
+                                <rect class="r-hl" x="168" y="78" width="122" height="22" rx="5" />
+                            </svg>
+                        </figure>
+                    </li>
+                    <li>
+                        <h3>Capture o 3D</h3>
+                        <p>A aba 3D não exporta imagem. Com a placa girada de um jeito que mostre seu nome e as peças, aperte <kbd><svg class="tecla-win" viewBox="0 0 16 16" role="img" aria-label="Windows"><path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" /></svg></kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, selecione a placa e salve.</p>
+                    </li>
+                    <li>
+                        <h3>Envie</h3>
+                        <p>Entregue as três imagens: <code>esquema.png</code>, <code>pcb.png</code> e <code>3d.png</code>.</p>
+                    </li>
+                </ol>
+
+                <div class="confere">
+                    <h3>O que será conferido</h3>
+                    <ul>
+                        <li>O nome na placa é o seu, igual ao da ficha.</li>
+                        <li>A placa tem a largura, a altura e a cor da sua ficha.</li>
+                        <li>Todas as peças são de furo; a chave escolhe entre os dois LEDs.</li>
+                        <li>Todas as ligações têm trilha e nenhuma trilha encosta em outra.</li>
+                        <li>DRC sem erros.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SIGLAS ============ -->
+        <section id="siglas" class="secao" data-cena>
+            <div class="moldura">
+                <details class="siglas">
+                    <summary>Siglas e termos</summary>
+                    <dl id="lista-siglas"></dl>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="marca-simbolo" viewBox="0 0 44 20" aria-hidden="true"><path d="M1 10h9l2.5-6 4 12 4-12 4 12 4-12 2.5 6h12" /><circle cx="1.5" cy="10" r="1.5" /><circle cx="42.5" cy="10" r="1.5" /></svg>
+                <p>LB-04 · Do esquema ao 3D</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Disciplina</dt><dd><a href="../../index.html">Eletrônica Básica</a></dd></div>
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Instituição</dt><dd>IFPA Campus Breves</dd></div>
+                <div><dt>Ferramenta</dt><dd><a href="https://easyeda.com/editor" target="_blank" rel="noopener noreferrer">EasyEDA Std<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+            </dl>
+        </div>
+        <p class="rodape-serigrafia" aria-hidden="true">LB-04 · ESQUEMA › PCB › 3D · CADA PLACA COM O NOME DO SEU AUTOR</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="../../logica.js?v=2026.11.30"></script>
+    <script src="../../script.js?v=2026.11.30"></script>
+    <script src="roteiro.js?v=2026.11.30"></script>
+</body>
+</html>

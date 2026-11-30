@@ -87,3 +87,25 @@ test('Sensor de luz (LDR + BC548): satura no escuro, corta no claro e inverte no
     const diurnoEscuro = E.sensorLuz({ luz: 0, r1: 47e3, modo: 'diurno' });
     assert.equal(diurnoEscuro.estado, 'corte');
 });
+
+test('fichaAluno: determinística, sem acento e dentro dos limites', () => {
+    const a = E.fichaAluno('  Maria José de Souza ');
+    assert.deepEqual(a, E.fichaAluno('MARIA JOSE DE SOUZA'));
+    assert.equal(a.serigrafia, 'MARIA SOUZA');
+    assert.equal(a.projeto, 'LB04_MARIA_SOUZA');
+    assert.ok(a.largura >= 55 && a.largura <= 70 && a.altura >= 38 && a.altura <= 48);
+    assert.ok(E.CORES_PLACA.includes(a.cor));
+    assert.equal(E.fichaAluno('Maria'), null);
+    // nomes diferentes costumam gerar fichas diferentes
+    const nomes = ['Ana Lima', 'Ana Souza', 'Bruno Costa', 'Carla Dias', 'Davi Melo', 'Eva Rocha', 'Ítalo Reis', 'João Pedro Alves'];
+    const fichas = new Set(nomes.map((n) => { const f = E.fichaAluno(n); return `${f.largura}x${f.altura}-${f.cor.nome}`; }));
+    assert.ok(fichas.size >= nomes.length - 1);
+});
+
+test('segmentarSiglas: palavra inteira, a mais longa primeiro', () => {
+    const s = { PCB: 'placa', DRC: 'checagem', 'PCB 3D': 'x' };
+    const p = E.segmentarSiglas('Gere a PCB e rode o DRC. PCBs não; DRCX não.', { PCB: 'placa', DRC: 'checagem' });
+    assert.deepEqual(p.filter((x) => x.sigla).map((x) => x.sigla), ['PCB', 'DRC']);
+    assert.equal(p.map((x) => x.texto).join(''), 'Gere a PCB e rode o DRC. PCBs não; DRCX não.');
+    assert.equal(E.segmentarSiglas('vista PCB 3D', s).find((x) => x.sigla).sigla, 'PCB 3D');
+});

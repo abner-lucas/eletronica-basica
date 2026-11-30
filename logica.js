@@ -214,8 +214,58 @@
         };
     }
 
+    /* ---------------- Ficha individual do laboratório avaliativo ---------------- */
+    // Cores de placa que o EasyEDA Std oferece na Visualização 3D (Azul fica fora: é o padrão, não prova a troca)
+    const CORES_PLACA = [
+        { nome: 'Verde', hex: '#1d6b3c' }, { nome: 'Vermelho', hex: '#a3242a' },
+        { nome: 'Preto', hex: '#1b1d1f' }, { nome: 'Roxo', hex: '#5b2a86' },
+        { nome: 'Amarelo', hex: '#c9a21c' }, { nome: 'Branco', hex: '#e9ebe6' }
+    ];
+
+    const semAcento = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+    /**
+     * Mesma entrada → mesma ficha (o professor confere digitando o nome do aluno).
+     * Serigrafia = primeiro + último nome em maiúsculas, sem acento (a fonte padrão do EasyEDA não tem acentos).
+     */
+    function fichaAluno(nome) {
+        const palavras = semAcento(nome).toUpperCase().replace(/[^A-Z ]/g, ' ').split(/\s+/).filter(Boolean);
+        if (palavras.length < 2) return null;
+        const serigrafia = `${palavras[0]} ${palavras[palavras.length - 1]}`;
+        let h = 2166136261; // FNV-1a sobre o nome completo normalizado
+        for (const c of palavras.join(' ')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+        return {
+            serigrafia,
+            largura: 55 + (h % 16),              // 55–70 mm (7 peças)
+            altura: 38 + ((h >>> 8) % 11),       // 38–48 mm
+            cor: CORES_PLACA[(h >>> 16) % CORES_PLACA.length],
+            projeto: `LB04_${palavras[0]}_${palavras[palavras.length - 1]}`
+        };
+    }
+
+    /**
+     * Divide um texto em pedaços, marcando as siglas (palavra inteira, sensível a maiúsculas).
+     * Retorna [{ texto, sigla? }] para a interface montar <abbr>.
+     */
+    function segmentarSiglas(texto, siglas) {
+        const chaves = Object.keys(siglas).sort((a, b) => b.length - a.length);
+        if (!chaves.length) return [{ texto }];
+        const esc = chaves.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])(${esc.join('|')})(?![\\p{L}\\p{N}])`, 'gu');
+        const partes = [];
+        let ultimo = 0, m;
+        while ((m = re.exec(texto))) {
+            if (m.index > ultimo) partes.push({ texto: texto.slice(ultimo, m.index) });
+            partes.push({ texto: m[1], sigla: m[1] });
+            ultimo = m.index + m[1].length;
+        }
+        if (ultimo < texto.length) partes.push({ texto: texto.slice(ultimo) });
+        return partes;
+    }
+
     return {
         lerValor, formatar, leiDeOhm, CORES, corPorNome, valorPorCores, coresPorValor,
-        LED, circuitoLed, ne555Astavel, BC548, resistenciaLdr, sensorLuz
+        LED, circuitoLed, ne555Astavel, BC548, resistenciaLdr, sensorLuz,
+        CORES_PLACA, fichaAluno, segmentarSiglas
     };
 });
