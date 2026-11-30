@@ -30,6 +30,18 @@
     const IGNORAR = 'svg, code, kbd, abbr, script, style, .caminho, .ficha-saida, .marca, .menu, .rodape-serigrafia, .abertura-titulo, .titulo, summary, input, .placa-serigrafia, .lcd';
 
     function marcarSiglas(raiz) {
+        // Primeiro marca <abbr> já existentes no HTML (ex.: <abbr>SMD</abbr>)
+        raiz.querySelectorAll('abbr').forEach((a) => {
+            const chave = a.textContent.trim();
+            const dica = a.getAttribute('title') || SIGLAS[chave];
+            if (dica) {
+                a.removeAttribute('title');
+                a.dataset.termo = chave;
+                a.dataset.dica = dica;
+                a.tabIndex = 0;
+            }
+        });
+
         const andarilho = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
             acceptNode: (n) => (n.parentElement.closest(IGNORAR) || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
         });
@@ -42,17 +54,124 @@
             partes.forEach((p) => {
                 if (!p.sigla) { frag.append(p.texto); return; }
                 const a = document.createElement('abbr');
-                a.title = SIGLAS[p.sigla];
+                a.dataset.termo = p.sigla;
+                a.dataset.dica = SIGLAS[p.sigla];
                 a.textContent = p.texto;
-                a.tabIndex = 0; // toque/teclado também mostram o significado
+                a.tabIndex = 0;
                 frag.append(a);
             });
             no.replaceWith(frag);
         });
-        // <abbr> escritos à mão no HTML também ganham o significado
-        document.querySelectorAll('abbr:not([title])').forEach((a) => { if (SIGLAS[a.textContent]) a.title = SIGLAS[a.textContent]; });
     }
     if (E) marcarSiglas($('main'));
+
+    // Caixinha estilizada para siglas/termos (abre ao passar o mouse, focar ou clicar)
+    (function iniciarBalaoSiglas() {
+        const balao = document.createElement('div');
+        balao.className = 'balao-sigla';
+        balao.id = 'balao-sigla';
+        balao.setAttribute('role', 'tooltip');
+        balao.hidden = true;
+        balao.innerHTML = '<strong class="balao-termo"></strong><span class="balao-texto"></span>';
+        document.body.appendChild(balao);
+
+        const elTermo = balao.querySelector('.balao-termo');
+        const elTexto = balao.querySelector('.balao-texto');
+        let alvoAtual = null;
+        let fixado = false;
+
+        function posicionar(alvo) {
+            if (!alvo || balao.hidden) return;
+            const r = alvo.getBoundingClientRect();
+            const b = balao.getBoundingClientRect();
+            const margem = 12;
+            let topo = r.top - b.height - 10;
+            let abaixo = false;
+            if (topo < margem) {
+                topo = r.bottom + 10;
+                abaixo = true;
+            }
+            const centroX = r.left + r.width / 2;
+            const esq = Math.min(window.innerWidth - b.width - margem, Math.max(margem, centroX - b.width / 2));
+            const setaX = Math.min(b.width - 18, Math.max(18, centroX - esq));
+            balao.style.left = `${Math.round(esq)}px`;
+            balao.style.top = `${Math.round(topo)}px`;
+            balao.style.setProperty('--seta-x', `${Math.round(setaX)}px`);
+            balao.classList.toggle('abaixo', abaixo);
+        }
+
+        function mostrar(alvo, fixar = false) {
+            if (!alvo || !alvo.dataset.dica) return;
+            if (alvoAtual && alvoAtual !== alvo) alvoAtual.classList.remove('ativo');
+            alvoAtual = alvo;
+            if (fixar) fixado = true;
+            alvo.classList.add('ativo');
+            alvo.setAttribute('aria-describedby', 'balao-sigla');
+            elTermo.textContent = alvo.dataset.termo || alvo.textContent;
+            elTexto.textContent = alvo.dataset.dica;
+            balao.hidden = false;
+            posicionar(alvo);
+        }
+
+        function esconder() {
+            if (alvoAtual) {
+                alvoAtual.classList.remove('ativo');
+                alvoAtual.removeAttribute('aria-describedby');
+            }
+            alvoAtual = null;
+            fixado = false;
+            balao.hidden = true;
+        }
+
+        document.addEventListener('pointerover', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const a = e.target.closest('abbr[data-dica]');
+            if (a && !fixado) mostrar(a, false);
+        });
+
+        document.addEventListener('pointerout', (e) => {
+            if (e.pointerType !== 'mouse' || fixado) return;
+            const a = e.target.closest('abbr[data-dica]');
+            if (a && a === alvoAtual && !a.contains(e.relatedTarget)) esconder();
+        });
+
+        document.addEventListener('focusin', (e) => {
+            const a = e.target.closest('abbr[data-dica]');
+            if (a) mostrar(a, false);
+        });
+
+        document.addEventListener('focusout', (e) => {
+            const a = e.target.closest('abbr[data-dica]');
+            if (a && !fixado) esconder();
+        });
+
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('abbr[data-dica]');
+            if (a) {
+                e.preventDefault();
+                if (alvoAtual === a && fixado) esconder();
+                else mostrar(a, true);
+                return;
+            }
+            if (!e.target.closest('.balao-sigla')) esconder();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !balao.hidden) {
+                esconder();
+                return;
+            }
+            if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches('abbr[data-dica]')) {
+                e.preventDefault();
+                const a = document.activeElement;
+                if (alvoAtual === a && fixado) esconder();
+                else mostrar(a, true);
+            }
+        });
+
+        window.addEventListener('scroll', () => { if (!balao.hidden) posicionar(alvoAtual); }, { passive: true });
+        window.addEventListener('resize', () => { if (!balao.hidden) posicionar(alvoAtual); });
+    })();
 
     const lista = $('#lista-siglas');
     Object.entries(SIGLAS).filter(([k]) => k !== 'trilhas').forEach(([k, v]) => {

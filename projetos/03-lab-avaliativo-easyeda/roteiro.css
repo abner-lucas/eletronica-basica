@@ -133,7 +133,73 @@ code { overflow-wrap: anywhere; }
 .siglas dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin-top: 16px; }
 .siglas dt { font: 600 1rem var(--fonte-mono); color: var(--cobre); }
 .siglas dd { color: var(--tinta-2); }
-abbr[title] { text-decoration: underline dotted var(--cobre); text-underline-offset: 3px; cursor: help; }
+abbr[title], abbr[data-dica] {
+    text-decoration: underline dotted var(--cobre);
+    text-underline-offset: 3px;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0 2px;
+    margin: 0 -2px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+abbr[data-dica]:hover, abbr[data-dica].ativo {
+    background: color-mix(in srgb, var(--cobre) 16%, transparent);
+    color: var(--tinta);
+}
+
+/* Caixinha estilizada de explicação das siglas/termos */
+.balao-sigla {
+    position: fixed;
+    z-index: 400;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--tinta);
+    color: var(--papel);
+    border: 1.5px solid var(--cobre);
+    box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.4), 4px 5px 0 var(--cobre);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    pointer-events: auto;
+    animation: surgir-balao 0.16s var(--ease);
+}
+.balao-sigla[hidden] { display: none; }
+.balao-sigla::after {
+    content: '';
+    position: absolute;
+    left: var(--seta-x, 50%);
+    bottom: -7px;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    background: var(--tinta);
+    border-right: 1.5px solid var(--cobre);
+    border-bottom: 1.5px solid var(--cobre);
+    transform: rotate(45deg);
+}
+.balao-sigla.abaixo::after {
+    bottom: auto;
+    top: -7px;
+    transform: rotate(-135deg);
+}
+.balao-termo {
+    display: block;
+    font: 600 0.74rem var(--fonte-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cobre-vivo);
+    margin-bottom: 2px;
+}
+:root[data-tema="escuro"] .balao-termo {
+    color: var(--cobre);
+}
+.balao-texto {
+    display: block;
+}
+@keyframes surgir-balao {
+    from { opacity: 0; transform: translateY(4px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
 
 @media (max-width: 860px) {
     .ficha-grade { grid-template-columns: 1fr; }
