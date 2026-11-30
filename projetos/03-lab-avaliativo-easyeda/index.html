@@ -357,28 +357,119 @@
                         <p>Menu <span class="caminho">Design › Converter esquema para PCB</span> <span class="n">1</span> (ou <kbd>Alt</kbd> + <kbd>P</kbd>). Na janela <b>Novo PCB</b>, deixe <b>mm</b>, <b>2</b> camadas e <b>Retangular</b>. Em <b>Largura</b> e <b>Altura</b> <span class="n">2</span>, digite os valores da sua ficha e clique em <b>Aplicar</b>.</p>
                         <div class="telas">
                             <figure class="tela tela-estreita">
-                                <svg viewBox="0 0 300 130" role="img" aria-label="Menu Design aberto com a opção Converter esquema para PCB, atalho Alt+P, marcada">
-                                    <rect class="r-win" x="1" y="1" width="298" height="128" />
-                                    <rect class="r-bar" x="1" y="1" width="298" height="26" /><text class="r-tx" x="12" y="19">Colocar   Formato   Visualizar</text><rect class="r-menu-ativo" x="214" y="3" width="56" height="22" /><text class="r-azul" x="242" y="19">Design</text>
-                                    <text class="r-tx" x="18" y="52">Converter esquema para PCB</text><text class="r-tx r-cinza" x="246" y="52">Alt+P</text>
-                                    <text class="r-tx" x="18" y="78">Atualizar PCB</text><text class="r-tx r-cinza" x="246" y="78">Alt+U</text>
-                                    <text class="r-tx" x="18" y="104">JLCPCB Layout Service</text>
-                                    <rect class="r-hl" x="8" y="36" width="282" height="24" rx="6" /><g class="r-n"><circle cx="8" cy="36" r="10" /><text x="8" y="40">1</text></g>
+                                <svg viewBox="0 0 360 198" role="img" aria-label="Menu superior do EasyEDA Std com Design aberto e a opção Converter esquema para PCB (Alt+P) marcada">
+                                    <!-- Fundo da barra superior e barra de ferramentas -->
+                                    <rect class="r-win" x="1" y="1" width="358" height="196" fill="#f7f7f7" />
+                                    <rect x="2" y="2" width="356" height="30" fill="#ffffff" />
+                                    <line x1="1" y1="32" x2="359" y2="32" stroke="#e0e0e0" />
+                                    <text class="r-tx" x="12" y="21" fill="#222">Visualizar</text>
+                                    <!-- Item Design ativo -->
+                                    <rect x="86" y="4" width="60" height="27" rx="2" fill="#f2f2f2" />
+                                    <text x="116" y="21" fill="#4285f4" font-size="13" text-anchor="middle">Design</text>
+                                    <text class="r-tx" x="158" y="21" fill="#222">Ferramentas</text>
+                                    <text class="r-tx" x="252" y="21" fill="#222">Fabricação</text>
+                                    <text class="r-tx" x="330" y="21" fill="#222">Avan…</text>
+
+                                    <!-- Segunda faixa (ícones da barra de ferramentas ao fundo) -->
+                                    <rect x="2" y="33" width="356" height="34" fill="#ffffff" />
+                                    <line x1="1" y1="67" x2="359" y2="67" stroke="#dcdcdc" />
+                                    <circle cx="24" cy="50" r="7" fill="none" stroke="#333" stroke-width="1.3" />
+                                    <path d="M21 50h6M24 47v6" stroke="#333" stroke-width="1.3" />
+                                    <circle cx="52" cy="50" r="7" fill="none" stroke="#333" stroke-width="1.3" />
+                                    <path d="M49 50h6" stroke="#333" stroke-width="1.3" />
+                                    <rect x="73" y="43" width="14" height="14" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="3 2" />
+
+                                    <!-- Menu suspenso Design -->
+                                    <rect x="86" y="31" width="266" height="160" fill="#ffffff" stroke="#d4d4d4" />
+                                    <!-- 1. Converter esquema para PCB -->
+                                    <rect x="97" y="44" width="16" height="13" rx="1.5" fill="none" stroke="#333" stroke-width="1.4" />
+                                    <circle cx="101.5" cy="48.5" r="1.8" fill="none" stroke="#333" stroke-width="1.2" />
+                                    <circle cx="108.5" cy="52.5" r="1.8" fill="none" stroke="#333" stroke-width="1.2" />
+                                    <path d="M103 48.5h3l1.5 2.5" fill="none" stroke="#333" stroke-width="1.1" />
+                                    <text class="r-tx" x="122" y="55" fill="#333">Converter esquema para PCB</text>
+                                    <text class="r-tx" x="340" y="55" fill="#333" text-anchor="end">Alt+P</text>
+
+                                    <!-- 2. Atualizar PCB -->
+                                    <path d="M97 76l7-4 7 4-7 4zM97 80l7 4 7-4M108 71v-5m-2.5 2.5l2.5-2.5 2.5 2.5" fill="none" stroke="#333" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                                    <text class="r-tx" x="122" y="82" fill="#333">Atualizar PCB</text>
+                                    <text class="r-tx" x="340" y="82" fill="#333" text-anchor="end">Alt+U</text>
+
+                                    <!-- 3. JLCPCB Layout Service -->
+                                    <circle cx="105" cy="105" r="7" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="11 3" />
+                                    <text x="105" y="108" fill="#444" font-size="6.5" font-weight="700" text-anchor="middle">JLC</text>
+                                    <text class="r-tx" x="122" y="109" fill="#333">JLCPCB Layout Service</text>
+
+                                    <line x1="87" y1="122" x2="351" y2="122" stroke="#e6e6e6" />
+
+                                    <!-- 4. Update Components from Library... -->
+                                    <text class="r-tx" x="122" y="146" fill="#333">Update Components from Library...</text>
+                                    <!-- 5. Redefinir ID do Componente -->
+                                    <text class="r-tx" x="122" y="174" fill="#333">Redefinir ID do Componente</text>
+
+                                    <!-- Destaque 1 -->
+                                    <rect class="r-hl" x="91" y="38" width="256" height="25" rx="5" />
+                                    <g class="r-n"><circle cx="91" cy="38" r="9" /><text x="91" y="42">1</text></g>
                                 </svg>
                             </figure>
                             <figure class="tela">
-                                <svg viewBox="0 0 520 200" role="img" aria-label="Janela Novo PCB: Unidades mm, Camada de Cobre 2, Contorno Retangular, Largura e Altura com os valores da ficha marcados, botão Aplicar">
-                                    <rect class="r-win" x="1" y="1" width="518" height="198" />
-                                    <rect class="r-bar" x="1" y="1" width="518" height="24" /><text class="r-tx" x="10" y="17">Novo PCB</text><text class="r-tx" x="500" y="17">✕</text>
-                                    <text class="r-tx" x="22" y="52">Unidades</text><rect class="r-campo" x="180" y="38" width="90" height="22" /><text class="r-tx" x="188" y="53">mm ▾</text>
-                                    <text class="r-tx" x="22" y="82">Camada de Cobre</text><rect class="r-campo" x="180" y="68" width="90" height="22" /><text class="r-tx" x="188" y="83">2 ▾</text>
-                                    <text class="r-tx" x="22" y="112">Contorno da Placa</text><rect class="r-campo" x="180" y="98" width="140" height="22" /><text class="r-tx" x="188" y="113">Retangular ▾</text>
-                                    <text class="r-tx" x="22" y="152">Largura:</text><rect class="r-campo r-ativo" x="80" y="138" width="64" height="22" /><text class="r-tx" x="88" y="153" data-ficha="largura">—</text><text class="r-tx" x="150" y="153">mm</text>
-                                    <text class="r-tx" x="290" y="152">Altura:</text><rect class="r-campo r-ativo" x="340" y="138" width="64" height="22" /><text class="r-tx" x="348" y="153" data-ficha="altura">—</text><text class="r-tx" x="410" y="153">mm</text>
-                                    <rect class="r-hl" x="16" y="132" width="420" height="34" rx="6" /><g class="r-n"><circle cx="16" cy="132" r="10" /><text x="16" y="136">2</text></g>
-                                    <rect class="r-btn" x="350" y="170" width="70" height="24" rx="2" /><text class="r-btn-tx" x="385" y="186">Aplicar</text>
-                                    <rect class="r-btn" x="426" y="170" width="80" height="24" rx="2" /><text class="r-btn-tx" x="466" y="186">Cancelar</text>
-                                    
+                                <svg viewBox="0 0 520 262" role="img" aria-label="Janela Novo PCB com Unidades mm, Camada de Cobre 2, Contorno da Placa Retangular, Começar X 7.0 mm, Começar Y 60.0 mm, Largura e Altura marcados com 2 e botões Aplicar e Cancelar">
+                                    <!-- Moldura da janela Novo PCB -->
+                                    <rect class="r-win" x="1" y="1" width="518" height="260" fill="#f9f9f9" stroke="#cfcfcf" />
+                                    <rect x="2" y="2" width="516" height="28" fill="#efefef" />
+                                    <line x1="1" y1="30" x2="519" y2="30" stroke="#dfdfdf" />
+                                    <text class="r-tx" x="10" y="20" fill="#555">Novo PCB</text>
+                                    <path d="M495 11l10 10M505 11l-10 10" stroke="#666" stroke-width="1.6" stroke-linecap="round" />
+
+                                    <!-- Linha 1: Unidades -->
+                                    <text class="r-tx" x="28" y="61" fill="#444">Unidades</text>
+                                    <rect x="188" y="42" width="104" height="27" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="198" y="60" fill="#111">mm</text>
+                                    <path d="M278 53l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                    <!-- Linha 2: Camada de Cobre -->
+                                    <text class="r-tx" x="28" y="100" fill="#444">Camada de Cobre</text>
+                                    <rect x="188" y="81" width="104" height="27" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="198" y="99" fill="#111">2</text>
+                                    <path d="M278 92l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                    <!-- Linha 3: Contorno da Placa -->
+                                    <text class="r-tx" x="28" y="139" fill="#444">Contorno da Placa</text>
+                                    <rect x="188" y="120" width="156" height="27" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="198" y="138" fill="#111">Retangular</text>
+                                    <path d="M330 131l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                    <!-- Linha 4: Começar X e Começar Y -->
+                                    <text class="r-tx" x="28" y="182" fill="#444">Começar X:</text>
+                                    <rect x="104" y="164" width="70" height="26" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="110" y="182" fill="#111">7.0</text>
+                                    <text class="r-tx" x="176" y="182" fill="#444">mm</text>
+
+                                    <text class="r-tx" x="318" y="182" fill="#444">Começar Y:</text>
+                                    <rect x="395" y="164" width="70" height="26" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="401" y="182" fill="#111">60.0</text>
+                                    <text class="r-tx" x="467" y="182" fill="#444">mm</text>
+
+                                    <!-- Linha 5: Largura e Altura (destacados com 2) -->
+                                    <text class="r-tx" x="28" y="218" fill="#444">Largura:</text>
+                                    <rect class="r-campo r-ativo" x="104" y="200" width="70" height="26" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="110" y="218" fill="#111" data-ficha="largura">34.0</text>
+                                    <text class="r-tx" x="176" y="218" fill="#444">mm</text>
+
+                                    <text class="r-tx" x="318" y="218" fill="#444">Altura:</text>
+                                    <rect class="r-campo r-ativo" x="395" y="200" width="70" height="26" rx="3" fill="#fff" stroke="#ccc" />
+                                    <text class="r-tx" x="401" y="218" fill="#111" data-ficha="altura">23.0</text>
+                                    <text class="r-tx" x="467" y="218" fill="#444">mm</text>
+
+                                    <rect class="r-hl" x="22" y="195" width="474" height="36" rx="6" />
+                                    <g class="r-n"><circle cx="22" cy="195" r="10" /><text x="22" y="199">2</text></g>
+
+                                    <!-- Rodapé branco com botões Aplicar e Cancelar -->
+                                    <rect x="2" y="232" width="516" height="28" fill="#ffffff" />
+                                    <line x1="1" y1="232" x2="519" y2="232" stroke="#eeeeee" />
+                                    <rect x="345" y="235" width="74" height="23" rx="3" fill="#4888f4" />
+                                    <text class="r-btn-tx" x="382" y="250">Aplicar</text>
+                                    <rect x="425" y="235" width="86" height="23" rx="3" fill="#4888f4" />
+                                    <text class="r-btn-tx" x="468" y="250">Cancelar</text>
                                 </svg>
                             </figure>
                         </div>
