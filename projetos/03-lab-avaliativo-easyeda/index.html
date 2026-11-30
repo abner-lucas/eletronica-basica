@@ -879,14 +879,74 @@
                 <ol class="passos-lab" start="11">
                     <li>
                         <h3>Abra o 3D e pinte a placa</h3>
-                        <p>Clique no botão <b>3D</b> da barra de cima <span class="n">3</span>. Abre a aba <b>Visualização 3D</b>. No painel da direita, em <b>Cor da placa</b> <span class="n">5</span>, escolha a cor da sua ficha. Arraste com o mouse para girar.</p>
+                        <p>Clique no botão <b>3D</b> da barra de cima <span class="n">3</span>. Abre a aba <b>Visualização 3D</b>. No painel da direita, desça até a seção <b>Cores</b> e, em <b>Cor da placa</b> <span class="n">5</span>, troque para <code data-ficha="cor">a cor da sua ficha</code>. Arraste com o mouse para girar.</p>
                         <figure class="tela tela-estreita">
-                            <svg viewBox="0 0 300 120" role="img" aria-label="Painel da Visualização 3D com o campo Cor da placa, na cor da ficha, marcado">
-                                <rect class="r-win" x="1" y="1" width="298" height="118" />
-                                <rect class="r-bar" x="1" y="1" width="298" height="24" /><text class="r-tx" x="10" y="18">◢ Cores</text>
-                                <text class="r-tx" x="12" y="56">Cor da placa</text><rect class="r-campo r-ativo" x="130" y="40" width="156" height="24" /><text class="r-tx" x="138" y="57" data-ficha="cor">—</text><text class="r-tx" x="270" y="57">▾</text>
-                                <text class="r-tx" x="12" y="92">Cor de Acabamento</text><rect class="r-campo" x="130" y="76" width="156" height="24" /><text class="r-tx" x="138" y="93">Ouro ▾</text>
-                                <rect class="r-hl" x="124" y="35" width="168" height="34" rx="6" /><g class="r-n"><circle cx="124" cy="35" r="10" /><text x="124" y="39">5</text></g>
+                            <svg viewBox="0 0 300 472" role="img" aria-label="Painel lateral da Visualização 3D fiel ao EasyEDA Std com as seções Atributos do Canvas, Tamanho, Cores — com Cor da placa marcado com 5 — e Camadas">
+                                <rect class="r-win" x="1" y="1" width="298" height="470" fill="#ffffff" stroke="#d0d0d0" />
+
+                                <!-- Seção 1: Atributos do Canvas -->
+                                <rect x="2" y="2" width="296" height="32" fill="#efefef" />
+                                <polygon points="13,22 22,13 22,22" fill="#c8c8c8" />
+                                <text x="27" y="23" fill="#333333" font-size="15.5">Atributos do Canvas</text>
+
+                                <text class="r-tx" x="14" y="58" fill="#333">Unidades</text>
+                                <rect x="142" y="40" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="152" y="58" fill="#111">mm</text>
+                                <path d="M270 51l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <text class="r-tx" x="14" y="92" fill="#333">Fundo</text>
+                                <rect x="142" y="74" width="142" height="27" fill="#808080" stroke="#ccc" />
+                                <text class="r-tx" x="149" y="92" fill="#ffffff">#808080</text>
+
+                                <!-- Seção 2: Tamanho -->
+                                <rect x="2" y="110" width="296" height="32" fill="#efefef" />
+                                <polygon points="13,130 22,121 22,130" fill="#c8c8c8" />
+                                <text x="27" y="131" fill="#333333" font-size="15.5">Tamanho</text>
+
+                                <text class="r-tx" x="14" y="167" fill="#333">Espessura da...</text>
+                                <rect x="142" y="149" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="149" y="167" fill="#111">1.6mm</text>
+
+                                <text class="r-tx" x="14" y="201" fill="#333">Distância de ...</text>
+                                <rect x="142" y="183" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="149" y="201" fill="#111">0mm</text>
+
+                                <!-- Seção 3: Cores -->
+                                <rect x="2" y="219" width="296" height="32" fill="#efefef" />
+                                <polygon points="13,239 22,230 22,239" fill="#c8c8c8" />
+                                <text x="27" y="240" fill="#333333" font-size="15.5">Cores</text>
+
+                                <text class="r-tx" x="14" y="276" fill="#333">Cor da placa</text>
+                                <rect class="r-campo r-ativo" x="142" y="258" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="152" y="276" fill="#111" data-ficha="cor">Azul</text>
+                                <path d="M270 269l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                <rect class="r-hl" x="137" y="254" width="152" height="35" rx="6" />
+                                <g class="r-n"><circle cx="137" cy="254" r="10" /><text x="137" y="258">5</text></g>
+
+                                <text class="r-tx" x="14" y="310" fill="#333">Cor de Acaba...</text>
+                                <rect x="142" y="292" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="152" y="310" fill="#111">Ouro</text>
+                                <path d="M270 303l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <!-- Seção 4: Camadas -->
+                                <rect x="2" y="328" width="296" height="32" fill="#efefef" />
+                                <polygon points="13,348 22,339 22,348" fill="#c8c8c8" />
+                                <text x="27" y="349" fill="#333333" font-size="15.5">Camadas</text>
+
+                                <text class="r-tx" x="14" y="385" fill="#333">Modelo3D</text>
+                                <rect x="142" y="367" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="152" y="385" fill="#111">Visível</text>
+                                <path d="M270 378l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <text class="r-tx" x="14" y="419" fill="#333">TopSilkLayer</text>
+                                <rect x="142" y="401" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="152" y="419" fill="#111">Visível</text>
+                                <path d="M270 412l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <text class="r-tx" x="14" y="453" fill="#333">TopSolderMa...</text>
+                                <rect x="142" y="435" width="142" height="27" rx="2" fill="#fff" stroke="#ccc" />
+                                <text class="r-tx" x="152" y="453" fill="#111">Visível</text>
+                                <path d="M270 446l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </figure>
                         <p class="ve">Você vê: a placa na cor da ficha, com o borne azul, o diodo preto, a chave, os resistores, os LEDs e o seu nome em branco, como na animação do topo da página.</p>
