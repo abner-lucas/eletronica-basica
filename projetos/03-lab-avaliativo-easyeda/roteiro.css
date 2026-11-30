@@ -85,6 +85,7 @@ code { overflow-wrap: anywhere; }
 /* ---------- Telas do EasyEDA reproduzidas em SVG ---------- */
 .telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
 .tela { margin: 16px 0 0; padding: 10px; border-radius: 14px; background: #e9ecef; border: 1px solid var(--linha-forte); max-width: 640px; }
+.tela-larga { max-width: 760px; }
 .telas .tela { margin: 0; }
 .tela-estreita { max-width: 380px; }
 .tela svg { width: 100%; height: auto; display: block; overflow: visible; font-family: Arial, Helvetica, sans-serif; }
@@ -233,3 +234,17 @@ abbr[data-dica]:hover, abbr[data-dica].ativo {
     .tabela-pegadas td:nth-child(2)::before { content: 'busque: '; color: var(--tinta-3); font-size: 0.85rem; }
     .tabela-pegadas td:nth-child(3)::before { content: 'clique em: '; color: var(--tinta-3); font-size: 0.85rem; }
 }
+
+/* ---------- Número grande vazado atrás de cada parte ---------- */
+.secao[data-numero] { position: relative; isolation: isolate; overflow-x: clip; }
+.secao[data-numero]::before {
+    content: attr(data-numero); position: absolute; z-index: -1; right: 4vw; top: 56px;
+    font-family: var(--fonte-titulo); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em;
+    font-size: clamp(8rem, 24vw, 19rem); color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--tinta) 30%, transparent);
+    pointer-events: none; user-select: none;
+}
+@media (max-width: 640px) {
+    .secao[data-numero]::before { right: 12px; top: 40px; font-size: 7.5rem; -webkit-text-stroke-width: 1.25px; }
+}
+@media print { .secao[data-numero]::before { display: none; } }
