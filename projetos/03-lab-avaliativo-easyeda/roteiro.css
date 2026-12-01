@@ -133,6 +133,90 @@ code { overflow-wrap: anywhere; }
 .confere li { position: relative; padding: 6px 0 6px 24px; color: var(--tinta-2); }
 .confere li::before { content: '✓'; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
 
+#siglas { padding-top: 56px; }
+.glossario-gaveta {
+    border: 1.5px solid var(--tinta);
+    border-radius: var(--raio-m);
+    background: var(--papel-3);
+    overflow: hidden;
+    transition: box-shadow 0.3s var(--ease);
+}
+.glossario-gaveta:hover {
+    box-shadow: 6px 7px 0 color-mix(in srgb, var(--tinta) 14%, transparent);
+}
+.glossario-gaveta[open] {
+    box-shadow: 8px 10px 0 color-mix(in srgb, var(--tinta) 16%, transparent);
+}
+.glossario-resumo {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    user-select: none;
+    transition: background-color 0.25s var(--ease);
+}
+.glossario-resumo::-webkit-details-marker { display: none; }
+.glossario-resumo:hover {
+    background: color-mix(in srgb, var(--papel-2) 55%, transparent);
+}
+.glossario-resumo-esq {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.glossario-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--tinta);
+    line-height: 1.15;
+}
+.glossario-sub {
+    color: var(--tinta-2);
+    font-size: 0.95rem;
+}
+.glossario-botao-abrir {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--tinta);
+    background: var(--papel);
+    font: 600 0.85rem var(--fonte-mono);
+    color: var(--tinta);
+    flex-shrink: 0;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.glossario-resumo:hover .glossario-botao-abrir {
+    background: var(--tinta);
+    color: var(--papel);
+}
+.glossario-botao-abrir svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--ease);
+}
+.glossario-gaveta .txt-fechar { display: none; }
+.glossario-gaveta[open] .txt-abrir { display: none; }
+.glossario-gaveta[open] .txt-fechar { display: inline; }
+.glossario-gaveta[open] .glossario-botao-abrir svg { transform: rotate(180deg); }
+
+.glossario-corpo {
+    padding: 22px 26px 26px;
+    border-top: 1px dashed var(--linha-forte);
+}
+
 .glossario-filtros {
     display: flex;
     flex-wrap: wrap;
