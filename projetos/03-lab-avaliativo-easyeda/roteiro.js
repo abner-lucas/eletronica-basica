@@ -198,12 +198,20 @@
         el.setAttribute('data-padrao', el.textContent);
     });
 
+    function valorCampoFicha(f, k) {
+        if (!f) return null;
+        if (k === 'cor') return f.cor.nome;
+        if (k === 'pcb_projeto') return `PCB_${f.projeto}`;
+        return f[k];
+    }
+
     function renderizarFicha(novaFicha) {
         ficha = novaFicha;
         document.querySelectorAll('[data-ficha]').forEach((el) => {
             const k = el.getAttribute('data-ficha');
             const padrao = el.getAttribute('data-padrao') || '—';
-            el.textContent = ficha ? (k === 'cor' ? ficha.cor.nome : ficha[k]) : padrao;
+            const val = valorCampoFicha(ficha, k);
+            el.textContent = val !== null && val !== undefined ? val : padrao;
         });
         document.querySelectorAll('[data-ficha-cor]').forEach((el) => {
             el.style.background = ficha ? ficha.cor.hex : 'transparent';
