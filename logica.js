@@ -225,21 +225,25 @@
     const semAcento = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
 
     /**
-     * Mesma entrada → mesma ficha (o professor confere digitando o nome do aluno).
+     * Mesma entrada → mesma ficha (o professor confere digitando o nome do aluno ou da dupla).
      * Serigrafia = primeiro + último nome em maiúsculas, sem acento (a fonte padrão do EasyEDA não tem acentos).
+     * Dupla: a ordem dos dois nomes não muda a ficha; cada nome vira uma linha na serigrafia.
      */
-    function fichaAluno(nome) {
-        const palavras = semAcento(nome).toUpperCase().replace(/[^A-Z ]/g, ' ').split(/\s+/).filter(Boolean);
-        if (palavras.length < 2) return null;
-        const serigrafia = `${palavras[0]} ${palavras[palavras.length - 1]}`;
-        let h = 2166136261; // FNV-1a sobre o nome completo normalizado
-        for (const c of palavras.join(' ')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    function fichaAluno(nome, nome2) {
+        const palavrasDe = (n) => semAcento(n).toUpperCase().replace(/[^A-Z ]/g, ' ').split(/\s+/).filter(Boolean);
+        const pessoas = [palavrasDe(nome), palavrasDe(nome2)].filter((p) => p.length);
+        if (!pessoas.length || pessoas.some((p) => p.length < 2)) return null;
+        pessoas.sort((a, b) => (a.join(' ') < b.join(' ') ? -1 : 1));
+        const linhas = pessoas.map((p) => `${p[0]} ${p[p.length - 1]}`);
+        let h = 2166136261; // FNV-1a sobre os nomes completos normalizados
+        for (const c of pessoas.map((p) => p.join(' ')).join('|')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
         return {
-            serigrafia,
+            serigrafia: linhas[0],
+            serigrafia2: linhas[1] || null,
             largura: 55 + (h % 16),              // 55–70 mm (7 peças)
             altura: 38 + ((h >>> 8) % 11),       // 38–48 mm
             cor: CORES_PLACA[(h >>> 16) % CORES_PLACA.length],
-            projeto: `LB04_${palavras[0]}_${palavras[palavras.length - 1]}`
+            projeto: 'LB04_' + (pessoas.length === 1 ? linhas[0].replace(' ', '_') : pessoas.map((p) => p[p.length - 1]).join('_'))
         };
     }
 

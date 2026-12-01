@@ -102,6 +102,18 @@ test('fichaAluno: determinística, sem acento e dentro dos limites', () => {
     assert.ok(fichas.size >= nomes.length - 1);
 });
 
+test('fichaAluno: dupla independe da ordem e tem uma linha por pessoa', () => {
+    const d = E.fichaAluno('João Pedro Lima', 'Maria José de Souza');
+    assert.deepEqual(d, E.fichaAluno('maria jose de souza', 'Joao Pedro Lima'));
+    assert.equal(d.serigrafia, 'JOAO LIMA');
+    assert.equal(d.serigrafia2, 'MARIA SOUZA');
+    assert.equal(d.projeto, 'LB04_LIMA_SOUZA');
+    assert.notDeepEqual(d, E.fichaAluno('Maria José de Souza'));
+    assert.equal(E.fichaAluno('Maria José de Souza').serigrafia2, null);
+    assert.equal(E.fichaAluno('Maria José de Souza', 'João'), null);
+    assert.equal(E.fichaAluno('', 'João Lima').serigrafia, 'JOAO LIMA');
+});
+
 test('segmentarSiglas: palavra inteira, a mais longa primeiro', () => {
     const s = { PCB: 'placa', DRC: 'checagem', 'PCB 3D': 'x' };
     const p = E.segmentarSiglas('Gere a PCB e rode o DRC. PCBs não; DRCX não.', { PCB: 'placa', DRC: 'checagem' });

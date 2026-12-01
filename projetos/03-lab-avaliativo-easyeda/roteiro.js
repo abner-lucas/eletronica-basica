@@ -322,13 +322,14 @@
        ------------------------------------------------------ */
     const formFicha = $('#ficha-form');
     const campo = $('#ficha-nome');
+    const campo2 = $('#ficha-nome2');
     const aviso = $('#ficha-aviso');
     let ficha = null;
     const ouvintesFicha = [];
 
     // Remove qualquer valor antigo salvo no navegador em versões anteriores e limpa o campo ao carregar
     try { localStorage.removeItem('eb:lb04:nome'); } catch (e) { /* sem armazenamento */ }
-    campo.value = '';
+    campo.value = ''; campo2.value = '';
 
     // Guarda o texto padrão original de cada elemento [data-ficha] para restaurar ao zerar
     document.querySelectorAll('[data-ficha]').forEach((el) => {
@@ -339,6 +340,7 @@
         if (!f) return null;
         if (k === 'cor') return f.cor.nome;
         if (k === 'pcb_projeto') return `PCB_${f.projeto}`;
+        if (k === 'serigrafias') return [f.serigrafia, f.serigrafia2].filter(Boolean).join('\n');
         return f[k];
     }
 
@@ -358,14 +360,14 @@
     }
 
     // Ao editar o nome na caixa, zera imediatamente as informações até clicar em "Gerar ficha"
-    campo.addEventListener('input', () => {
+    [campo, campo2].forEach((c) => c.addEventListener('input', () => {
         aviso.hidden = true;
         if (ficha !== null) renderizarFicha(null);
-    });
+    }));
 
     formFicha.addEventListener('submit', (e) => {
         e.preventDefault();
-        const gerada = E.fichaAluno(campo.value);
+        const gerada = E.fichaAluno(campo.value, campo2.value);
         aviso.hidden = Boolean(gerada);
         renderizarFicha(gerada);
     });
@@ -415,18 +417,19 @@
 
     // Serigrafia: textura de canvas com o nome
     const cv = document.createElement('canvas');
-    cv.width = 1024; cv.height = 128;
+    cv.width = 1024; cv.height = 256;
     const texNome = new T.CanvasTexture(cv);
     const nome = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: texNome, transparent: true }));
     nome.rotation.x = -Math.PI / 2;
     raiz.add(nome);
-    function desenharNome(texto) {
+    function desenharNome(texto, texto2) {
         const c = cv.getContext('2d');
         c.clearRect(0, 0, cv.width, cv.height);
         c.fillStyle = '#ffffff';
         c.font = '600 84px Arial, Helvetica, sans-serif';
         c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(texto, cv.width / 2, cv.height / 2, cv.width - 20);
+        if (texto2) { c.fillText(texto, cv.width / 2, 64, cv.width - 20); c.fillText(texto2, cv.width / 2, 192, cv.width - 20); }
+        else c.fillText(texto, cv.width / 2, cv.height / 2, cv.width - 20);
         texNome.needsUpdate = true;
     }
 
@@ -501,13 +504,13 @@
         };
         [[borne, 'borne'], [d1, 'd1'], [sw, 'sw'], [r1, 'r1'], [r2, 'r2'], [led1, 'led1'], [led2, 'led2']]
             .forEach(([g, k]) => { g.userData.base.set(pos[k][0], 0.8, pos[k][1]); g.position.copy(g.userData.base); });
-        nome.scale.set(Math.min(L - 12, 42), 5, 1);
-        nome.position.set(0, 0.82, A / 2 - 5);
-        desenharNome(f ? f.serigrafia : 'SEU NOME AQUI');
+        nome.scale.set(Math.min(L - 12, 42), 10, 1);
+        nome.position.set(0, 0.82, A / 2 - 7.5);
+        desenharNome(f ? f.serigrafia : 'SEU NOME AQUI', f && f.serigrafia2);
         trilhas.forEach((t) => { raiz.remove(t); t.geometry.dispose(); });
         trilhas = [];
         const [bx, bz] = pos.borne, [dx, dz] = pos.d1, [sx, sz] = pos.sw;
-        const retorno = A / 2 - 10;
+        const retorno = A / 2 - 1.8; // pela borda, longe dos nomes
         caminho([bx, bz - 2.54], [bx + 4, bz - 2.54], [bx + 4, dz], [dx - 5.08, dz]);   // borne + → ânodo D1
         caminho([dx + 5.08, dz], [sx, dz]);                                              // cátodo D1 → chave (meio)
         caminho([sx - 2.5, sz], [sx - 2.5, pos.r1[1]], [pos.r1[0] - 5.08, pos.r1[1]]);    // chave → R1

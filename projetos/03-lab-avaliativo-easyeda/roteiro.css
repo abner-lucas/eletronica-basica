@@ -444,3 +444,7 @@ abbr[data-dica]:hover, abbr[data-dica].ativo {
     .secao[data-numero]::before { right: 12px; top: 40px; font-size: 7.5rem; -webkit-text-stroke-width: 1.25px; }
 }
 @media print { .secao[data-numero]::before { display: none; } }
+
+/* ---------- Ficha em dupla ---------- */
+.ficha-campo em { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--tinta-3); }
+.ficha-linhas { white-space: pre-line; }

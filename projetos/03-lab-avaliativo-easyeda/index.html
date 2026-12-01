@@ -19,8 +19,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../style.css?v=2026.11.30h">
-    <link rel="stylesheet" href="roteiro.css?v=2026.11.30h">
+    <link rel="stylesheet" href="../../style.css?v=2026.12.01h">
+    <link rel="stylesheet" href="roteiro.css?v=2026.12.01h">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -99,7 +99,7 @@
                         <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="4" y="2" width="40" height="16" rx="3" /><path class="raio" d="M10 10h28" /></svg><span>00 · sua ficha</span></p>
                         <h2 class="titulo" data-palavras>Sua placa é só sua</h2>
                     </div>
-                    <p class="cabecalho-desc">Digite seu nome completo. A ficha mostra o texto, o tamanho e a cor que <strong>a sua</strong> placa deve ter. Placa com a ficha de outra pessoa não vale.</p>
+                    <p class="cabecalho-desc">Digite seu nome completo. Em dupla, digite também o nome do colega. A ficha mostra o texto, o tamanho e a cor que <strong>a sua</strong> placa deve ter. Placa com a ficha de outra pessoa ou dupla não vale.</p>
                 </header>
 
                 <div class="ficha-grade">
@@ -108,15 +108,19 @@
                             <span>Nome completo</span>
                             <input type="text" id="ficha-nome" autocomplete="off" placeholder="ex.: Maria José de Souza" spellcheck="false">
                         </label>
+                        <label class="ficha-campo">
+                            <span>Nome do colega <em>(só em dupla)</em></span>
+                            <input type="text" id="ficha-nome2" autocomplete="off" placeholder="deixe em branco se for individual" spellcheck="false">
+                        </label>
                         <div class="ficha-acoes">
                             <button type="submit" class="botao botao-cobre" id="ficha-gerar">Gerar ficha</button>
                             <button type="reset" class="botao botao-linha" id="ficha-limpar">Limpar</button>
                         </div>
-                        <p class="ficha-aviso" id="ficha-aviso" hidden>Digite nome e sobrenome para gerar a ficha.</p>
+                        <p class="ficha-aviso" id="ficha-aviso" hidden>Digite nome e sobrenome (de cada um, se for dupla) para gerar a ficha.</p>
                     </form>
                     <dl class="ficha-saida" aria-live="polite" id="ficha-saida">
                         <div><dt>Nome do projeto</dt><dd><code data-ficha="projeto">—</code></dd></div>
-                        <div><dt>Texto na serigrafia</dt><dd><code data-ficha="serigrafia">—</code></dd></div>
+                        <div><dt>Texto na serigrafia</dt><dd><code class="ficha-linhas" data-ficha="serigrafias">—</code></dd></div>
                         <div><dt>Largura × Altura</dt><dd><code><span data-ficha="largura">—</span> × <span data-ficha="altura">—</span> mm</code></dd></div>
                         <div><dt>Cor da placa</dt><dd><i class="amostra" data-ficha-cor></i><code data-ficha="cor">—</code></dd></div>
                     </dl>
@@ -686,6 +690,7 @@
                             </svg>
                         </figure>
                         <p class="ve">Você vê: seu nome em amarelo dentro da placa. Arraste-o se ficar em cima de uma peça. Sem acento: a fonte da placa não tem acentos.</p>
+                        <p class="ve">Em dupla: repita o <b>Text</b> com a segunda linha da ficha (<code data-ficha="serigrafia2">o nome do colega</code>) e coloque logo abaixo da primeira.</p>
                     </li>
 
                     <li>
@@ -1204,14 +1209,14 @@
                     </li>
                     <li>
                         <h3>Envie</h3>
-                        <p>Coloque os <b>dois arquivos EasyEDA (<code>.json</code>)</b> exportados — o do esquema e o da PCB — junto com a captura da vista <code>3d.png</code> em uma <b>pasta compactada (<code>.zip</code> ou <code>.rar</code>)</b> e envie pelo <b>SIGAA</b> ou <b>Google Sala de Aula</b>.</p>
+                        <p>Coloque os <b>dois arquivos EasyEDA (<code>.json</code>)</b> exportados — o do esquema e o da PCB — junto com a captura da vista <code>3d.png</code> em uma <b>pasta compactada (<code>.zip</code> ou <code>.rar</code>)</b> e envie pelo <b>SIGAA</b> ou <b>Google Sala de Aula</b>. Em dupla, só um de vocês envia.</p>
                     </li>
                 </ol>
 
                 <div class="confere">
                     <h3>O que será conferido</h3>
                     <ul>
-                        <li>O nome na placa é o seu, igual ao da ficha.</li>
+                        <li>O nome na placa (os dois, em dupla) é igual ao da ficha.</li>
                         <li>A placa tem a largura, a altura e a cor da sua ficha.</li>
                         <li>Todas as peças são de furo; a chave escolhe entre os dois LEDs.</li>
                         <li>Todas as ligações têm trilha e nenhuma trilha encosta em outra.</li>
@@ -1272,8 +1277,8 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="../../logica.js?v=2026.11.30f"></script>
-    <script src="../../script.js?v=2026.11.30f"></script>
-    <script src="roteiro.js?v=2026.11.30f"></script>
+    <script src="../../logica.js?v=2026.12.01f"></script>
+    <script src="../../script.js?v=2026.12.01f"></script>
+    <script src="roteiro.js?v=2026.12.01f"></script>
 </body>
 </html>
