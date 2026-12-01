@@ -127,16 +127,128 @@ code { overflow-wrap: anywhere; }
 .r-n circle { fill: #e8661c; }
 .r-n text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; }
 
-/* ---------- Conferência e siglas ---------- */
+/* ---------- Conferência e glossário visual de siglas ---------- */
 .confere { margin-top: 44px; padding: 22px 24px; border: 1.5px solid var(--tinta); border-radius: var(--raio-m); background: var(--papel-3); }
 .confere h3 { font-family: var(--fonte-titulo); font-size: 1.3rem; margin-bottom: 10px; }
 .confere li { position: relative; padding: 6px 0 6px 24px; color: var(--tinta-2); }
 .confere li::before { content: '✓'; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
-#siglas { padding-top: 70px; }
-.siglas summary { cursor: pointer; font-family: var(--fonte-titulo); font-size: 1.4rem; font-weight: 700; }
-.siglas dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin-top: 16px; }
-.siglas dt { font: 600 1rem var(--fonte-mono); color: var(--cobre); }
-.siglas dd { color: var(--tinta-2); }
+
+.glossario-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+.glossario-filtro {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--tinta);
+    background: var(--papel-3);
+    color: var(--tinta-2);
+    font: 600 0.88rem var(--fonte-mono);
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease), box-shadow 0.25s var(--ease);
+}
+.glossario-filtro:hover {
+    color: var(--tinta);
+    background: var(--papel-2);
+}
+.glossario-filtro.ativo {
+    background: var(--tinta);
+    color: var(--papel);
+    box-shadow: 3px 4px 0 var(--cobre);
+}
+
+.glossario-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+}
+.g-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--papel-3);
+    border: 1.5px solid var(--tinta);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.g-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 7px 0 var(--cobre);
+}
+.g-card[hidden] {
+    display: none;
+}
+.g-topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.g-arte {
+    width: 64px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--pcb);
+    border: 1px solid var(--pcb-borda);
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.g-arte svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.g-titulos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.g-badge {
+    align-self: flex-start;
+    font: 600 0.7rem var(--fonte-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cobre);
+    background: color-mix(in srgb, var(--cobre) 13%, transparent);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.g-termo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--tinta);
+    line-height: 1.1;
+}
+.g-desc {
+    color: var(--tinta-2);
+    font-size: 0.96rem;
+    line-height: 1.45;
+}
+.g-onde {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--linha-forte);
+    font: 500 0.76rem var(--fonte-mono);
+    color: var(--tinta-3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.g-onde::before {
+    content: '↳';
+    color: var(--cobre);
+    font-weight: 700;
+}
 abbr[title], abbr[data-dica] {
     text-decoration: underline dotted var(--cobre);
     text-underline-offset: 3px;

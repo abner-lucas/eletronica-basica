@@ -173,12 +173,149 @@
         window.addEventListener('resize', () => { if (!balao.hidden) posicionar(alvoAtual); });
     })();
 
+    const GLOSSARIO = [
+        {
+            termo: 'PCB',
+            cat: 'placa',
+            etiqueta: 'Printed Circuit Board',
+            desc: 'Placa de circuito impresso: a base isolante (geralmente fibra de vidro) onde ficam os furos, as trilhas de cobre e a máscara colorida.',
+            onde: 'Passos 06 a 10 · aba da placa',
+            svg: '<svg viewBox="0 0 56 40"><rect x="6" y="6" width="44" height="28" rx="3" fill="#14804f" stroke="#8fd18f" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="#d9dcd6"/><circle cx="44" cy="12" r="2.2" fill="#d9dcd6"/><circle cx="12" cy="28" r="2.2" fill="#d9dcd6"/><circle cx="44" cy="28" r="2.2" fill="#d9dcd6"/><path d="M16 22h10l4-5h10" fill="none" stroke="#e9a466" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22" r="2.6" fill="#e9a466"/><circle cx="40" cy="17" r="2.6" fill="#e9a466"/></svg>'
+        },
+        {
+            termo: 'trilha',
+            cat: 'placa',
+            etiqueta: 'Track · Tecla W',
+            desc: 'Caminho de cobre gravado na placa que substitui o fio e conduz a corrente elétrica de um furo (pad) até outro.',
+            onde: 'Passo 08 · Ferramentas PCB → Track',
+            svg: '<svg viewBox="0 0 56 40"><path d="M11 28h12l10-16h12" fill="none" stroke="#ff5a4a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="28" r="4.5" fill="#c7ccd1"/><circle cx="11" cy="28" r="2" fill="#121512"/><circle cx="45" cy="12" r="4.5" fill="#c7ccd1"/><circle cx="45" cy="12" r="2" fill="#121512"/></svg>'
+        },
+        {
+            termo: 'pegada',
+            cat: 'placa',
+            etiqueta: 'Footprint · Furos',
+            desc: 'Desenho físico dos furos, ilhas metálicas e contorno na medida exata das perninhas reais do componente que será soldado.',
+            onde: 'Passo 04 · Gerenciador de pegada',
+            svg: '<svg viewBox="0 0 56 40"><rect x="17" y="13" width="22" height="14" fill="none" stroke="#ffcc00" stroke-width="1.6"/><line x1="12" y1="20" x2="17" y2="20" stroke="#ffcc00" stroke-width="1.6"/><line x1="39" y1="20" x2="44" y2="20" stroke="#ffcc00" stroke-width="1.6"/><circle cx="10" cy="20" r="5" fill="#c7ccd1"/><circle cx="10" cy="20" r="2.2" fill="#121512"/><circle cx="46" cy="20" r="5" fill="#c7ccd1"/><circle cx="46" cy="20" r="2.2" fill="#121512"/></svg>'
+        },
+        {
+            termo: 'serigrafia',
+            cat: 'placa',
+            etiqueta: 'TopSilkLayer · Text',
+            desc: 'Camada de tinta (branca na placa real, amarela no editor 2D) impressa por cima da máscara para mostrar nomes, símbolos e polaridades.',
+            onde: 'Passo 09 · Camadas → TopSilkLayer',
+            svg: '<svg viewBox="0 0 56 40"><rect x="6" y="7" width="44" height="26" rx="3" fill="none" stroke="#ffcc00" stroke-width="1.4" stroke-dasharray="3 2"/><text x="28" y="24" fill="#ffcc00" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">NOME</text></svg>'
+        },
+        {
+            termo: 'DRC',
+            cat: 'placa',
+            etiqueta: 'Design Rule Check',
+            desc: 'Inspetor automático do EasyEDA: avisa se ficou faltando alguma trilha (Incomplete Connection) ou se duas trilhas estão em curto.',
+            onde: 'Passo 10 · Barra superior → DRC',
+            svg: '<svg viewBox="0 0 56 40"><circle cx="24" cy="19" r="10" fill="none" stroke="#ffe39a" stroke-width="2"/><line x1="31" y1="26" x2="42" y2="34" stroke="#ffe39a" stroke-width="2.6" stroke-linecap="round"/><path d="M19 19l3.5 3.5 7-7" fill="none" stroke="#4fd283" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+            termo: '3D',
+            cat: 'placa',
+            etiqueta: 'Visualização 3D',
+            desc: 'Maquete tridimensional interativa que permite girar a placa, conferir a altura das peças e escolher a cor da máscara de solda.',
+            onde: 'Passo 11 · Botão 3D → Cor da placa',
+            svg: '<svg viewBox="0 0 56 40"><polygon points="28,6 48,15 28,24 8,15" fill="#2fa266" stroke="#eef1e8" stroke-width="1.2"/><polygon points="8,15 28,24 28,33 8,24" fill="#0e5f3d" stroke="#eef1e8" stroke-width="1.2"/><polygon points="48,15 28,24 28,33 48,24" fill="#0b4f33" stroke="#eef1e8" stroke-width="1.2"/></svg>'
+        },
+        {
+            termo: 'SMD',
+            cat: 'pecas',
+            etiqueta: 'Surface-Mount Device',
+            desc: 'Componente minúsculo soldado direto na superfície, sem atravessar a placa. Neste laboratório trocamos todos os SMD por peças de furo (THT).',
+            onde: 'Passo 04 · Trocar SMD por furo',
+            svg: '<svg viewBox="0 0 56 40"><rect x="7" y="13" width="11" height="14" rx="1.5" fill="#d95829"/><rect x="38" y="13" width="11" height="14" rx="1.5" fill="#d95829"/><rect x="15" y="15" width="26" height="10" fill="#23272a" stroke="#e9ece4" stroke-width="1.2"/><text x="28" y="23" fill="#e9ece4" font-family="monospace" font-size="7.5" text-anchor="middle">102</text></svg>'
+        },
+        {
+            termo: 'LED',
+            cat: 'pecas',
+            etiqueta: 'Light-Emitting Diode',
+            desc: 'Diodo emissor de luz: só acende quando a corrente entra pelo ânodo (+) e sai pelo cátodo (−), sempre protegido por um resistor.',
+            onde: 'Passos 03 a 05 · LED1 e LED2',
+            svg: '<svg viewBox="0 0 56 40"><line x1="8" y1="22" x2="20" y2="22" stroke="#eef1e8" stroke-width="2"/><polygon points="20,13 20,31 35,22" fill="#ff4b3a" stroke="#eef1e8" stroke-width="1.6" stroke-linejoin="round"/><line x1="35" y1="13" x2="35" y2="31" stroke="#eef1e8" stroke-width="2.4"/><line x1="35" y1="22" x2="48" y2="22" stroke="#eef1e8" stroke-width="2"/><path d="M37 11l6-6M42 15l6-6" stroke="#ffe39a" stroke-width="1.8" stroke-linecap="round"/></svg>'
+        },
+        {
+            termo: 'borne',
+            cat: 'pecas',
+            etiqueta: 'Conector · P1',
+            desc: 'Conector azul com dois parafusos onde prendemos os fios positivo (+, pino 1) e negativo (−, pino 2) da fonte de alimentação.',
+            onde: 'Passos 03 e 05 · CONN-TH_2P-P5.00',
+            svg: '<svg viewBox="0 0 56 40"><rect x="11" y="7" width="34" height="26" rx="3" fill="#2f7fd0" stroke="#eef1e8" stroke-width="1.3"/><circle cx="21" cy="20" r="5.5" fill="#c7ccd1"/><line x1="17.5" y1="22" x2="24.5" y2="18" stroke="#333" stroke-width="1.6"/><circle cx="35" cy="20" r="5.5" fill="#c7ccd1"/><line x1="31.5" y1="22" x2="38.5" y2="18" stroke="#333" stroke-width="1.6"/></svg>'
+        },
+        {
+            termo: 'ânodo',
+            cat: 'pecas',
+            etiqueta: 'Polo Positivo (+)',
+            desc: 'Terminal por onde a corrente entra no diodo ou no LED. No símbolo é a base do triângulo (sem barra); no LED real é a perna mais longa.',
+            onde: 'Passo 05 · Entrada de D1 e dos LEDs',
+            svg: '<svg viewBox="0 0 56 40"><line x1="8" y1="20" x2="21" y2="20" stroke="#ff5a4a" stroke-width="2.8"/><polygon points="21,11 21,29 36,20" fill="#ff5a4a" stroke="#ffe39a" stroke-width="1.8"/><line x1="36" y1="11" x2="36" y2="29" stroke="#7a8a80" stroke-width="2.2"/><line x1="36" y1="20" x2="48" y2="20" stroke="#7a8a80" stroke-width="1.8"/><text x="13" y="13" fill="#ffe39a" font-family="monospace" font-size="12" font-weight="700">+</text></svg>'
+        },
+        {
+            termo: 'cátodo',
+            cat: 'pecas',
+            etiqueta: 'Polo Negativo (−)',
+            desc: 'Terminal por onde a corrente sai do diodo ou do LED. No símbolo é o lado da barra vertical; no diodo real é marcado por uma faixa prateada.',
+            onde: 'Passo 05 · Lado da barra de D1 e LEDs',
+            svg: '<svg viewBox="0 0 56 40"><line x1="8" y1="20" x2="21" y2="20" stroke="#7a8a80" stroke-width="1.8"/><polygon points="21,11 21,29 36,20" fill="none" stroke="#7a8a80" stroke-width="1.8"/><line x1="36" y1="10" x2="36" y2="30" stroke="#ffe39a" stroke-width="3.4"/><line x1="36" y1="20" x2="48" y2="20" stroke="#ff5a4a" stroke-width="2.8"/><text x="41" y="13" fill="#ffe39a" font-family="monospace" font-size="12" font-weight="700">−</text></svg>'
+        },
+        {
+            termo: 'mm',
+            cat: 'arquivos',
+            etiqueta: 'Milímetro · Unidade',
+            desc: 'Unidade de medida padrão das placas de circuito: cada 2,54 mm corresponde à distância padrão entre dois pinos vizinhos (100 mils).',
+            onde: 'Passo 06 · Largura e Altura da placa',
+            svg: '<svg viewBox="0 0 56 40"><rect x="6" y="12" width="44" height="16" rx="2" fill="#e6cf9f" stroke="#23272a" stroke-width="1.2"/><path d="M12 12v8M18 12v5M24 12v8M30 12v5M36 12v8M42 12v5" stroke="#23272a" stroke-width="1.4"/><text x="28" y="26" fill="#23272a" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">mm</text></svg>'
+        },
+        {
+            termo: 'PNG',
+            cat: 'arquivos',
+            etiqueta: 'Imagem / Captura',
+            desc: 'Formato de imagem sem perda de qualidade usado para salvar a captura da vista 3D da sua placa pronta.',
+            onde: 'Passo 13 · Captura da vista 3D',
+            svg: '<svg viewBox="0 0 56 40"><rect x="10" y="8" width="36" height="24" rx="3" fill="none" stroke="#eef1e8" stroke-width="1.6"/><circle cx="37" cy="15" r="2.4" fill="#ffe39a"/><path d="M11 28l10-9 8 6 7-5 9 8" fill="none" stroke="#4fd283" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+        }
+    ];
+
     const lista = $('#lista-siglas');
-    Object.entries(SIGLAS).filter(([k]) => k !== 'trilhas').forEach(([k, v]) => {
-        const dt = document.createElement('dt'); dt.textContent = k;
-        const dd = document.createElement('dd'); dd.textContent = v;
-        lista.append(dt, dd);
-    });
+    if (lista) {
+        GLOSSARIO.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'g-card';
+            card.dataset.categoria = item.cat;
+            card.setAttribute('role', 'listitem');
+            card.innerHTML = `
+                <div class="g-topo">
+                    <div class="g-arte" aria-hidden="true">${item.svg}</div>
+                    <div class="g-titulos">
+                        <span class="g-badge">${item.etiqueta}</span>
+                        <h3 class="g-termo">${item.termo}</h3>
+                    </div>
+                </div>
+                <p class="g-desc">${item.desc}</p>
+                <p class="g-onde">${item.onde}</p>
+            `;
+            lista.appendChild(card);
+        });
+
+        const botoesFiltro = document.querySelectorAll('.glossario-filtro');
+        botoesFiltro.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filtro = btn.dataset.gfiltro;
+                botoesFiltro.forEach((b) => {
+                    const ativo = b === btn;
+                    b.classList.toggle('ativo', ativo);
+                    b.setAttribute('aria-pressed', String(ativo));
+                });
+                lista.querySelectorAll('.g-card').forEach((c) => {
+                    c.hidden = filtro !== 'todos' && c.dataset.categoria !== filtro;
+                });
+            });
+        });
+    }
 
     /* ------------------------------------------------------
        2. Ficha individual (gerada sob comando e zerada ao editar ou recarregar)
