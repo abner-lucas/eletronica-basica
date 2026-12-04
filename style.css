@@ -427,64 +427,62 @@ ol, ul { list-style: none; }
 .no-js .seletor-op[aria-pressed="true"], html:not(.js) .seletor-op[aria-pressed="true"] { background: var(--tinta); }
 
 .chips-atividades {
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px;
-    align-items: start;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    align-items: stretch;
 }
+.chips-atividades:has(.chip-ci.escondido) { align-items: start; }
 
 .chip-ci {
-    position: relative; display: flex; flex-direction: column; gap: 14px;
-    padding: 34px 30px 30px; border-radius: var(--raio-m);
+    position: relative; display: flex; flex-direction: column; gap: 10px;
+    padding: 24px 20px 20px; border-radius: var(--raio-m);
     background: var(--papel-3); border: 1.5px solid var(--tinta);
     transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.35s var(--ease);
 }
 /* pinos do CI no topo e chanfro do pino 1 */
 .chip-ci::before {
-    content: ''; position: absolute; left: 28px; right: 28px; top: -9px; height: 9px;
-    background: repeating-linear-gradient(90deg, var(--tinta-3) 0 10px, transparent 10px 26px);
+    content: ''; position: absolute; left: 22px; right: 22px; top: -8px; height: 8px;
+    background: repeating-linear-gradient(90deg, var(--tinta-3) 0 8px, transparent 8px 22px);
     border-radius: 2px 2px 0 0;
 }
 .chip-ci::after {
-    content: ''; position: absolute; top: 12px; left: 12px; width: 9px; height: 9px;
+    content: ''; position: absolute; top: 10px; left: 10px; width: 8px; height: 8px;
     border-radius: 50%; border: 1.5px solid var(--tinta-3);
 }
-.chip-ci:hover { transform: translateY(-6px); box-shadow: 8px 10px 0 var(--tinta); }
+.chip-ci:hover { transform: translateY(-5px); box-shadow: 6px 8px 0 var(--tinta); }
 
-.chip-foto { width: 100%; height: auto; aspect-ratio: 820 / 560; object-fit: cover; border-radius: 12px; margin: 4px 0; }
+.chip-foto { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; margin: 2px 0; }
 .chip-ci.destaque {
     background: var(--tinta); color: var(--papel); border-color: var(--tinta);
 }
-.chips-atividades:not(:has(.chip-ci.escondido)) > .chip-ci:nth-child(3) {
-    grid-row: span 2;
-}
-.chip-ci.destaque::before { background: repeating-linear-gradient(90deg, var(--cobre) 0 10px, transparent 10px 26px); }
+.chip-ci.destaque::before { background: repeating-linear-gradient(90deg, var(--cobre) 0 8px, transparent 8px 22px); }
 .chip-ci.destaque::after { border-color: var(--cobre); }
-.chip-ci.destaque:hover { box-shadow: 8px 10px 0 var(--cobre); }
+.chip-ci.destaque:hover { box-shadow: 6px 8px 0 var(--cobre); }
 .chip-ci.destaque p, .chip-ci.destaque .chip-cat { color: color-mix(in srgb, var(--papel) 75%, var(--tinta)); }
-.chip-ci.destaque h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.chip-ci.destaque h3 { font-size: 1.35rem; }
 
-.chip-topo { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--fonte-mono); font-size: 0.8rem; }
+.chip-topo { display: flex; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; font-family: var(--fonte-mono); font-size: 0.74rem; }
 .chip-codigo { font-weight: 600; color: var(--cobre); }
 .chip-cat { color: var(--tinta-2); }
-.chip-ci h3 { font-family: var(--fonte-titulo); font-size: 1.55rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-.chip-ci p { color: var(--tinta-2); }
+.chip-ci h3 { font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.chip-ci p { color: var(--tinta-2); font-size: 0.92rem; line-height: 1.5; }
 
 .chip-ilustra { width: 100%; max-width: 420px; height: auto; margin: 8px 0 4px; }
 .chip-ilustra path { fill: none; stroke: #9aa0a6; stroke-width: 4; stroke-linecap: round; }
 .chip-ilustra rect:not(.f) { fill: #e6cf9f; stroke: #b39565; stroke-width: 2; }
 
-.chip-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--fonte-mono); font-size: 0.78rem; color: var(--tinta-3); margin-top: auto; }
+.chip-tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--fonte-mono); font-size: 0.74rem; color: var(--tinta-3); margin-top: auto; padding-top: 4px; }
 .chip-tags li::before { content: '+ '; color: var(--cobre); }
 .chip-ci.destaque .chip-tags { color: color-mix(in srgb, var(--papel) 60%, var(--tinta)); }
-.chip-ci .botao { align-self: flex-start; }
+.chip-ci .botao { align-self: flex-start; min-height: 40px; padding: 0 16px; font-size: 0.9rem; }
 
 .carimbo {
-    position: absolute; top: 20px; right: 18px;
-    font-family: var(--fonte-mono); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--cobre); border: 2px solid var(--cobre); border-radius: 6px; padding: 3px 10px;
+    position: absolute; top: 14px; right: 14px;
+    font-family: var(--fonte-mono); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cobre); border: 2px solid var(--cobre); border-radius: 6px; padding: 2px 8px;
     transform: rotate(6deg); opacity: 0.85;
     mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, 0.75) 61%);
 }
-.chip-ci.em-breve .chip-topo { padding-right: 110px; }
+.chip-ci.em-breve .chip-topo { padding-right: 92px; }
 .acao-bloqueada {
     align-self: flex-start; font-family: var(--fonte-mono); font-size: 0.85rem; color: var(--tinta-3);
     border-bottom: 1.5px dashed var(--linha-forte); padding-bottom: 2px;
@@ -674,6 +672,7 @@ ol, ul { list-style: none; }
 @media (max-width: 1080px) {
     .abertura-grade { grid-template-columns: 1fr; gap: 44px; }
     .abertura-lede { max-width: 52ch; }
+    .chips-atividades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .instrumentos { grid-template-columns: 1fr; }
     .trilha-grade { grid-template-columns: 1fr; gap: 40px; }
     .cabecalho-fixo { position: static; }
@@ -694,9 +693,6 @@ ol, ul { list-style: none; }
     .menu a { font-family: var(--fonte-titulo); font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; color: var(--tinta); padding: 6px 4px; border-radius: 8px; }
     .menu a.ativo::after { left: auto; right: 0; bottom: 50%; margin: 0 0 -3px; }
     .cabecalho { grid-template-columns: 1fr; gap: 14px; margin-bottom: 36px; }
-    .chips-atividades { grid-template-columns: 1fr; }
-    .chip-ci.destaque,
-    .chips-atividades:not(:has(.chip-ci.escondido)) > .chip-ci:nth-child(3) { grid-row: auto; }
     .sim-controles { grid-template-columns: 1fr; }
 }
 
@@ -714,7 +710,8 @@ ol, ul { list-style: none; }
     .visor { margin: 0 16px; }
     .registro { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
     .registro-data b { display: inline; font-size: 1.6rem; margin-right: 6px; }
-    .chip-ci { padding: 30px 20px 22px; }
+    .chips-atividades { grid-template-columns: 1fr; }
+    .chip-ci { padding: 22px 18px 18px; }
     .seletor-op { padding: 0 11px; font-size: 0.9rem; }
     .ohm { grid-template-columns: 1fr; }
     .instrumento { padding: 20px 16px; }
