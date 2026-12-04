@@ -342,9 +342,13 @@ ol, ul { list-style: none; }
 .fita::after { bottom: 4px; }
 
 .fita-trilho {
-    display: flex; align-items: center; gap: 22px; width: max-content;
-    animation: rolar 38s linear infinite;
+    display: flex; align-items: center; width: max-content;
+    animation: rolar 72s linear infinite;
     font-family: var(--fonte-mono); font-size: 0.95rem; white-space: nowrap;
+    will-change: transform;
+}
+.fita-grupo {
+    display: flex; align-items: center; gap: 38px; padding-right: 38px; flex-shrink: 0;
 }
 .fita:hover .fita-trilho { animation-play-state: paused; }
 .fita-trilho i {
@@ -353,7 +357,7 @@ ol, ul { list-style: none; }
     position: relative;
 }
 .fita-trilho i::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: #9aa0a6; z-index: -1; }
-@keyframes rolar { to { transform: translateX(-50%); } }
+@keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------------- Seções ---------------- */
 .secao { padding: 120px 24px 0; }
