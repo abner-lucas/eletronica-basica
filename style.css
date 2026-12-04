@@ -648,8 +648,11 @@ ol, ul { list-style: none; }
 /* ==========================================================
    MOVIMENTO (só com JS ativo; sem JS tudo aparece normalmente)
    ========================================================== */
-.js [data-palavras] .palavra { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.js [data-palavras] .palavra > span { display: inline-block; transform: translateY(110%); transition: transform 0.9s var(--ease); transition-delay: calc(var(--i) * 55ms + var(--base, 0ms)); }
+.js [data-palavras] .palavra {
+    display: inline-block; overflow: hidden; vertical-align: bottom;
+    padding: 0.08em 0.14em 0.12em 0.06em; margin: -0.08em -0.14em -0.12em -0.06em;
+}
+.js [data-palavras] .palavra > span { display: inline-block; transform: translateY(120%); transition: transform 0.9s var(--ease); transition-delay: calc(var(--i) * 55ms + var(--base, 0ms)); }
 .js [data-palavras].visivel .palavra > span { transform: none; }
 
 .js .entra { opacity: 0; transform: translateY(24px); filter: blur(6px); animation: entrar 0.9s var(--ease) forwards; animation-delay: var(--atraso, 0s); }
@@ -658,13 +661,13 @@ ol, ul { list-style: none; }
 .js .etiqueta .simbolo path, .js .etiqueta .simbolo rect, .js .etiqueta .simbolo circle {
     stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset 1s var(--ease) 0.1s;
 }
-.js .etiqueta span { clip-path: inset(0 100% 0 0); transition: clip-path 0.8s var(--ease) 0.35s; }
+.js .etiqueta span { clip-path: inset(-2px 100% -2px -2px); transition: clip-path 0.8s var(--ease) 0.35s; }
 .js .etiqueta.visivel .simbolo path, .js .etiqueta.visivel .simbolo rect, .js .etiqueta.visivel .simbolo circle { stroke-dashoffset: 0; }
-.js .etiqueta.visivel span { clip-path: inset(0 0 0 0); }
+.js .etiqueta.visivel span { clip-path: inset(-2px -6px -2px -2px); }
 
 .js .cascata > * { opacity: 0; transform: translateY(28px); filter: blur(5px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease), box-shadow 0.45s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
 .js .cascata.visivel > * { opacity: 1; transform: none; filter: none; }
-.js .cascata.visivel > .chip-ci:hover { transform: translateY(-6px); transition-delay: 0s; }
+.js .cascata.visivel > .chip-ci:hover { transform: translateY(-5px); transition-delay: 0s; }
 
 [data-cena] { will-change: clip-path, transform; }
 

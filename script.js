@@ -131,11 +131,20 @@
        4. Revelações: títulos palavra a palavra, etiquetas, cascatas
        ------------------------------------------------------ */
     $$('[data-palavras]').forEach((el) => {
-        // preserva <em> e entidades: divide nós de texto e elementos inline
+        // preserva <em> e entidades: divide nós de texto (inclusive dentro de <em>) palavra a palavra
         const pedacos = [];
         el.childNodes.forEach((no) => {
-            if (no.nodeType === 3) no.textContent.split(/\s+/).filter(Boolean).forEach((t) => pedacos.push(document.createTextNode(t)));
-            else pedacos.push(no.cloneNode(true));
+            if (no.nodeType === 3) {
+                no.textContent.split(/\s+/).filter(Boolean).forEach((t) => pedacos.push(document.createTextNode(t)));
+            } else if (no.nodeType === 1 && no.tagName === 'EM') {
+                no.textContent.split(/\s+/).filter(Boolean).forEach((t) => {
+                    const em = document.createElement('em');
+                    em.textContent = t;
+                    pedacos.push(em);
+                });
+            } else {
+                pedacos.push(no.cloneNode(true));
+            }
         });
         el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
         el.textContent = '';
