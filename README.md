@@ -28,7 +28,9 @@ eletronica-basica/
 │
 └── projetos/         # Páginas próprias de atividades e laboratórios (uma pasta por projeto)
     ├── 01-pisca-led-ne555/        # AT-02 · roteiro avaliativo no EasyEDA Std (NE555 astável)
-    └── 02-luz-noturna-ldr-bc548/  # LB-03 · laboratório guiado de exploração (divisor LDR + chave BC548)
+    ├── 02-luz-noturna-ldr-bc548/  # LB-03 · laboratório guiado de exploração (divisor LDR + chave BC548)
+    ├── 03-lab-avaliativo-easyeda/ # LB-04 · laboratório avaliativo no EasyEDA Std (seletor de LEDs)
+    └── 04-divisores-tensao/       # AV-03 · avaliação no Tinkercad (divisores resistivos de tensão)
 ```
 
 ---

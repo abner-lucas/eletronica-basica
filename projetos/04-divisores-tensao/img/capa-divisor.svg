@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 569 427" width="569" height="427">
+  <rect width="569" height="427" rx="14" fill="#0f3a2c"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 190V70h200v38M310 206v42M310 346v32H110V250" stroke="#c98a43" stroke-width="9" opacity=".9"/>
+    <path d="M310 108l14 7-28 14 28 14-28 14 28 14-28 14 14 7M310 248l14 7-28 14 28 14-28 14 28 14-28 14 14 7" stroke="#e9a466" stroke-width="4.5"/>
+    <path d="M310 227h170M310 378h170" stroke="#eef1e8" stroke-width="3.5"/>
+    <circle cx="110" cy="220" r="32" stroke="#eef1e8" stroke-width="3.5"/>
+    <circle cx="480" cy="227" r="7" stroke="#eef1e8" stroke-width="3.5"/>
+    <circle cx="480" cy="378" r="7" stroke="#eef1e8" stroke-width="3.5"/>
+    <path d="M480 245v115" stroke="#a9c2b4" stroke-width="2" stroke-dasharray="6 6"/>
+  </g>
+  <circle cx="310" cy="227" r="7" fill="#e9a466"/><circle cx="310" cy="378" r="7" fill="#e9a466"/>
+  <g font-family="IBM Plex Mono, monospace" fill="#eef1e8" font-size="22" font-weight="600">
+    <text x="101" y="212">+</text><text x="102" y="240">−</text>
+    <text x="345" y="155">R1</text><text x="345" y="298">R2</text>
+    <text x="400" y="314" font-size="26" fill="#ffe39a">Vout</text>
+  </g>
+</svg>

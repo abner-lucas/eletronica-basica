@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AV-03 · Divisores de tensão no Tinkercad · Eletrônica Básica</title>
+    <meta name="description" content="Atividade avaliativa de Eletrônica Básica (IFPA Campus Breves): três circuitos com divisores resistivos de tensão no Tinkercad e cálculos escritos à mão.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a2c'/%3E%3Cpath d='M3 16h6l2-5 3 10 3-10 3 10 2-5h7' fill='none' stroke='%23e9894a' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var salvo = localStorage.getItem('eb:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=2026.12.04b">
+    <link rel="stylesheet" href="roteiro.css?v=2026.12.05">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../../index.html" class="marca" aria-label="Eletrônica Básica, voltar ao portal">
+                <svg class="marca-simbolo" viewBox="0 0 44 20" aria-hidden="true">
+                    <path d="M1 10h9l2.5-6 4 12 4-12 4 12 4-12 2.5 6h12" />
+                    <circle cx="1.5" cy="10" r="1.5" /><circle cx="42.5" cy="10" r="1.5" />
+                </svg>
+                <span class="marca-texto">Eletrônica <em>Básica</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Partes da avaliação">
+                <a href="#preparo">Preparo</a>
+                <a href="#questao1">Q1</a>
+                <a href="#questao2">Q2</a>
+                <a href="#questao3">Q3</a>
+                <a href="#entrega">Entrega</a>
+                <a href="../../index.html#atividades" class="menu-voltar">← Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="led-tri" d="M6 7h10l-5 8z" /><path d="M6 15.5h10M11 15.5V21M11 2v5" /><path class="led-raios" d="M17 4l3-3M19 8l3-3" /></svg>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ============ ABERTURA ============ -->
+        <section class="abertura" id="inicio">
+            <div class="abertura-grade">
+                <div class="abertura-texto">
+                    <p class="abertura-kicker"><span>AV-03</span><span>3ª avaliação</span><span>Tinkercad</span></p>
+                    <h1 class="abertura-titulo roteiro-titulo" data-palavras>Divisores <em>de tensão</em></h1>
+                    <p class="abertura-lede entra" style="--atraso:.4s">Dois resistores em série dividem a tensão da fonte. Você calcula à mão o resistor que falta em cada circuito e confirma a conta montando o circuito no Tinkercad.</p>
+
+                    <h2 class="espera-titulo entra" style="--atraso:.5s">O que se espera no final</h2>
+                    <ol class="espera entra" style="--atraso:.6s">
+                        <li><b>Folha A4</b> com os cálculos das três questões, escritos à mão e organizados.</li>
+                        <li><b>Três circuitos</b> no Tinkercad, dentro da atividade da turma, com os valores que você calculou.</li>
+                    </ol>
+                    <div class="abertura-acoes entra" style="--atraso:.7s">
+                        <a href="#preparo" class="botao botao-cobre">Começar <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                        <a href="#bancada" class="botao botao-linha">Testar um divisor</a>
+                    </div>
+                </div>
+
+                <!-- Bancada: divisor com valores livres (exemplo com outros dados) -->
+                <figure class="placa bancada entra" style="--atraso:.3s" id="bancada">
+                    <div class="placa-serigrafia" aria-hidden="true"><span>BANCADA · DIVISOR</span><span>R1 + R2 (+ R3)</span></div>
+                    <svg viewBox="0 0 400 230" role="img" aria-label="Divisor de tensão: fonte, R1 em cima, R2 embaixo e, se ligada, a carga R3 em paralelo com R2. A tensão de saída é medida sobre R2." id="bancada-svg">
+                        <path class="f pista" d="M50 93V30H200v18M200 96v28M200 172v28H50v-63" />
+                        <path class="eletrons" d="M50 93V30H200V200H50v-63" />
+                        <g class="carga desligada" id="bancada-carga">
+                            <path class="f pista" d="M200 110h70v14M270 172v28h-70" />
+                            <path class="eletrons" d="M200 110h70V200h-70" />
+                            <path class="r" d="M270 124l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                            <text x="286" y="146" class="forte">R3</text><text x="286" y="162" id="txt-r3">3 kΩ</text>
+                        </g>
+                        <circle cx="50" cy="115" r="22" class="f" />
+                        <text x="45" y="110" class="forte">+</text><text x="46" y="130" class="forte">−</text>
+                        <text x="78" y="112" class="forte">Vin</text><text x="78" y="128" id="txt-vin">18 V</text>
+                        <path class="r" d="M200 48l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                        <text x="216" y="68" class="forte">R1</text><text x="216" y="84" id="txt-r1">4 kΩ</text>
+                        <path class="r" d="M200 124l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                        <text x="216" y="146" class="forte">R2</text><text x="216" y="162" id="txt-r2">2 kΩ</text>
+                        <path class="f" d="M200 110h146M200 200h146" />
+                        <circle cx="200" cy="110" r="4" class="no" /><circle cx="200" cy="200" r="4" class="no" />
+                        <circle cx="350" cy="110" r="4" class="f" /><circle cx="350" cy="200" r="4" class="f" />
+                        <text x="338" y="160" class="forte">Vout</text>
+                    </svg>
+                    <div class="bancada-controles">
+                        <label class="borne"><span>Vin</span><span class="borne-campo"><input type="text" inputmode="decimal" id="b-vin" value="18" autocomplete="off"><em>V</em></span></label>
+                        <label class="borne"><span>R1</span><span class="borne-campo"><input type="text" inputmode="decimal" id="b-r1" value="4k" autocomplete="off"><em>Ω</em></span></label>
+                        <label class="borne"><span>R2</span><span class="borne-campo"><input type="text" inputmode="decimal" id="b-r2" value="2k" autocomplete="off"><em>Ω</em></span></label>
+                    </div>
+                    <div class="bancada-carga">
+                        <button type="button" class="chip-botao" id="b-carga" aria-pressed="false">Ligar a carga R3</button>
+                        <label class="borne"><span>R3</span><span class="borne-campo"><input type="text" inputmode="decimal" id="b-r3" value="3k" autocomplete="off"><em>Ω</em></span></label>
+                    </div>
+                    <div class="lcd" aria-live="polite">
+                        <span class="lcd-rotulo">Vout · sobre R2</span>
+                        <span class="lcd-valor" id="b-vout">6 V</span>
+                        <span class="lcd-extra" id="b-extra">I = 3 mA</span>
+                    </div>
+                    <p class="bancada-nota">Valores de exemplo. Aceita <code>1k5</code>, <code>2,2k</code> ou <code>470</code>. Use para entender o divisor; as respostas vêm das suas contas.</p>
+                </figure>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h150l5-8 8 16 8-16 8 16 5-8h28l5-8 8 16 8-16 8 16 5-8h154" /><circle cx="2" cy="12" r="3" /><circle cx="198" cy="12" r="3.5" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ 00 · PREPARO ============ -->
+        <section id="preparo" class="secao" data-cena data-numero="00">
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="4" y="2" width="40" height="16" rx="3" /><path class="raio" d="M10 10h28" /></svg><span>00 · preparo</span></p>
+                        <h2 class="titulo" data-palavras>Abra o projeto e separe a folha</h2>
+                    </div>
+                    <p class="cabecalho-desc">Use um computador: no celular, o editor de circuitos do Tinkercad é difícil de usar. Tenha à mão uma folha A4, caneta e calculadora.</p>
+                </header>
+
+                <ol class="passos-lab">
+                    <li>
+                        <h3>Entre no Tinkercad</h3>
+                        <p>Acesse <a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">tinkercad.com<span class="sr-only"> (abre em nova aba)</span></a> e clique em <b>Entrar</b> com a sua conta.</p>
+                    </li>
+                    <li>
+                        <h3>Abra a turma</h3>
+                        <p>No painel, clique em <span class="caminho">Classes › Eletrônica Básica - Info 2024</span> (Classes tem o ícone de uma maçã, na coluna da esquerda).</p>
+                        <p class="atencao">A turma não aparece? Você ainda não entrou nela: siga os passos do tutorial da atividade anterior e volte aqui.</p>
+                    </li>
+                    <li>
+                        <h3>Crie o projeto dentro da atividade</h3>
+                        <p>Clique na atividade <b>Avaliação 3 - Divisores Resistivos de Tensão</b>, depois em <b>Seu trabalho</b>, e crie um projeto novo do tipo <b>Circuito</b>.</p>
+                        <p class="ve">Você vê: a área de trabalho em branco e, à direita, o painel <b>Componentes</b>. Monte os três circuitos neste mesmo projeto, um ao lado do outro. O Tinkercad salva sozinho.</p>
+                    </li>
+                    <li>
+                        <h3>Prepare a Folha Resposta</h3>
+                        <p>No topo da folha A4, escreva seu nome. Separe um espaço para cada questão, com o título <b>Questão 1</b>, <b>Questão 2</b> e <b>Questão 3</b>. Cada cálculo vai no espaço da sua questão.</p>
+                    </li>
+                </ol>
+
+                <div class="tinker">
+                    <h3>O básico do editor de circuitos</h3>
+                    <ul>
+                        <li><b>Pegar uma peça:</b> no painel <b>Componentes</b>, digite o nome no campo de pesquisa e arraste a peça para a área de trabalho.</li>
+                        <li><b>Mudar um valor:</b> clique na peça; abre uma caixa com os campos dela (por exemplo <b>Resistência</b> e a unidade ao lado).</li>
+                        <li><b>Fazer um fio:</b> clique em um terminal e depois no outro. Passe o mouse sobre um terminal para ver o nome dele.</li>
+                        <li><b>Girar ou apagar:</b> selecione a peça e use o botão de girar (seta circular) na barra de cima, ou aperte <kbd>Delete</kbd> para apagar.</li>
+                        <li><b>Ligar o circuito:</b> botão <b>Iniciar simulação</b>, no canto de cima à direita. Para mexer de novo, clique em <b>Parar simulação</b>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h150l5-8 8 16 8-16 8 16 5-8h28l5-8 8 16 8-16 8 16 5-8h154" /><circle cx="2" cy="12" r="3" /><circle cx="198" cy="12" r="3.5" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ 01 · QUESTÃO 1 ============ -->
+        <section id="questao1" class="secao" data-cena data-numero="01">
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h10l3-6 5 12 5-12 5 12 5-12 3 6h12" /></svg><span>01 · resistores em série</span></p>
+                        <h2 class="titulo" data-palavras>De 30 V para 12 V</h2>
+                    </div>
+                    <p class="cabecalho-desc">Monte um divisor que entrega 12 V a partir de uma fonte de 30 V. O R2 já é conhecido; o R1 você calcula.</p>
+                </header>
+
+                <figure class="esquema">
+                    <svg viewBox="0 0 460 200" role="img" aria-label="Esquema da questão 1: fonte de 30 V e 1 A; R1 de valor desconhecido em cima, R2 de 1000 ohms embaixo; a carga é ligada sobre R2 e deve receber 12 V.">
+                        <path class="f pos" d="M60 76V30h200v15" />
+                        <path class="r" d="M260 45l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                        <path class="f" d="M260 93v22" />
+                        <path class="r" d="M260 115l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                        <path class="f" d="M260 163v12H60v-51M260 105h120M260 175h120" />
+                        <path class="f tracejado" d="M380 112v56" />
+                        <circle cx="60" cy="100" r="24" class="f" /><text x="54" y="95">+</text><text x="55" y="116">−</text>
+                        <text x="94" y="96">30 V</text><text x="94" y="114">1 A</text>
+                        <text x="282" y="70" class="q">R1 = ? Ω</text><text x="282" y="144">R2 = 1000 Ω</text>
+                        <circle cx="260" cy="105" r="3.5" class="no" /><circle cx="260" cy="175" r="3.5" class="no" />
+                        <circle cx="380" cy="105" r="4" class="f" /><circle cx="380" cy="175" r="4" class="f" />
+                        <text x="392" y="136">carga</text><text x="392" y="154" class="q">12 V</text>
+                    </svg>
+                    <figcaption>A tensão de saída (12 V) é a que fica sobre o R2.</figcaption>
+                </figure>
+
+                <ol class="passos-lab">
+                    <li>
+                        <h3>Calcule o R1 na folha</h3>
+                        <p>No espaço da Questão 1, escreva a fórmula do divisor:</p>
+                        <p class="formula" aria-label="V out igual a V in vezes R2 dividido por R1 mais R2">V<sub>out</sub> = V<sub>in</sub> × <span class="frac"><span>R2</span><span>R1 + R2</span></span></p>
+                        <p class="legenda-formula"><code>Vin</code>: tensão da fonte · <code>Vout</code>: tensão que sai sobre o R2 · <code>R1</code>, <code>R2</code>: resistores em ohms (Ω).</p>
+                        <p>Substitua <b>V<sub>in</sub> = 30 V</b>, <b>V<sub>out</sub> = 12 V</b> e <b>R2 = 1000 Ω</b>, isole o R1 e escreva o resultado com a unidade (Ω). Guarde este valor: ele volta na Questão 3.</p>
+                        <details class="exemplo">
+                            <summary>Ver um exemplo resolvido (com outros valores)</summary>
+                            <div>
+                                <p>Exemplo: fonte de 18 V, saída de 6 V e R2 = 2000 Ω.</p>
+                                <ol>
+                                    <li>6 = 18 × 2000 / (R1 + 2000)</li>
+                                    <li>6 × (R1 + 2000) = 18 × 2000</li>
+                                    <li>6 × R1 + 12000 = 36000</li>
+                                    <li>6 × R1 = 24000 → R1 = 4000 Ω</li>
+                                </ol>
+                                <p>Coloque esses valores na <a href="#bancada">bancada do topo</a>: o visor mostra 6 V.</p>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <h3>Coloque a fonte</h3>
+                        <p>Pesquise <code>Fonte de alimentação</code> no painel <b>Componentes</b> e arraste para a área de trabalho. Clique nela e preencha <b>Tensão</b> = <code>30</code> V e <b>Corrente</b> = <code>1</code> A.</p>
+                    </li>
+                    <li>
+                        <h3>Coloque e ajuste os dois resistores</h3>
+                        <p>Arraste dois <code>Resistor</code>. Clique no primeiro (R1) e digite em <b>Resistência</b> o valor que você calculou, conferindo a unidade ao lado (<b>Ω</b>, não kΩ). No segundo (R2), digite <code>1000</code> Ω.</p>
+                    </li>
+                    <li>
+                        <h3>Ligue os fios como no esquema</h3>
+                        <p>Terminal <b>+</b> da fonte → uma ponta do R1. Outra ponta do R1 → uma ponta do R2. Outra ponta do R2 → terminal <b>−</b> da fonte.</p>
+                    </li>
+                    <li>
+                        <h3>Meça a saída com o multímetro</h3>
+                        <p>Pesquise <code>Multímetro</code> e arraste. Clique nele e escolha o modo <b>Tensão</b>. Ligue o terminal de tensão (vermelho) no ponto entre R1 e R2 e o terminal <b>COM</b> (preto) no lado do R2 que vai ao <b>−</b> da fonte.</p>
+                    </li>
+                    <li>
+                        <h3>Simule</h3>
+                        <p>Clique em <b>Iniciar simulação</b>.</p>
+                        <p class="ve">Você vê: o multímetro mostra <b>12 V</b> (ou muito perto disso).</p>
+                        <p class="atencao">Mostrou outro valor? Confira, nesta ordem: a unidade do R1 (Ω ou kΩ), se o R2 está em 1000 Ω, se o multímetro está em <b>Tensão</b> e se os fios seguem o esquema. Se tudo estiver certo, refaça a conta na folha.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h150l5-8 8 16 8-16 8 16 5-8h28l5-8 8 16 8-16 8 16 5-8h154" /><circle cx="2" cy="12" r="3" /><circle cx="198" cy="12" r="3.5" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ 02 · QUESTÃO 2 ============ -->
+        <section id="questao2" class="secao" data-cena data-numero="02">
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><rect x="14" y="2" width="20" height="12" rx="2" /><path d="M18 14v5M24 14v5M30 14v5" /></svg><span>02 · regulador de 5 V</span></p>
+                        <h2 class="titulo" data-palavras>Um LED depois do LM7805</h2>
+                    </div>
+                    <p class="cabecalho-desc">O regulador LM7805 recebe 12 V e entrega 5 V fixos. Você calcula o resistor que limita a corrente de um LED de 2 V e 0,02 A.</p>
+                </header>
+
+                <figure class="esquema">
+                    <svg viewBox="0 0 560 200" role="img" aria-label="Esquema da questão 2: fonte de 12 V ligada ao pino IN do regulador; pino GND ao negativo; pino OUT ao resistor R1 de valor desconhecido, que vai ao ânodo do LED de 2 V e 0,02 A; o cátodo do LED volta ao negativo.">
+                        <rect x="190" y="18" width="110" height="42" rx="3" class="caixa" />
+                        <text x="200" y="45">IN</text><text x="230" y="45">GND</text><text x="268" y="45">OUT</text>
+                        <text x="190" y="12">regulador 5 V</text>
+                        <path class="f pos" d="M60 86V78h147V60" />
+                        <path class="f" d="M243 60v115M60 134v41h470V78" />
+                        <path class="f pos" d="M281 60v18h49" />
+                        <path class="r" d="M330 78l4-8 8 16 8-16 8 16 8-16 8 16 4-8" />
+                        <path class="f" d="M378 78h32" />
+                        <path class="led" d="M410 66v24l22-12zM432 66v24" /><path class="f" d="M432 78h98" />
+                        <path class="led" d="M424 60l7-7M432 64l7-7" />
+                        <circle cx="60" cy="110" r="24" class="f" /><text x="54" y="105">+</text><text x="55" y="126">−</text>
+                        <text x="94" y="106">12 V</text><text x="94" y="124">1 A</text>
+                        <text x="330" y="112" class="q">R1 = ? Ω</text>
+                        <text x="404" y="112">LED</text><text x="404" y="130">2 V · 0,02 A</text>
+                        <circle cx="243" cy="175" r="3.5" class="no" />
+                    </svg>
+                    <figcaption>IN = entrada, GND = terra (negativo), OUT = saída de 5 V.</figcaption>
+                </figure>
+
+                <ol class="passos-lab">
+                    <li>
+                        <h3>Calcule o R1 na folha</h3>
+                        <p>No espaço da Questão 2, escreva a fórmula do resistor do LED:</p>
+                        <p class="formula" aria-label="R1 igual a V out menos V led, dividido por I led">R1 = <span class="frac"><span>V<sub>out</sub> − V<sub>led</sub></span><span>I<sub>led</sub></span></span></p>
+                        <p class="legenda-formula"><code>Vout</code>: tensão que sai do regulador · <code>Vled</code>: tensão do LED · <code>Iled</code>: corrente do LED, em ampères (A).</p>
+                        <p>Substitua <b>V<sub>out</sub> = 5 V</b>, <b>V<sub>led</sub> = 2 V</b> e <b>I<sub>led</sub> = 0,02 A</b> e escreva o resultado em Ω.</p>
+                        <details class="exemplo">
+                            <summary>Ver um exemplo resolvido (com outros valores)</summary>
+                            <div>
+                                <p>Exemplo: saída de 9 V, LED de 3 V e 0,015 A.</p>
+                                <ol>
+                                    <li>R = (9 − 3) / 0,015</li>
+                                    <li>R = 6 / 0,015 = 400 Ω</li>
+                                </ol>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <h3>Fonte e regulador</h3>
+                        <p>Arraste uma <code>Fonte de alimentação</code> e preencha <b>Tensão</b> = <code>12</code> V e <b>Corrente</b> = <code>1</code> A. Pesquise <code>regulador</code> e arraste o regulador de tensão <b>LM7805</b>. Passe o mouse sobre cada pino para ver o nome.</p>
+                        <p>Ligue: <b>+</b> da fonte → pino <b>IN</b> (entrada). <b>−</b> da fonte → pino <b>GND</b> (terra).</p>
+                    </li>
+                    <li>
+                        <h3>Resistor e LED</h3>
+                        <p>Arraste um <code>Resistor</code> com o valor que você calculou e um <code>LED</code>. Ligue: pino <b>OUT</b> (saída) → R1 → <b>ânodo</b> do LED (a perna dobrada; o mouse mostra o nome). <b>Cátodo</b> do LED → <b>−</b> da fonte.</p>
+                    </li>
+                    <li>
+                        <h3>Simule</h3>
+                        <p>Clique em <b>Iniciar simulação</b>.</p>
+                        <p class="ve">Você vê: o LED aceso, sem aviso de corrente alta.</p>
+                        <p class="atencao">LED apagado? Ele pode estar invertido: troque as pontas dele. Apareceu um aviso de corrente sobre o LED? Confira o valor e a unidade do R1.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h150l5-8 8 16 8-16 8 16 5-8h28l5-8 8 16 8-16 8 16 5-8h154" /><circle cx="2" cy="12" r="3" /><circle cx="198" cy="12" r="3.5" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ 03 · QUESTÃO 3 ============ -->
+        <section id="questao3" class="secao" data-cena data-numero="03">
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 6h14M34 6h14M14 6v8h20V6M24 14v6" /></svg><span>03 · divisor com carga</span></p>
+                        <h2 class="titulo" data-palavras>Um LED no meio do divisor</h2>
+                    </div>
+                    <p class="cabecalho-desc">Reaproveite o circuito da Questão 1 com uma fonte de 12 V e ligue um LED no ponto entre R1 e R2, através de um R3. O R3 fica em paralelo com o R2.</p>
+                </header>
+
+                <figure class="esquema">
+                    <svg viewBox="0 0 560 200" role="img" aria-label="Esquema da questão 3: fonte de 12 V; R1 com o valor da questão 1 em cima, R2 de 1000 ohms embaixo; do ponto entre os dois sai R3, de valor desconhecido, até o ânodo de um LED de 2 V e 0,02 A, cujo cátodo volta ao negativo.">
+                        <path class="f pos" d="M60 76V30h170v15" />
+                        <path class="r" d="M230 45l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                        <path class="f" d="M230 93v22" />
+                        <path class="r" d="M230 115l8 4-16 8 16 8-16 8 16 8-16 8 8 4" />
+                        <path class="f" d="M230 163v12H60v-51M230 105h70" />
+                        <path class="r" d="M300 105l4-8 8 16 8-16 8 16 8-16 8 16 4-8" />
+                        <path class="f" d="M348 105h32" />
+                        <path class="led" d="M380 93v24l22-12zM402 93v24" /><path class="f" d="M402 105h118v70H230" />
+                        <path class="led" d="M394 87l7-7M402 91l7-7" />
+                        <circle cx="60" cy="100" r="24" class="f" /><text x="54" y="95">+</text><text x="55" y="116">−</text>
+                        <text x="94" y="96">12 V</text><text x="94" y="114">1 A</text>
+                        <text x="96" y="66">R1 = valor da Q1</text><text x="96" y="152">R2 = 1000 Ω</text>
+                        <text x="300" y="138" class="q">R3 = ? Ω</text>
+                        <text x="376" y="72">LED</text><text x="380" y="138">2 V · 0,02 A</text>
+                        <circle cx="230" cy="105" r="3.5" class="no" /><circle cx="230" cy="175" r="3.5" class="no" />
+                    </svg>
+                    <figcaption>O R2 e o ramo R3 + LED saem do mesmo ponto e voltam ao mesmo ponto: estão em paralelo.</figcaption>
+                </figure>
+
+                <ol class="passos-lab">
+                    <li>
+                        <h3>Calcule a resistência equivalente (Re)</h3>
+                        <p>No espaço da Questão 3, trate o R2 e o R3 como se fossem um resistor só, o <b>Re</b>. Use a fórmula do divisor com o Re no lugar do R2:</p>
+                        <p class="formula" aria-label="V out igual a V in vezes Re dividido por R1 mais Re">V<sub>out</sub> = V<sub>in</sub> × <span class="frac"><span>Re</span><span>R1 + Re</span></span></p>
+                        <p>Substitua <b>V<sub>out</sub> = 2 V</b>, <b>V<sub>in</sub> = 12 V</b> e o <b>R1 da Questão 1</b>, e isole o Re.</p>
+                    </li>
+                    <li>
+                        <h3>Calcule o R3</h3>
+                        <p>Agora use a fórmula da resistência equivalente de dois resistores em paralelo:</p>
+                        <p class="formula" aria-label="Re igual a R2 vezes R3 dividido por R2 mais R3">Re = <span class="frac"><span>R2 × R3</span><span>R2 + R3</span></span></p>
+                        <p>Substitua o <b>Re</b> que você achou e <b>R2 = 1000 Ω</b>, isole o R3 e escreva o resultado em Ω.</p>
+                        <details class="exemplo">
+                            <summary>Ver um exemplo resolvido (com outros valores)</summary>
+                            <div>
+                                <p>Exemplo: fonte de 9 V, saída de 3 V, R1 = 2000 Ω e R2 = 1500 Ω.</p>
+                                <ol>
+                                    <li>3 = 9 × Re / (2000 + Re) → 3 × (2000 + Re) = 9 × Re</li>
+                                    <li>6000 + 3 × Re = 9 × Re → 6 × Re = 6000 → Re = 1000 Ω</li>
+                                    <li>1000 = 1500 × R3 / (1500 + R3)</li>
+                                    <li>1000 × (1500 + R3) = 1500 × R3 → 1500000 = 500 × R3</li>
+                                    <li>R3 = 3000 Ω</li>
+                                </ol>
+                                <p>Confira na <a href="#bancada">bancada do topo</a>: 9 V, R1 = 2k, R2 = 1k5 e a carga R3 = 3k ligada dão 3 V.</p>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <h3>Duplique o circuito da Questão 1</h3>
+                        <p>Arraste uma caixa de seleção em volta de todo o circuito da Questão 1, aperte <kbd>Ctrl</kbd> + <kbd>C</kbd> e depois <kbd>Ctrl</kbd> + <kbd>V</kbd>. Arraste a cópia para um espaço livre.</p>
+                        <p>Na cópia: clique na fonte e mude a <b>Tensão</b> para <code>12</code> V (a corrente fica em 1 A). Apague o multímetro (selecione e aperte <kbd>Delete</kbd>). O R1 e o R2 continuam com os mesmos valores.</p>
+                    </li>
+                    <li>
+                        <h3>Ligue o R3 e o LED</h3>
+                        <p>Arraste um <code>Resistor</code> com o valor do R3 e um <code>LED</code>. Ligue: ponto entre R1 e R2 → R3 → <b>ânodo</b> do LED. <b>Cátodo</b> do LED → <b>−</b> da fonte.</p>
+                    </li>
+                    <li>
+                        <h3>Simule</h3>
+                        <p>Clique em <b>Iniciar simulação</b>.</p>
+                        <p class="ve">Você vê: o LED aceso.</p>
+                        <p class="atencao">LED apagado? Confira se ele está na posição certa (ânodo do lado do R3) e se a fonte da cópia está em 12 V.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h150l5-8 8 16 8-16 8 16 5-8h28l5-8 8 16 8-16 8 16 5-8h154" /><circle cx="2" cy="12" r="3" /><circle cx="198" cy="12" r="3.5" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ 04 · ENTREGA ============ -->
+        <section id="entrega" class="secao" data-cena data-numero="04">
+            <div class="moldura">
+                <header class="cabecalho">
+                    <div>
+                        <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M8 4h22l10 8-10 8H8z" /><path class="raio" d="M14 12h16" /></svg><span>04 · entrega</span></p>
+                        <h2 class="titulo" data-palavras>Circuitos na plataforma, contas no papel</h2>
+                    </div>
+                    <p class="cabecalho-desc">A entrega tem duas partes, e as duas contam.</p>
+                </header>
+
+                <ol class="passos-lab">
+                    <li>
+                        <h3>Confira o projeto no Tinkercad</h3>
+                        <p>Os três circuitos ficam no projeto que você criou em <b>Seu trabalho</b>, dentro da atividade <b>Avaliação 3 - Divisores Resistivos de Tensão</b>. Não precisa enviar arquivo: o professor vê o projeto pela turma.</p>
+                        <p class="ve">Para conferir: volte em <span class="caminho">Classes › Eletrônica Básica - Info 2024 › Avaliação 3</span> e veja se o seu projeto aparece em <b>Seu trabalho</b>.</p>
+                    </li>
+                    <li>
+                        <h3>Entregue a Folha Resposta</h3>
+                        <p>Entregue a folha A4 com os cálculos à mão. Em cada questão: a fórmula, a substituição dos valores, as contas e o resultado com a unidade (Ω).</p>
+                    </li>
+                </ol>
+
+                <div class="confere">
+                    <h3>O que será conferido</h3>
+                    <ul>
+                        <li>Os valores dos resistores no Tinkercad são os mesmos da sua folha.</li>
+                        <li>Questão 1: o multímetro marca 12 V sobre o R2.</li>
+                        <li>Questão 2: o LED acende com o R1 calculado entre o pino OUT e o ânodo.</li>
+                        <li>Questão 3: o R3 sai do ponto entre R1 e R2 e o LED acende.</li>
+                        <li>Cada cálculo mostra fórmula, substituição e resultado com unidade.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12h150l5-8 8 16 8-16 8 16 5-8h28l5-8 8 16 8-16 8 16 5-8h154" /><circle cx="2" cy="12" r="3" /><circle cx="198" cy="12" r="3.5" /><circle cx="398" cy="12" r="3" /></svg></div>
+
+        <!-- ============ SIGLAS E TERMOS ============ -->
+        <section id="siglas" class="secao" data-cena>
+            <div class="moldura">
+                <details class="glossario-gaveta">
+                    <summary class="glossario-resumo">
+                        <div class="glossario-resumo-esq">
+                            <span class="glossario-titulo">Siglas e termos</span>
+                            <span class="glossario-sub">Dúvida em regulador, paralelo, ânodo ou GND? Abra a lista.</span>
+                        </div>
+                        <span class="glossario-botao-abrir" aria-hidden="true">
+                            <span class="txt-abrir">Expandir</span>
+                            <span class="txt-fechar">Recolher</span>
+                            <svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" /></svg>
+                        </span>
+                    </summary>
+                    <div class="glossario-corpo">
+                        <div class="glossario-grade" id="lista-siglas" role="list"></div>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="marca-simbolo" viewBox="0 0 44 20" aria-hidden="true"><path d="M1 10h9l2.5-6 4 12 4-12 4 12 4-12 2.5 6h12" /><circle cx="1.5" cy="10" r="1.5" /><circle cx="42.5" cy="10" r="1.5" /></svg>
+                <p>Divisores de tensão no Tinkercad</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Disciplina</dt><dd><a href="../../index.html">Eletrônica Básica</a></dd></div>
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Instituição</dt><dd>IFPA Campus Breves</dd></div>
+                <div><dt>Ferramenta</dt><dd><a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer">Tinkercad<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+            </dl>
+        </div>
+        <p class="rodape-serigrafia" aria-hidden="true">AV-03 · VOUT = VIN × R2 / (R1 + R2) · CALCULE, MONTE, CONFIRA</p>
+    </footer>
+
+    <script src="../../logica.js?v=2026.12.05"></script>
+    <script src="../../script.js?v=2026.12.04b"></script>
+    <script src="roteiro.js?v=2026.12.05"></script>
+</body>
+</html>

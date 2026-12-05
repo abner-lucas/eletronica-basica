@@ -267,9 +267,17 @@
         return partes;
     }
 
+    // Divisor resistivo: R1 em cima, R2 embaixo e, se houver, R3 (carga) em paralelo com R2.
+    function paralelo(a, b) { return (a * b) / (a + b); }
+    function divisorTensao({ vin, r1, r2, r3 = null }) {
+        const re = r3 ? paralelo(r2, r3) : r2;
+        const i = vin / (r1 + re);
+        return { re, i, vout: i * re, vR1: i * r1 };
+    }
+
     return {
         lerValor, formatar, leiDeOhm, CORES, corPorNome, valorPorCores, coresPorValor,
         LED, circuitoLed, ne555Astavel, BC548, resistenciaLdr, sensorLuz,
-        CORES_PLACA, fichaAluno, segmentarSiglas
+        CORES_PLACA, fichaAluno, segmentarSiglas, paralelo, divisorTensao
     };
 });

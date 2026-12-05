@@ -121,3 +121,13 @@ test('segmentarSiglas: palavra inteira, a mais longa primeiro', () => {
     assert.equal(p.map((x) => x.texto).join(''), 'Gere a PCB e rode o DRC. PCBs não; DRCX não.');
     assert.equal(E.segmentarSiglas('vista PCB 3D', s).find((x) => x.sigla).sigla, 'PCB 3D');
 });
+
+test('divisorTensao: série simples e com carga em paralelo (valores de exemplo)', () => {
+    const a = E.divisorTensao({ vin: 18, r1: 4000, r2: 2000 });
+    assert.equal(a.vout, 6);
+    assert.equal(a.i, 0.003);
+    assert.equal(E.paralelo(1500, 3000), 1000);
+    const b = E.divisorTensao({ vin: 9, r1: 2000, r2: 1500, r3: 3000 });
+    assert.equal(b.re, 1000);
+    assert.ok(Math.abs(b.vout - 3) < 1e-12);
+});

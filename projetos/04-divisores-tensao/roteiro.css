@@ -1,0 +1,65 @@
+/* ==========================================================
+   AV-03 · DIVISORES DE TENSÃO NO TINKERCAD
+   Reaproveita o estilo do LB-04 (passos, telas, glossário, divisores);
+   acrescenta esquemas, fórmulas e a bancada do divisor.
+   ========================================================== */
+@import url('../03-lab-avaliativo-easyeda/roteiro.css');
+
+/* ---------- Bancada do divisor (abertura) ---------- */
+.bancada { padding-bottom: 22px; }
+.bancada svg { display: block; width: 100%; height: auto; padding: 4px 18px 0; overflow: visible; }
+.bancada .f { fill: none; stroke: var(--serigrafia); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bancada .pista { stroke-width: 6; }
+.bancada .r { fill: none; stroke: #e9a466; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.bancada text { font-family: var(--fonte-mono); font-size: 12px; fill: var(--serigrafia-2); }
+.bancada .forte { fill: var(--serigrafia); font-weight: 600; }
+.bancada .no { fill: #e9a466; }
+.bancada .carga { transition: opacity 0.4s var(--ease); }
+.bancada .carga.desligada { opacity: 0.15; }
+.bancada-controles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 22px 0; }
+.bancada-controles .borne > span:first-child { color: var(--serigrafia-2); }
+.bancada .lcd { margin: 16px 22px 0; }
+.bancada-carga { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 22px 0; }
+.bancada-carga .borne { flex: 1 1 140px; }
+.bancada-nota { padding: 10px 22px 0; font-size: 0.86rem; color: var(--serigrafia-2); }
+
+/* ---------- Esquemas das questões ---------- */
+.esquema { margin: 18px 0 6px; padding: 18px; border: 1px solid var(--linha); border-radius: 16px; background: var(--papel-3); }
+.esquema svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.esquema .f { fill: none; stroke: var(--tinta); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.esquema .pos { stroke: #d2382c; }
+.esquema .r { fill: none; stroke: var(--cobre); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.esquema .led { fill: none; stroke: #2f9a4c; stroke-width: 2.4; stroke-linejoin: round; }
+.esquema .caixa { fill: none; stroke: #2f6fd0; stroke-width: 2.4; }
+.esquema text { font-family: var(--fonte-mono); font-size: 13px; fill: var(--tinta); }
+.esquema .q { fill: var(--cobre); font-weight: 600; }
+.esquema .no { fill: var(--tinta); }
+.esquema .tracejado { stroke-dasharray: 4 4; stroke-width: 1.4; }
+.esquema figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--tinta-3); text-align: center; }
+
+/* ---------- Fórmulas ---------- */
+.formula {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.4em;
+    margin: 14px 0; padding: 14px 18px; border-left: 3px solid var(--cobre); border-radius: 0 12px 12px 0;
+    background: var(--papel-2); font-family: var(--fonte-mono); font-size: 1.08rem;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.frac > span:first-child { padding: 0 4px 2px; border-bottom: 1.5px solid currentColor; }
+.frac > span:last-child { padding: 2px 4px 0; }
+.legenda-formula { font-size: 0.92rem; color: var(--tinta-2); }
+.legenda-formula code { font-size: 0.88rem; }
+
+.exemplo { margin: 12px 0; border: 1px dashed var(--linha-forte); border-radius: 12px; }
+.exemplo summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+.exemplo > div { padding: 0 16px 14px; }
+.exemplo ol { margin: 6px 0 0 1.2em; display: grid; gap: 4px; font-family: var(--fonte-mono); font-size: 0.95rem; }
+
+.tinker { margin: 14px 0 0; padding: 14px 18px; border-radius: 12px; background: var(--papel-2); }
+.tinker h3 { font-family: var(--fonte-titulo); font-size: 1.1rem; margin-bottom: 6px; }
+.tinker ul { margin-left: 1.1em; display: grid; gap: 4px; }
+
+@media (max-width: 720px) {
+    .bancada-controles { grid-template-columns: 1fr 1fr; }
+    .bancada-controles .borne:first-child { grid-column: 1 / -1; }
+    .formula { font-size: 0.98rem; justify-content: flex-start; }
+}
