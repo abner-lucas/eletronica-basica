@@ -18,9 +18,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css?v=2026.12.04b">
-    <link rel="stylesheet" href="roteiro.css?v=2026.12.05">
+    <link rel="stylesheet" href="roteiro.css?v=2026.12.05d">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -69,6 +69,7 @@
                     </ol>
                     <div class="abertura-acoes entra" style="--atraso:.7s">
                         <a href="#preparo" class="botao botao-cobre">Começar <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg></a>
+                        <a href="../../docs/AV03_Divisores_de_Tensao.pdf" class="botao botao-linha" download>Baixar o PDF</a>
                         <a href="#bancada" class="botao botao-linha">Testar um divisor</a>
                     </div>
                 </div>
@@ -194,13 +195,25 @@
                     <figcaption>A tensão de saída (12 V) é a que fica sobre o R2.</figcaption>
                 </figure>
 
+                <div class="pecas-tinker">
+                    <h3>Peças no Tinkercad</h3>
+                    <div class="pecas-grade">
+                        <figure class="peca" data-peca="fonte" data-v="30.0 V" data-a="1.00 A"><figcaption><b>1 Fonte de alimentação</b>configure para 30 V e 1 A</figcaption></figure>
+                        <figure class="peca" data-peca="multimetro" data-v="12.0 V"><figcaption><b>1 Multímetro</b>para medir a tensão na carga (12 V)</figcaption></figure>
+                        <figure class="peca" data-peca="resistor" data-rotulo="R1 = ? Ω"><figcaption><b>Resistor R1</b>valor calculado na folha</figcaption></figure>
+                        <figure class="peca" data-peca="resistor" data-rotulo="R2 = 1000 Ω"><figcaption><b>Resistor R2</b>1000 Ω</figcaption></figure>
+                    </div>
+                </div>
+
                 <ol class="passos-lab">
                     <li>
                         <h3>Calcule o R1 na folha</h3>
                         <p>No espaço da Questão 1, escreva a fórmula do divisor:</p>
-                        <p class="formula" aria-label="V out igual a V in vezes R2 dividido por R1 mais R2">V<sub>out</sub> = V<sub>in</sub> × <span class="frac"><span>R2</span><span>R1 + R2</span></span></p>
+                        <div class="formula" role="img" aria-label="V out igual a V in vezes R2 dividido por R1 mais R2"><span><i>V</i><sub>out</sub></span><span>=</span><span><i>V</i><sub>in</sub></span><span>×</span><span><span class="frac"><span><i>R</i><sub>2</sub></span><span><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></span></span></div>
                         <p class="legenda-formula"><code>Vin</code>: tensão da fonte · <code>Vout</code>: tensão que sai sobre o R2 · <code>R1</code>, <code>R2</code>: resistores em ohms (Ω).</p>
-                        <p>Substitua <b>V<sub>in</sub> = 30 V</b>, <b>V<sub>out</sub> = 12 V</b> e <b>R2 = 1000 Ω</b>, isole o R1 e escreva o resultado com a unidade (Ω). Guarde este valor: ele volta na Questão 3.</p>
+                        <p class="resolva">Resolva para <span class="mao"><i>R</i><sub>1</sub></span> sabendo que:</p>
+                        <ul class="dados"><li><i>V</i><sub>in</sub> = 30 V</li><li><i>V</i><sub>out</sub> = 12 V</li><li><i>R</i><sub>2</sub> = 1000 Ω</li></ul>
+                        <p>Substitua os valores, isole o R1 e escreva o resultado com a unidade (Ω). Guarde este valor: ele volta na Questão 3.</p>
                         <details class="exemplo">
                             <summary>Ver um exemplo resolvido (com outros valores)</summary>
                             <div>
@@ -218,23 +231,28 @@
                     <li>
                         <h3>Coloque a fonte</h3>
                         <p>Pesquise <code>Fonte de alimentação</code> no painel <b>Componentes</b> e arraste para a área de trabalho. Clique nela e preencha <b>Tensão</b> = <code>30</code> V e <b>Corrente</b> = <code>1</code> A.</p>
+                        <figure class="montagem" data-q="q1" data-etapa="1"><figcaption>A fonte nova aparece destacada. Os visores mostram 30.0 V e 1.00 A.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Coloque e ajuste os dois resistores</h3>
                         <p>Arraste dois <code>Resistor</code>. Clique no primeiro (R1) e digite em <b>Resistência</b> o valor que você calculou, conferindo a unidade ao lado (<b>Ω</b>, não kΩ). No segundo (R2), digite <code>1000</code> Ω.</p>
+                        <figure class="montagem" data-q="q1" data-etapa="2"><figcaption>Deixe o R1 em cima e o R2 embaixo, em pé, como no esquema.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Ligue os fios como no esquema</h3>
-                        <p>Terminal <b>+</b> da fonte → uma ponta do R1. Outra ponta do R1 → uma ponta do R2. Outra ponta do R2 → terminal <b>−</b> da fonte.</p>
+                        <p><span class="n">1</span> Terminal <b>+</b> da fonte (vermelho) → ponta de cima do R1. <span class="n">2</span> Ponta de baixo do R1 → ponta de cima do R2. <span class="n">3</span> Ponta de baixo do R2 → terminal <b>−</b> da fonte (preto).</p>
+                        <figure class="montagem" data-q="q1" data-etapa="3"><figcaption>Os fios novos estão destacados e numerados na ordem do texto.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Meça a saída com o multímetro</h3>
-                        <p>Pesquise <code>Multímetro</code> e arraste. Clique nele e escolha o modo <b>Tensão</b>. Ligue o terminal de tensão (vermelho) no ponto entre R1 e R2 e o terminal <b>COM</b> (preto) no lado do R2 que vai ao <b>−</b> da fonte.</p>
+                        <p>Pesquise <code>Multímetro</code> e arraste. Clique nele e escolha o modo <b>Tensão</b>. <span class="n">1</span> Terminal de tensão (vermelho) → ponto entre R1 e R2. <span class="n">2</span> Terminal <b>COM</b> (preto) → fio que sai de baixo do R2 para o <b>−</b> da fonte.</p>
+                        <figure class="montagem" data-q="q1" data-etapa="4"><figcaption>O multímetro mede a tensão sobre o R2, que é a tensão da carga.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Simule</h3>
                         <p>Clique em <b>Iniciar simulação</b>.</p>
                         <p class="ve">Você vê: o multímetro mostra <b>12 V</b> (ou muito perto disso).</p>
+                        <figure class="montagem" data-q="q1" data-etapa="5"><figcaption>Com a simulação ligada, o visor do multímetro mostra a tensão na carga.</figcaption></figure>
                         <p class="atencao">Mostrou outro valor? Confira, nesta ordem: a unidade do R1 (Ω ou kΩ), se o R2 está em 1000 Ω, se o multímetro está em <b>Tensão</b> e se os fios seguem o esquema. Se tudo estiver certo, refaça a conta na folha.</p>
                     </li>
                 </ol>
@@ -275,13 +293,25 @@
                     <figcaption>IN = entrada, GND = terra (negativo), OUT = saída de 5 V.</figcaption>
                 </figure>
 
+                <div class="pecas-tinker">
+                    <h3>Peças no Tinkercad</h3>
+                    <div class="pecas-grade">
+                        <figure class="peca" data-peca="fonte" data-v="12.0 V" data-a="1.00 A"><figcaption><b>1 Fonte de alimentação</b>configure para 12 V e 1 A</figcaption></figure>
+                        <figure class="peca" data-peca="regulador"><figcaption><b>1 Regulador LM7805</b>IN no 12 V+, GND no 12 V−, OUT entrega 5 V+</figcaption></figure>
+                        <figure class="peca" data-peca="led"><figcaption><b>1 LED</b>ânodo (perna dobrada) ligado ao R1</figcaption></figure>
+                        <figure class="peca" data-peca="resistor" data-rotulo="R1 = ? Ω"><figcaption><b>1 Resistor R1</b>entre o OUT e o ânodo do LED</figcaption></figure>
+                    </div>
+                </div>
+
                 <ol class="passos-lab">
                     <li>
                         <h3>Calcule o R1 na folha</h3>
                         <p>No espaço da Questão 2, escreva a fórmula do resistor do LED:</p>
-                        <p class="formula" aria-label="R1 igual a V out menos V led, dividido por I led">R1 = <span class="frac"><span>V<sub>out</sub> − V<sub>led</sub></span><span>I<sub>led</sub></span></span></p>
+                        <div class="formula" role="img" aria-label="R1 igual a V out menos V led, dividido por I led"><span><i>R</i><sub>1</sub></span><span>=</span><span><span class="frac"><span><i>V</i><sub>out</sub> − <i>V</i><sub>led</sub></span><span><i>I</i><sub>led</sub></span></span></span></div>
                         <p class="legenda-formula"><code>Vout</code>: tensão que sai do regulador · <code>Vled</code>: tensão do LED · <code>Iled</code>: corrente do LED, em ampères (A).</p>
-                        <p>Substitua <b>V<sub>out</sub> = 5 V</b>, <b>V<sub>led</sub> = 2 V</b> e <b>I<sub>led</sub> = 0,02 A</b> e escreva o resultado em Ω.</p>
+                        <p class="resolva">Resolva para <span class="mao"><i>R</i><sub>1</sub></span> sabendo que:</p>
+                        <ul class="dados"><li><i>V</i><sub>out</sub> = 5 V</li><li><i>V</i><sub>led</sub> = 2 V</li><li><i>I</i><sub>led</sub> = 0,02 A</li></ul>
+                        <p>Substitua os valores e escreva o resultado em Ω.</p>
                         <details class="exemplo">
                             <summary>Ver um exemplo resolvido (com outros valores)</summary>
                             <div>
@@ -296,16 +326,19 @@
                     <li>
                         <h3>Fonte e regulador</h3>
                         <p>Arraste uma <code>Fonte de alimentação</code> e preencha <b>Tensão</b> = <code>12</code> V e <b>Corrente</b> = <code>1</code> A. Pesquise <code>regulador</code> e arraste o regulador de tensão <b>LM7805</b>. Passe o mouse sobre cada pino para ver o nome.</p>
-                        <p>Ligue: <b>+</b> da fonte → pino <b>IN</b> (entrada). <b>−</b> da fonte → pino <b>GND</b> (terra).</p>
+                        <p>Ligue: <span class="n">1</span> <b>+</b> da fonte → pino <b>IN</b> (entrada, o da esquerda). <span class="n">2</span> <b>−</b> da fonte → pino <b>GND</b> (terra, o do meio).</p>
+                        <figure class="montagem" data-q="q2" data-etapa="1"><figcaption>No corpo do regulador, I = IN, G = GND e O = OUT, da esquerda para a direita.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Resistor e LED</h3>
-                        <p>Arraste um <code>Resistor</code> com o valor que você calculou e um <code>LED</code>. Ligue: pino <b>OUT</b> (saída) → R1 → <b>ânodo</b> do LED (a perna dobrada; o mouse mostra o nome). <b>Cátodo</b> do LED → <b>−</b> da fonte.</p>
+                        <p>Arraste um <code>Resistor</code> com o valor que você calculou e um <code>LED</code>. Ligue: <span class="n">1</span> pino <b>OUT</b> (saída) → uma ponta do R1. <span class="n">2</span> Outra ponta do R1 → <b>ânodo</b> do LED (a perna dobrada; o mouse mostra o nome). <span class="n">3</span> <b>Cátodo</b> do LED → fio do <b>−</b> da fonte.</p>
+                        <figure class="montagem" data-q="q2" data-etapa="2"><figcaption>O ânodo (+) é a perna dobrada do LED.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Simule</h3>
                         <p>Clique em <b>Iniciar simulação</b>.</p>
                         <p class="ve">Você vê: o LED aceso, sem aviso de corrente alta.</p>
+                        <figure class="montagem" data-q="q2" data-etapa="3"><figcaption>Com a simulação ligada, o LED acende.</figcaption></figure>
                         <p class="atencao">LED apagado? Ele pode estar invertido: troque as pontas dele. Apareceu um aviso de corrente sobre o LED? Confira o valor e a unidade do R1.</p>
                     </li>
                 </ol>
@@ -346,18 +379,33 @@
                     <figcaption>O R2 e o ramo R3 + LED saem do mesmo ponto e voltam ao mesmo ponto: estão em paralelo.</figcaption>
                 </figure>
 
+                <div class="pecas-tinker">
+                    <h3>Peças no Tinkercad</h3>
+                    <div class="pecas-grade">
+                        <figure class="peca" data-peca="fonte" data-v="12.0 V" data-a="1.00 A"><figcaption><b>1 Fonte de alimentação</b>configure para 12 V e 1 A</figcaption></figure>
+                        <figure class="peca" data-peca="led"><figcaption><b>1 LED</b>ânodo ligado ao R3</figcaption></figure>
+                        <figure class="peca" data-peca="resistor" data-rotulo="R1 = Q1"><figcaption><b>Resistor R1</b>valor da Questão 1</figcaption></figure>
+                        <figure class="peca" data-peca="resistor" data-rotulo="R2 = 1000 Ω"><figcaption><b>Resistor R2</b>1000 Ω</figcaption></figure>
+                        <figure class="peca" data-peca="resistor" data-rotulo="R3 = ? Ω"><figcaption><b>Resistor R3</b>entre o meio do divisor e o LED</figcaption></figure>
+                    </div>
+                </div>
+
                 <ol class="passos-lab">
                     <li>
                         <h3>Calcule a resistência equivalente (Re)</h3>
                         <p>No espaço da Questão 3, trate o R2 e o R3 como se fossem um resistor só, o <b>Re</b>. Use a fórmula do divisor com o Re no lugar do R2:</p>
-                        <p class="formula" aria-label="V out igual a V in vezes Re dividido por R1 mais Re">V<sub>out</sub> = V<sub>in</sub> × <span class="frac"><span>Re</span><span>R1 + Re</span></span></p>
-                        <p>Substitua <b>V<sub>out</sub> = 2 V</b>, <b>V<sub>in</sub> = 12 V</b> e o <b>R1 da Questão 1</b>, e isole o Re.</p>
+                        <div class="formula" role="img" aria-label="V out igual a V in vezes Re dividido por R1 mais Re"><span><i>V</i><sub>out</sub></span><span>=</span><span><i>V</i><sub>in</sub></span><span>×</span><span><span class="frac"><span><i>R</i><sub>e</sub></span><span><i>R</i><sub>1</sub> + <i>R</i><sub>e</sub></span></span></span></div>
+                        <p class="resolva">Resolva para <span class="mao"><i>R</i><sub>e</sub></span> sabendo que:</p>
+                        <ul class="dados"><li><i>V</i><sub>out</sub> = 2 V</li><li><i>V</i><sub>in</sub> = 12 V</li><li><i>R</i><sub>1</sub> = valor da Questão 1</li></ul>
+                        <p>Substitua os valores e isole o Re.</p>
                     </li>
                     <li>
                         <h3>Calcule o R3</h3>
                         <p>Agora use a fórmula da resistência equivalente de dois resistores em paralelo:</p>
-                        <p class="formula" aria-label="Re igual a R2 vezes R3 dividido por R2 mais R3">Re = <span class="frac"><span>R2 × R3</span><span>R2 + R3</span></span></p>
-                        <p>Substitua o <b>Re</b> que você achou e <b>R2 = 1000 Ω</b>, isole o R3 e escreva o resultado em Ω.</p>
+                        <div class="formula" role="img" aria-label="Re igual a R2 vezes R3 dividido por R2 mais R3"><span><i>R</i><sub>e</sub></span><span>=</span><span><span class="frac"><span><i>R</i><sub>2</sub> × <i>R</i><sub>3</sub></span><span><i>R</i><sub>2</sub> + <i>R</i><sub>3</sub></span></span></span></div>
+                        <p class="resolva">Resolva para <span class="mao"><i>R</i><sub>3</sub></span> sabendo que:</p>
+                        <ul class="dados"><li><i>R</i><sub>e</sub> = valor que você achou</li><li><i>R</i><sub>2</sub> = 1000 Ω</li></ul>
+                        <p>Substitua os valores, isole o R3 e escreva o resultado em Ω.</p>
                         <details class="exemplo">
                             <summary>Ver um exemplo resolvido (com outros valores)</summary>
                             <div>
@@ -377,15 +425,18 @@
                         <h3>Duplique o circuito da Questão 1</h3>
                         <p>Arraste uma caixa de seleção em volta de todo o circuito da Questão 1, aperte <kbd>Ctrl</kbd> + <kbd>C</kbd> e depois <kbd>Ctrl</kbd> + <kbd>V</kbd>. Arraste a cópia para um espaço livre.</p>
                         <p>Na cópia: clique na fonte e mude a <b>Tensão</b> para <code>12</code> V (a corrente fica em 1 A). Apague o multímetro (selecione e aperte <kbd>Delete</kbd>). O R1 e o R2 continuam com os mesmos valores.</p>
+                        <figure class="montagem" data-q="q3" data-etapa="1" data-extra="dup"><figcaption>Selecione o circuito da Questão 1, copie, cole e mude a fonte para 12 V.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Ligue o R3 e o LED</h3>
-                        <p>Arraste um <code>Resistor</code> com o valor do R3 e um <code>LED</code>. Ligue: ponto entre R1 e R2 → R3 → <b>ânodo</b> do LED. <b>Cátodo</b> do LED → <b>−</b> da fonte.</p>
+                        <p>Arraste um <code>Resistor</code> com o valor do R3 e um <code>LED</code>. Ligue: <span class="n">1</span> ponto entre R1 e R2 → uma ponta do R3. <span class="n">2</span> Outra ponta do R3 → <b>ânodo</b> do LED. <span class="n">3</span> <b>Cátodo</b> do LED → fio do <b>−</b> da fonte.</p>
+                        <figure class="montagem" data-q="q3" data-etapa="2"><figcaption>O R3 sai do mesmo ponto entre R1 e R2.</figcaption></figure>
                     </li>
                     <li>
                         <h3>Simule</h3>
                         <p>Clique em <b>Iniciar simulação</b>.</p>
                         <p class="ve">Você vê: o LED aceso.</p>
+                        <figure class="montagem" data-q="q3" data-etapa="3"><figcaption>Com a simulação ligada, o LED acende.</figcaption></figure>
                         <p class="atencao">LED apagado? Confira se ele está na posição certa (ânodo do lado do R3) e se a fonte da cópia está em 12 V.</p>
                     </li>
                 </ol>
@@ -402,7 +453,7 @@
                         <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M8 4h22l10 8-10 8H8z" /><path class="raio" d="M14 12h16" /></svg><span>04 · entrega</span></p>
                         <h2 class="titulo" data-palavras>Circuitos na plataforma, contas no papel</h2>
                     </div>
-                    <p class="cabecalho-desc">A entrega tem duas partes, e as duas contam.</p>
+                    <p class="cabecalho-desc">A entrega tem duas partes, e as duas contam. As orientações originais estão no <a href="../../docs/AV03_Divisores_de_Tensao.pdf" download>PDF da avaliação</a>.</p>
                 </header>
 
                 <ol class="passos-lab">
@@ -473,6 +524,6 @@
 
     <script src="../../logica.js?v=2026.12.05"></script>
     <script src="../../script.js?v=2026.12.04b"></script>
-    <script src="roteiro.js?v=2026.12.05"></script>
+    <script src="roteiro.js?v=2026.12.05d"></script>
 </body>
 </html>
