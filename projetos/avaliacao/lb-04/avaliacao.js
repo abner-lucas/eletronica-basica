@@ -95,6 +95,11 @@
                 <td><input type="number" min="0" max="${c.peso}" step="0.05" value="${c.auto}" aria-label="Nota de ${esc(c.titulo)}"></td>
             </tr>`).join('');
         $('#av-resultado').hidden = false;
+        const nota = (id) => resultado.criterios.find((c) => c.id === id);
+        const confere = f && nota('tamanho').auto === nota('tamanho').peso;
+        const conf = $('#fx-confere');
+        conf.textContent = !f ? 'sem nome na placa' : confere ? 'tamanho confere ✓' : 'não confere: veja a dica ao lado';
+        conf.className = !f ? '' : confere ? 'sim' : 'nao';
         alertas(f);
         somar();
     }
@@ -153,6 +158,12 @@
         $('#av-lista-arquivos').textContent = 'Lendo…';
         try {
             leitura = await lerEntrega([...files]);
+            // Nomes vêm da serigrafia; só substitui o que o professor não digitou à mão
+            const lidos = A.nomesDaSerigrafia(leitura.pcb);
+            ['#av-nome', '#av-nome2'].forEach((s, i) => {
+                const c = $(s);
+                if (!c.value.trim() || c.dataset.auto === '1') { c.value = lidos[i] || ''; c.dataset.auto = '1'; }
+            });
             $('#av-lista-arquivos').textContent = leitura.arquivos.length ? `Lidos: ${leitura.arquivos.join(', ')}` : 'Nenhum .json ou imagem encontrado.';
         } catch (e) {
             leitura = null;
@@ -165,7 +176,7 @@
     ['dragleave', 'drop'].forEach((t) => solta.addEventListener(t, () => solta.classList.remove('sobre')));
     solta.addEventListener('drop', (e) => { e.preventDefault(); receber(e.dataTransfer.files); });
 
-    ['#av-nome', '#av-nome2'].forEach((s) => $(s).addEventListener('input', avaliar));
+    ['#av-nome', '#av-nome2'].forEach((s) => $(s).addEventListener('input', (e) => { e.target.dataset.auto = '0'; avaliar(); }));
     $('#av-form').addEventListener('submit', (e) => e.preventDefault());
     $('#av-criterios').addEventListener('input', somar);
     $('#av-ajuste').addEventListener('input', somar);
@@ -193,12 +204,14 @@
     $('#av-nova').addEventListener('click', () => {
         leitura = null; resultado = null;
         $('#av-form').reset();
+        ['#av-nome', '#av-nome2'].forEach((s) => { $(s).dataset.auto = '1'; });
+        $('#fx-confere').textContent = '—'; $('#fx-confere').className = '';
         $('#av-ajuste').value = 0; $('#av-obs').value = '';
         $('#av-lista-arquivos').textContent = '';
         $('#av-alertas').innerHTML = '';
         $('#av-resultado').hidden = true; $('#av-img').hidden = true;
         mostrarFicha(null);
-        $('#av-nome').focus();
+        $('#av-solta').scrollIntoView({ block: 'center' });
     });
 
     $('#av-turma').addEventListener('click', (e) => {

@@ -19,26 +19,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../../style.css?v=2026.12.13">
-    <link rel="stylesheet" href="../avaliacao.css?v=2026.12.13b">
+    <link rel="stylesheet" href="../avaliacao.css?v=2026.12.14">
 </head>
 <body class="pg-avaliacao">
     <main class="av" id="conteudo">
         <header class="av-cabeca">
             <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h12l3-7 5 14 5-14 5 14 3-7h15" /></svg><span><a href="../">avaliações</a> › LB-04</span></p>
             <h1 class="titulo">Avaliação do LB-04</h1>
-            <p class="av-desc">Digite o nome (e o do colega, se for dupla), solte a entrega e confira. A nota automática sai dos arquivos; ajuste cada critério e a nota final se precisar. Nada sai do seu computador.</p>
+            <p class="av-desc">Solte a entrega e confira. Os nomes são lidos da serigrafia da placa e a ficha é calculada a partir deles. A nota automática sai dos arquivos; ajuste cada critério e a nota final se precisar. Nada sai do seu computador.</p>
         </header>
 
         <section class="av-grade">
             <form class="av-entrada" id="av-form" novalidate>
-                <label class="av-campo"><span>Aluno</span><input type="text" id="av-nome" autocomplete="off" spellcheck="false" placeholder="nome completo"></label>
-                <label class="av-campo"><span>Colega <em>(só em dupla)</em></span><input type="text" id="av-nome2" autocomplete="off" spellcheck="false" placeholder="em branco se for individual"></label>
                 <label class="av-solta" id="av-solta">
                     <input type="file" id="av-arquivos" multiple accept=".zip,.json,.png,.jpg,.jpeg,application/zip,application/json,image/*">
                     <b>Solte aqui o .zip da entrega</b>
                     <span>ou os dois .json e a imagem do 3D, ou clique para escolher. Se vier .rar, extraia antes.</span>
                 </label>
                 <p class="av-arquivos" id="av-lista-arquivos" aria-live="polite"></p>
+                <label class="av-campo"><span>Aluno <em>(lido da placa)</em></span><input type="text" id="av-nome" autocomplete="off" spellcheck="false" placeholder="preenchido ao soltar a entrega"></label>
+                <label class="av-campo"><span>Colega <em>(lido da placa, em dupla)</em></span><input type="text" id="av-nome2" autocomplete="off" spellcheck="false" placeholder="vazio se for individual"></label>
+                <p class="av-dica">Se a ficha não conferir, o aluno pode ter usado o nome completo (com nome do meio) para gerar a ficha: digite-o aqui para conferir de novo.</p>
             </form>
 
             <aside class="av-ficha" aria-live="polite">
@@ -46,6 +47,7 @@
                     <div><dt>Ficha · serigrafia</dt><dd id="fx-silk">—</dd></div>
                     <div><dt>Tamanho</dt><dd id="fx-medida">—</dd></div>
                     <div><dt>Cor</dt><dd><i class="amostra" id="fx-amostra"></i><span id="fx-cor">—</span></dd></div>
+                    <div><dt>Ficha × arquivo</dt><dd id="fx-confere">—</dd></div>
                 </dl>
                 <figure class="av-img" id="av-img" hidden><img id="av-img-el" alt="Captura 3D entregue"><figcaption id="av-img-legenda"></figcaption></figure>
             </aside>
@@ -89,7 +91,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="../../../logica.js?v=2026.12.13"></script>
-    <script src="avaliador.js?v=2026.12.13"></script>
-    <script src="avaliacao.js?v=2026.12.13"></script>
+    <script src="avaliador.js?v=2026.12.14"></script>
+    <script src="avaliacao.js?v=2026.12.14"></script>
 </body>
 </html>

@@ -30,6 +30,9 @@
         { id: 'cor', titulo: 'Cor da placa no 3D', peso: 1 }
     ];
 
+    const CORES_FICHA = ['Verde', 'Vermelho', 'Preto', 'Roxo', 'Amarelo', 'Branco']; // as de logica.js CORES_PLACA
+    const nomeFicha = (f) => [f.serigrafia, f.serigrafia2].filter(Boolean).join(' e ');
+
     const semAcento = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
     const normalizar = (t) => semAcento(t).toUpperCase().replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim();
     const numeros = (t) => (String(t || '').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
@@ -304,19 +307,21 @@
             else {
                 const { largura: L, altura: A } = pcb.medida;
                 const mm1 = (v) => v.toFixed(1).replace(".", ","); const txt = `Placa ${mm1(L)} × ${mm1(A)} mm`;
-                if (!ficha) por('tamanho', 0, `${txt}; digite o nome para comparar.`);
+                const perto = (a, b) => Math.abs(a - b) <= 1;
+                const ok = ficha && ((perto(L, ficha.largura) && perto(A, ficha.altura)) || (perto(L, ficha.altura) && perto(A, ficha.largura)));
+                if (ok) por('tamanho', 1, `${txt}; confere com a ficha (${ficha.largura} × ${ficha.altura} mm).`);
                 else {
-                    const perto = (a, b) => Math.abs(a - b) <= 1;
-                    const ok = (perto(L, ficha.largura) && perto(A, ficha.altura)) || (perto(L, ficha.altura) && perto(A, ficha.largura));
-                    const meio = perto(L, ficha.largura) || perto(A, ficha.altura) || perto(L, ficha.altura) || perto(A, ficha.largura);
-                    por('tamanho', ok ? 1 : meio ? 0.5 : 0, `${txt}; ficha: ${ficha.largura} × ${ficha.altura} mm.`);
+                    // A ficha depende do nome exatamente como o aluno digitou; se não conferir, vale meio ponto se o tamanho for de alguma ficha
+                    const faixa = (l, a) => l >= 54 && l <= 71 && a >= 37 && a <= 49;
+                    const deFicha = faixa(L, A) || faixa(A, L);
+                    por('tamanho', deFicha ? 0.5 : 0, `${txt}; ${ficha ? `a ficha de ${nomeFicha(ficha)} pede ${ficha.largura} × ${ficha.altura} mm` : 'sem nome para calcular a ficha'}. ${deFicha ? 'O tamanho é de uma ficha (55–70 × 38–48 mm): se o aluno usou o nome completo, digite-o para conferir.' : 'Fora da faixa das fichas.'}`);
                 }
             }
 
             // 6. nome
             const silk = pcb.textos.map(normalizar);
             const txtSilk = pcb.textos.length ? `Serigrafia: ${pcb.textos.join(' | ')}.` : 'Nenhum texto na serigrafia.';
-            if (!ficha) por('nome', 0, `${txtSilk} Digite o nome para comparar.`);
+            if (!ficha) por('nome', 0, `${txtSilk} Nenhum nome (nome e sobrenome) encontrado.`);
             else {
                 const linhas = [ficha.serigrafia, ficha.serigrafia2].filter(Boolean);
                 const achou = linhas.filter((l) => silk.some((t) => t === l || t.includes(l)));
@@ -335,8 +340,11 @@
 
         // 9. cor 3D (estimada pela imagem; o professor confirma olhando)
         if (!entrada.temImagem) por('cor', 0, 'Sem captura 3D.');
-        else if (!ficha) por('cor', 0, `Cor estimada: ${entrada.cor3d || '?'}; digite o nome para comparar.`);
-        else por('cor', entrada.cor3d === ficha.cor.nome ? 1 : 0, `Cor estimada na imagem: ${entrada.cor3d || '?'}; ficha: ${ficha.cor.nome}. Confira na imagem.`);
+        else if (ficha && entrada.cor3d === ficha.cor.nome) por('cor', 1, `Cor estimada na imagem: ${entrada.cor3d}; confere com a ficha.`);
+        else {
+            const deFicha = CORES_FICHA.includes(entrada.cor3d);
+            por('cor', deFicha ? 0.5 : 0, `Cor estimada na imagem: ${entrada.cor3d || '?'}${ficha ? `; a ficha de ${nomeFicha(ficha)} pede ${ficha.cor.nome}` : ''}. ${deFicha ? 'É cor de ficha (não é o azul padrão).' : 'Não é cor de ficha.'} Confira na imagem.`);
+        }
 
         const criterios = CRITERIOS.map((c) => ({ ...c, ...res[c.id] }));
         const total = arred(criterios.reduce((s, c) => s + c.auto, 0));
@@ -351,5 +359,11 @@
         return hash(pos + '|' + tr);
     }
 
-    return { CRITERIOS, REDES_ESPERADAS, lerArquivos, avaliar, corDominante, conectividade, tipoPeca };
+    /** Nomes escritos na serigrafia: textos livres com duas ou mais palavras só de letras (no máximo dois, um por aluno). */
+    function nomesDaSerigrafia(pcb) {
+        if (!pcb) return [];
+        return [...new Set(pcb.textos.map(normalizar).filter((t) => /^[A-Z]+( [A-Z]+)+$/.test(t) && t.length <= 40))].slice(0, 2);
+    }
+
+    return { CRITERIOS, REDES_ESPERADAS, lerArquivos, avaliar, nomesDaSerigrafia, corDominante, conectividade, tipoPeca };
 });

@@ -92,3 +92,8 @@
 .av-lab-info { color: var(--tinta-3); font-size: 0.92rem; }
 .av-lab-ir { margin-top: 8px; font: 600 0.9rem var(--fonte-mono); color: var(--cobre); }
 .av-cabeca .etiqueta a { color: var(--cobre); }
+
+/* ---------- Nomes lidos da placa ---------- */
+.av-dica { font-size: 0.9rem; color: var(--tinta-3); }
+#fx-confere.sim { color: var(--ok); }
+#fx-confere.nao { color: #c0392b; }

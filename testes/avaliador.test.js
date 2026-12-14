@@ -71,3 +71,14 @@ test('corDominante: reconhece placa roxa e preta', () => {
     assert.equal(A.corDominante(new Uint8Array([...px(91, 42, 134, 500), ...px(40, 40, 40, 500)])).nome, 'Roxo');
     assert.equal(A.corDominante(new Uint8Array([...px(27, 29, 31, 800), ...px(230, 230, 230, 100)])).nome, 'Preto');
 });
+
+test('avaliador: nomes vêm da serigrafia e ficha que não confere vale meio ponto', () => {
+    const lido = A.lerArquivos(entrega({ ficha }));
+    assert.deepEqual(A.nomesDaSerigrafia(lido.pcb), ['MARIA SOUZA']);
+    // professor (ou a serigrafia) dá um nome que gera outra ficha: tamanho e cor de ficha valem meio ponto
+    const outra = E.fichaAluno('Carlos Lima');
+    const r = A.avaliar({ ...lido, temImagem: true, cor3d: ficha.cor.nome }, outra);
+    assert.equal(nota(r, 'tamanho'), 0.5);
+    assert.equal(nota(r, 'cor'), ficha.cor.nome === 'Azul' ? 0 : 0.5);
+    assert.equal(nota(rodar({}, { cor3d: 'Azul' }), 'cor'), 0);
+});
