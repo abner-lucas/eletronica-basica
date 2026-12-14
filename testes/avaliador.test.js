@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const A = require('../projetos/avaliacao/avaliador.js');
+const A = require('../projetos/avaliacao/lb-04/avaliador.js');
 const E = require('../logica.js');
 
 // Entrega sintética no formato EasyEDA Std (mesmos campos de PAD/TRACK/TEXT da API do EasyEDA)

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Avaliação · LB-04 · Eletrônica Básica</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a2c'/%3E%3Cpath d='M3 16h6l2-5 3 10 3-10 3 10 2-5h7' fill='none' stroke='%23e9894a' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var salvo = localStorage.getItem('eb:tema');
+                var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+            } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css?v=2026.12.13">
+    <link rel="stylesheet" href="../avaliacao.css?v=2026.12.13b">
+</head>
+<body class="pg-avaliacao">
+    <main class="av" id="conteudo">
+        <header class="av-cabeca">
+            <p class="etiqueta"><svg class="simbolo" viewBox="0 0 48 20" aria-hidden="true"><path d="M0 10h12l3-7 5 14 5-14 5 14 3-7h15" /></svg><span><a href="../">avaliações</a> › LB-04</span></p>
+            <h1 class="titulo">Avaliação do LB-04</h1>
+            <p class="av-desc">Digite o nome (e o do colega, se for dupla), solte a entrega e confira. A nota automática sai dos arquivos; ajuste cada critério e a nota final se precisar. Nada sai do seu computador.</p>
+        </header>
+
+        <section class="av-grade">
+            <form class="av-entrada" id="av-form" novalidate>
+                <label class="av-campo"><span>Aluno</span><input type="text" id="av-nome" autocomplete="off" spellcheck="false" placeholder="nome completo"></label>
+                <label class="av-campo"><span>Colega <em>(só em dupla)</em></span><input type="text" id="av-nome2" autocomplete="off" spellcheck="false" placeholder="em branco se for individual"></label>
+                <label class="av-solta" id="av-solta">
+                    <input type="file" id="av-arquivos" multiple accept=".zip,.json,.png,.jpg,.jpeg,application/zip,application/json,image/*">
+                    <b>Solte aqui o .zip da entrega</b>
+                    <span>ou os dois .json e a imagem do 3D, ou clique para escolher. Se vier .rar, extraia antes.</span>
+                </label>
+                <p class="av-arquivos" id="av-lista-arquivos" aria-live="polite"></p>
+            </form>
+
+            <aside class="av-ficha" aria-live="polite">
+                <dl>
+                    <div><dt>Ficha · serigrafia</dt><dd id="fx-silk">—</dd></div>
+                    <div><dt>Tamanho</dt><dd id="fx-medida">—</dd></div>
+                    <div><dt>Cor</dt><dd><i class="amostra" id="fx-amostra"></i><span id="fx-cor">—</span></dd></div>
+                </dl>
+                <figure class="av-img" id="av-img" hidden><img id="av-img-el" alt="Captura 3D entregue"><figcaption id="av-img-legenda"></figcaption></figure>
+            </aside>
+        </section>
+
+        <div class="av-alertas" id="av-alertas" aria-live="polite"></div>
+
+        <section class="av-resultado" id="av-resultado" hidden>
+            <table class="av-tabela">
+                <thead><tr><th>Critério</th><th>O que os arquivos mostram</th><th>Auto</th><th>Nota</th></tr></thead>
+                <tbody id="av-criterios"></tbody>
+                <tfoot>
+                    <tr><td colspan="2"><label for="av-ajuste">Ajuste final (+ ou −)</label></td><td></td><td><input type="number" id="av-ajuste" step="0.1" value="0"></td></tr>
+                </tfoot>
+            </table>
+            <label class="av-campo av-obs"><span>Observação para o aluno</span><textarea id="av-obs" rows="2"></textarea></label>
+            <div class="av-final">
+                <p>Nota final <output id="av-nota">0,0</output><small>/ 10</small></p>
+                <div class="av-acoes">
+                    <button type="button" class="botao botao-cobre" id="av-salvar">Salvar na turma</button>
+                    <button type="button" class="botao botao-linha" id="av-nova">Nova avaliação</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="av-turma">
+            <div class="av-turma-cabeca">
+                <h2>Turma</h2>
+                <div class="av-acoes">
+                    <button type="button" class="botao botao-linha" id="av-csv">Baixar planilha</button>
+                    <button type="button" class="botao botao-linha" id="av-limpar-turma">Apagar lista</button>
+                </div>
+            </div>
+            <p class="av-vazio" id="av-vazio">Nenhuma avaliação salva neste navegador.</p>
+            <table class="av-tabela av-tabela-turma" id="av-turma" hidden>
+                <thead><tr><th>Aluno(s)</th><th>Nota</th><th>Alertas</th><th></th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="../../../logica.js?v=2026.12.13"></script>
+    <script src="avaliador.js?v=2026.12.13"></script>
+    <script src="avaliacao.js?v=2026.12.13"></script>
+</body>
+</html>

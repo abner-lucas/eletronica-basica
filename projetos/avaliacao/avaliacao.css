@@ -78,3 +78,17 @@
     #av-resultado .av-tabela tbody td:nth-child(2) { grid-column: 1 / -1; }
     #av-resultado .av-tabela tfoot td:nth-child(3) { display: none; }
 }
+
+/* ---------- Página principal: lista de avaliações ---------- */
+.av-labs { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.av-lab {
+    display: grid; gap: 6px; padding: 22px 22px 18px; height: 100%;
+    border: 1.5px solid var(--tinta); border-radius: var(--raio-m); background: var(--papel-3);
+    color: var(--tinta); text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.av-lab:hover, .av-lab:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 0 -3px var(--cobre); }
+.av-lab-cod { font: 600 0.85rem var(--fonte-mono); color: var(--cobre); letter-spacing: 0.06em; }
+.av-lab-nome { font-family: var(--fonte-titulo); font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+.av-lab-info { color: var(--tinta-3); font-size: 0.92rem; }
+.av-lab-ir { margin-top: 8px; font: 600 0.9rem var(--fonte-mono); color: var(--cobre); }
+.av-cabeca .etiqueta a { color: var(--cobre); }
